@@ -4,14 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Fonctionnalités Wallnkap — Tontines, Cagnottes, Tirages en direct, Rapports PDF</title>
-  <meta name="description" content="Tontines rotatives, cagnottes collectives, tirage vérifiable en direct, sécurité biométrique, rapports PDF automatiques. Toutes les fonctionnalités de Wallnkap.">
+  <meta name="description" content="Explorez les fonctionnalités Wallnkap : Actus du groupe, tontines rotatives, cagnottes, réunions en direct, récapitulatifs PDF et profils certifiés.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://wallnkap.com/fonctionnalites">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://wallnkap.com/fonctionnalites">
   <meta property="og:site_name" content="Wallnkap">
   <meta property="og:title" content="Fonctionnalités Wallnkap — Tout pour gérer votre tontine">
-  <meta property="og:description" content="6 fonctionnalités clés : tontines rotatives, cagnottes, tirages en direct, sécurité biométrique, rapports PDF, notifications temps réel.">
+  <meta property="og:description" content="Tontines rotatives, Actus du groupe, réunions en direct, profils certifiés et récapitulatifs PDF.">
   <meta property="og:image" content="https://wallnkap.com/images/banniere.png">
   <link rel="icon" href="/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -35,36 +35,13 @@
     .nav-links a:hover,.nav-links a.active{color:var(--text)}
     .nav-cta{background:var(--blue2);color:#fff;padding:8px 18px;border-radius:8px;font-size:13px;font-weight:600;text-decoration:none;transition:opacity .2s}
     .nav-cta:hover{opacity:.85}
-    .page-hero{padding:80px 24px 60px;text-align:center;max-width:800px;margin:0 auto}
+    .page-hero{padding:clamp(36px,6vw,80px) 24px 24px;text-align:center;max-width:800px;margin:0 auto}
     .s-label{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--blue2);background:rgba(60,90,224,.12);padding:5px 14px;border-radius:20px;margin-bottom:20px}
     .page-title{font-family:'Space Grotesk',sans-serif;font-weight:800;font-size:clamp(2rem,5vw,3.2rem);line-height:1.15;margin-bottom:20px}
     .grad{background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
     .page-desc{font-size:1.05rem;color:var(--silver);max-width:600px;margin:0 auto}
-    .section{max-width:1100px;margin:0 auto;padding:60px 24px}
-    .feat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:24px;margin-bottom:60px}
-    .feat-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:16px;overflow:hidden;transition:border-color .2s,transform .2s}
-    .feat-card:hover{border-color:rgba(60,90,224,.3);transform:translateY(-3px)}
-    .feat-img{height:180px;overflow:hidden}
-    .feat-img img{width:100%;height:100%;object-fit:cover}
-    .feat-body{padding:20px}
-    .feat-tag{display:inline-flex;align-items:center;gap:5px;font-size:10px;font-weight:700;letter-spacing:.08em;padding:4px 10px;border-radius:20px;margin-bottom:10px}
-    .ft-b{background:rgba(60,90,224,.15);color:var(--blue2)}
-    .ft-gold{background:rgba(245,158,11,.12);color:var(--gold)}
-    .ft-g{background:rgba(34,197,94,.1);color:#22C55E}
-    .ft-s{background:rgba(200,208,224,.08);color:var(--silver)}
-    .feat-name{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:17px;margin-bottom:8px}
-    .feat-desc{font-size:14px;color:var(--silver);line-height:1.6}
+    .section{max-width:1100px;margin:0 auto;padding:0 24px 60px}
 
-    /* INNOVATION CARDS */
-    .inno-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;margin-bottom:60px}
-    .inno-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:14px;padding:24px 20px}
-    .inno-icon-wrap{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;margin-bottom:16px}
-    .iw-gold{background:rgba(245,158,11,.12)}
-    .iw-blue{background:rgba(60,90,224,.12)}
-    .iw-silver{background:rgba(200,208,224,.08)}
-    .inno-title{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:15px;margin-bottom:8px}
-    .inno-desc{font-size:13.5px;color:var(--silver);line-height:1.55;margin-bottom:12px}
-    .inno-chip{font-size:10px;font-weight:700;letter-spacing:.08em;color:var(--blue2);background:rgba(60,90,224,.12);padding:3px 10px;border-radius:20px}
 
     .cta-block{background:linear-gradient(135deg,rgba(60,90,224,.15),rgba(245,158,11,.08));border:1px solid rgba(60,90,224,.2);border-radius:20px;padding:48px 32px;text-align:center}
     .cta-title{font-family:'Space Grotesk',sans-serif;font-weight:800;font-size:1.8rem;margin-bottom:12px}
@@ -106,6 +83,7 @@
     ]
   }
   </script>
+  <link rel="stylesheet" href="/product-updates.css">
 </head>
 <body>
   <nav>
@@ -115,13 +93,13 @@
         Wallnkap
       </a>
       <ul class="nav-links">
-        <li><a href="/concept">Le concept</a></li>
-        <li><a href="/fonctionnalites" class="active">Fonctionnalités</a></li>
-        <li><a href="/comment-ca-marche">Comment ça marche</a></li>
-        <li><a href="/tarifs">Tarifs</a></li>
-        <li><a href="/telecharger">Télécharger</a></li>
+        <li><a href="/concept.html">Le concept</a></li>
+        <li><a href="/fonctionnalites.html" class="active">Fonctionnalités</a></li>
+        <li><a href="/comment-ca-marche.html">Comment ça marche</a></li>
+        <li><a href="/tarifs.html">Tarifs</a></li>
+        <li><a href="/telecharger.html">Télécharger</a></li>
       </ul>
-      <a href="/telecharger" class="nav-cta">Essai gratuit</a>
+      <a href="/telecharger.html" class="nav-cta">Essai gratuit</a>
     </div>
   </nav>
 
@@ -133,84 +111,166 @@
 
   <div class="page-hero">
     <span class="s-label">Fonctionnalités</span>
-    <h1 class="page-title">Tout ce qu'il vous faut,<br><span class="grad">rien de superflu.</span></h1>
-    <p class="page-desc">Six piliers pour une tontine complète, fluide et résolument moderne.</p>
+    <h1 class="page-title">Tout pour faire vivre<br><span class="grad">votre tontine.</span></h1>
+    <p class="page-desc">Organisez vos tours, suivez les cotisations et gardez le lien avec votre groupe.</p>
   </div>
 
-  <div class="section">
-    <div class="feat-grid">
-      <div class="feat-card">
-        <div class="feat-img">
-          <img src="/images/team.webp" alt="Wallnkap — Tontines rotatives en groupe" loading="lazy">
-        </div>
-        <div class="feat-body">
-          <span class="feat-tag ft-b">Core feature</span>
-          <div class="feat-name">Tontines rotatives</div>
-          <div class="feat-desc">Définissez règles, montants, fréquence et ordre des bénéficiaires. L'algorithme gère les tours, les rappels et les confirmations automatiquement.</div>
-        </div>
+  <main class="section">
+    <section class="product-updates" id="nouveautes" aria-labelledby="features-updates-heading">
+      <h2 class="product-updates-label" id="features-updates-heading">Nouveautés de l’application</h2>
+      <div class="product-updates-grid">
+        <article class="product-update">
+          <h3>Actus du groupe</h3>
+          <p>Retrouvez les annonces, photos et vidéos des membres. Le fil conserve les publications visibles pendant l’actualisation et la pastille signale celles que vous n’avez pas encore vues.</p>
+        </article>
+        <article class="product-update">
+          <h3>Réunions en direct</h3>
+          <p>L’accueil réunit l’aperçu du groupe et ses bénéficiaires. Lorsqu’une réunion est en cours, le signal sur l’accueil vous aide à retrouver le salon vocal.</p>
+        </article>
+        <article class="product-update">
+          <h3>Remplacement en cours de tontine</h3>
+          <p>Le gestionnaire peut céder une place à partir d’un tour éligible. Les tours passés restent dans l’historique, où la cession est également consignée.</p>
+        </article>
+        <article class="product-update">
+          <h3>Profils certifiés et Espace Personnalité</h3>
+          <p>Le sceau identifie les profils certifiés par Wallnkap. Dans l’Espace Personnalité, retrouvez la présentation et les publications publiques du profil.</p>
+        </article>
       </div>
-      <div class="feat-card">
-        <div class="feat-img">
-          <img src="/images/family.webp" alt="Wallnkap — Cagnotte collective entre famille et amis" loading="lazy">
-        </div>
-        <div class="feat-body">
-          <span class="feat-tag ft-gold">Épargne collective</span>
-          <div class="feat-name">Cagnottes collectives</div>
-          <div class="feat-desc">Créez des cagnottes pour un objectif commun — voyage, mariage, investissement. Chaque membre contribue à son rythme, tout est tracé.</div>
-        </div>
+    </section>
+
+    <section class="feature-catalog" id="catalogue" aria-labelledby="catalog-heading">
+      <h2 class="section-title" id="catalog-heading">Le guide des fonctionnalités</h2>
+      <p class="section-desc">Ouvrez un thème pour voir où trouver chaque outil dans l’app et ce que vous pouvez en faire. L’accès dépend de votre rôle dans le groupe et de votre formule. <a href="/tarifs.html#comparatif">Comparer les accès</a>.</p>
+      <nav class="catalog-index" aria-label="Thèmes du guide">
+      <a href="#groupes">Groupes et invitations</a>
+      <a href="#tontines">Tontines et tirages</a>
+      <a href="#cotisations">Cotisations et versements</a>
+      <a href="#cagnotte">Cagnotte et prêts du groupe</a>
+      <a href="#salons">Réunions et salons de tirage</a>
+      <a href="#actus">Actus et profils publics</a>
+      <a href="#documents">Comptes rendus, bilans et exports</a>
+      <a href="#profil">Profil, fiabilité et réglages</a>
+      <a href="#administration">Outils réservés aux administrateurs Wallnkap</a>
+      </nav>
+      <div class="catalog-chapters">
+        <details class="catalog-chapter" id="groupes" open>
+          <summary>Groupes et invitations</summary>
+          <dl>
+              <dt>Créer ou rejoindre un groupe</dt>
+              <dd>Dans Groupes, créez un cercle, personnalisez sa fiche ou acceptez une invitation. L’accueil affiche le groupe actif et ses bénéficiaires. Changez de groupe depuis la liste.</dd>
+              <dt>Inviter et gérer les accès</dt>
+              <dd>Invitez vos proches depuis la liste des membres. Selon vos droits, vous pouvez suivre les invitations, gérer les membres, déléguer le rôle de gestionnaire ou modifier le statut du groupe.</dd>
+              <dt>Consulter un profil ou quitter un groupe</dt>
+              <dd>Ouvrez la fiche d’un membre pour consulter les informations et distinctions visibles. Avant un départ, l’app vérifie les engagements liés aux tontines et à la cagnotte.</dd>
+          </dl>
+        </details>
+        <details class="catalog-chapter" id="tontines">
+          <summary>Tontines et tirages</summary>
+          <dl>
+              <dt>Configurer un cycle</dt>
+              <dd>Depuis le groupe, choisissez les membres, le montant, la devise et la fréquence, notamment hebdomadaire ou mensuelle. L’assistant de création récapitule les paramètres avant validation.</dd>
+              <dt>Organiser et suivre un tirage</dt>
+              <dd>Définissez l’ordre des bénéficiaires ou lancez un tirage. Les membres peuvent suivre le compte à rebours et la révélation des résultats en direct. Le détail conserve la date du tirage et le calendrier des tours.</dd>
+              <dt>Suivre et adapter le cycle</dt>
+              <dd>Dans Mes tontines ou le détail du cycle, consultez les tours, bénéficiaires et statuts. Selon vos droits, suspendez ou reprenez une tontine, ou transférez une place pour les tours éligibles à venir. La cession reste visible dans l’historique.</dd>
+          </dl>
+        </details>
+        <details class="catalog-chapter" id="cotisations">
+          <summary>Cotisations et versements</summary>
+          <dl>
+              <dt>Suivre les cotisations</dt>
+              <dd>Consultez les contributions par tour, les statuts et les échéances. Les personnes habilitées peuvent mettre à jour leur état. Les gestionnaires autorisés peuvent configurer les rappels d’échéance.</dd>
+              <dt>Confirmer le versement au bénéficiaire</dt>
+              <dd>Dans le détail d’un tour, une personne habilitée déclare le versement et le bénéficiaire confirme la réception depuis son compte. Le statut indique l’étape atteinte. L’argent est échangé en dehors de Wallnkap.</dd>
+              <dt>Justifier ou signaler un versement</dt>
+              <dd>Selon la situation, joignez un justificatif, utilisez la confirmation en main propre, consultez le journal, signalez un écart ou partagez le reçu PDF. L’app distingue une attestation par témoins d’une confirmation du bénéficiaire.</dd>
+          </dl>
+        </details>
+        <details class="catalog-chapter" id="cagnotte">
+          <summary>Cagnotte et prêts du groupe</summary>
+          <dl>
+              <dt>Suivre l’argent mis en commun</dt>
+              <dd>Dans l’onglet Cagnotte, enregistrez versements et retraits selon vos droits. Consultez le disponible, les montants prêtés, les intérêts et l’historique des opérations.</dd>
+              <dt>Gérer des prêts internes</dt>
+              <dd>Les personnes habilitées peuvent enregistrer un prêt à un membre avec avalistes, consulter l’échéancier, suivre le reste dû et enregistrer les remboursements. Le registre permet de voir les engagements des avalistes.</dd>
+              <dt>Partager le bilan</dt>
+              <dd>Depuis l’historique de la cagnotte, générez le bilan PDF avec la situation de caisse, les opérations, les prêts et les engagements des avalistes.</dd>
+          </dl>
+        </details>
+        <details class="catalog-chapter" id="salons">
+          <summary>Réunions et salons de tirage</summary>
+          <dl>
+              <dt>Se retrouver dans le groupe</dt>
+              <dd>L’aperçu à l’accueil signale une réunion en cours. Dans Réunion, retrouvez les comptes rendus et la discussion écrite du groupe. Le salon vocal est accessible lorsqu’un hôte habilité l’ouvre.</dd>
+              <dt>Échanger pendant un tirage</dt>
+              <dd>Dans le salon du tirage, suivez les résultats, consultez les présences et échangez par messages et réactions. Le vocal dépend des droits de l’hôte et des règles d’admission du salon.</dd>
+              <dt>Gérer la voix et modérer</dt>
+              <dd>La réunion affiche le temps de voix disponible. Un gestionnaire peut demander du temps supplémentaire lorsque le quota est épuisé. Les salons disposent de fonctions de signalement et de modération selon le rôle.</dd>
+          </dl>
+        </details>
+        <details class="catalog-chapter" id="actus">
+          <summary>Actus et profils publics</summary>
+          <dl>
+              <dt>Lire et publier dans Actus</dt>
+              <dd>Consultez les annonces, photos et vidéos accessibles à votre compte. Selon vos droits, publiez, modifiez ou supprimez vos propres contenus. Une publication privée est destinée aux membres de son groupe.</dd>
+              <dt>Réagir, retrouver un sujet ou signaler</dt>
+              <dd>Commentez, aimez ou signalez un contenu. Les mots-dièses et les filtres servent à retrouver des sujets lorsque votre accès le permet. La pastille Actus garde le signal des publications encore non vues.</dd>
+              <dt>Ouvrir un Espace Personnalité</dt>
+              <dd>Retrouvez la présentation, les coordonnées publiées, les publications et les médias publics. Le badge officiel identifie les comptes certifiés par Wallnkap. Le rôle Personnalité donne accès à la publication dans le fil global.</dd>
+          </dl>
+        </details>
+        <details class="catalog-chapter" id="documents">
+          <summary>Comptes rendus, bilans et exports</summary>
+          <dl>
+              <dt>Comptes rendus de groupe</dt>
+              <dd>Depuis Réunion, consultez les comptes rendus accessibles. Les personnes habilitées peuvent les gérer. L’historique indique qui a écrit ou modifié le compte rendu.</dd>
+              <dt>Récapitulatif de tirage et rapport de fin de cycle</dt>
+              <dd>Partagez le récapitulatif PDF du tirage et des tours. Quand le rapport de fin de cycle est disponible, consultez le bilan de la tontine et exportez-le depuis l’app.</dd>
+              <dt>Trésorerie et bilan financier</dt>
+              <dd>Les vues de suivi présentent les entrées, les sorties et les indicateurs du groupe selon vos droits. La cagnotte et les versements disposent de leurs propres documents.</dd>
+          </dl>
+        </details>
+        <details class="catalog-chapter" id="profil">
+          <summary>Profil, fiabilité et réglages</summary>
+          <dl>
+              <dt>Connexion et compte</dt>
+              <dd>Créez un compte, vérifiez-le, connectez-vous par e-mail ou avec Google et réinitialisez votre mot de passe si besoin. L’app propose la biométrie sur les appareils compatibles. Modifiez votre nom et votre photo depuis le profil.</dd>
+              <dt>Fiabilité, badges et trophées</dt>
+              <dd>Consultez vos distinctions, l’historique des badges et le hall des trophées. L’app présente aussi des indicateurs de fiabilité. Une vérification avant invitation est réservée aux gestionnaires habilités.</dd>
+              <dt>Notifications et préférences</dt>
+              <dd>Retrouvez les alertes dans Notifications. Le profil permet de choisir la langue, de retrouver les visites guidées, de gérer l’abonnement ou d’activer un code d’accès offert.</dd>
+          </dl>
+        </details>
+        <details class="catalog-chapter" id="administration">
+          <summary>Outils réservés aux administrateurs Wallnkap</summary>
+          <dl>
+              <dt>Supervision et administration</dt>
+              <dd>Le cockpit regroupe les statistiques, la santé du service, l’activité et l’usage de la voix. Selon les autorisations, les équipes Wallnkap gèrent les rôles, les annonces, les versions de l’app, les erreurs et les codes d’accès.</dd>
+              <dt>Certification, signalements et quotas</dt>
+              <dd>Les outils internes couvrent la certification, les sanctions des Espaces Personnalité, les signalements, les corrections de fiabilité et les demandes de temps de voix.</dd>
+          </dl>
+        </details>
       </div>
-      <div class="feat-card">
-        <div class="feat-img" style="background:linear-gradient(135deg,rgba(60,90,224,.2),rgba(6,9,30,1));display:flex;align-items:center;justify-content:center">
-          <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="var(--blue2)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-        </div>
-        <div class="feat-body">
-          <span class="feat-tag ft-b">Sécurité</span>
-          <div class="feat-name">Authentification biométrique</div>
-          <div class="feat-desc">Face ID ou empreinte digitale requis à chaque session sensible. Vos identifiants ne quittent jamais votre appareil — stockage chiffré intégral.</div>
-        </div>
-      </div>
-      <div class="feat-card">
-        <div class="feat-img" style="background:linear-gradient(135deg,rgba(245,158,11,.15),rgba(6,9,30,1));display:flex;align-items:center;justify-content:center">
-          <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="6" height="6" rx="1"/><rect x="16" y="2" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="16" y="16" width="6" height="6" rx="1"/><path d="M9 5h6M5 9v6M19 9v6M9 19h6"/></svg>
-        </div>
-        <div class="feat-body">
-          <span class="feat-tag ft-gold">Transparence</span>
-          <div class="feat-name">Tirage vérifiable en direct</div>
-          <div class="feat-desc">L'algorithme de tirage est auditable par chaque membre. Résultats affichés en direct devant tout le groupe — aucune manipulation possible.</div>
-        </div>
-      </div>
-      <div class="feat-card">
-        <div class="feat-img" style="background:linear-gradient(135deg,rgba(34,197,94,.1),rgba(6,9,30,1));display:flex;align-items:center;justify-content:center">
-          <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#22C55E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-        </div>
-        <div class="feat-body">
-          <span class="feat-tag ft-g">Temps réel</span>
-          <div class="feat-name">Synchronisation instantanée</div>
-          <div class="feat-desc">Supabase Realtime synchronise chaque action entre tous les membres instantanément. Cotisations confirmées, notifications push, aucune attente.</div>
-        </div>
-      </div>
-      <div class="feat-card">
-        <div class="feat-img" style="background:linear-gradient(135deg,rgba(200,208,224,.08),rgba(6,9,30,1));display:flex;align-items:center;justify-content:center">
-          <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="var(--silver)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
-        </div>
-        <div class="feat-body">
-          <span class="feat-tag ft-s">Analytics</span>
-          <div class="feat-name">Rapports PDF intelligents</div>
-          <div class="feat-desc">Tableaux de bord automatiques, export PDF, historique complet des transactions. Chaque groupe dispose de sa propre comptabilité digitale.</div>
-        </div>
-      </div>
-    </div>
+    </section>
 
     <div class="cta-block">
-      <h2 class="cta-title">Toutes ces fonctionnalités, gratuitement pendant 30 jours</h2>
+      <h2 class="cta-title">Essayez Wallnkap gratuitement pendant 30 jours</h2>
       <p class="cta-desc">Pas de carte bancaire requise. Votre groupe est opérationnel en moins de 2 minutes.</p>
-      <a href="/telecharger" class="btn-primary">Commencer l'essai gratuit</a>
-      <a href="/tarifs" class="btn-ghost">Voir les tarifs</a>
+      <a href="/telecharger.html" class="btn-primary">Commencer l'essai gratuit</a>
+      <a href="/tarifs.html" class="btn-ghost">Voir les tarifs</a>
     </div>
-  </div>
+  </main>
 
   <footer>
-    <p>&copy; 2025 Wallnkap · <a href="/">Accueil</a> · <a href="/concept">Le concept</a> · <a href="/tarifs">Tarifs</a> · <a href="/#legal">Mentions légales</a> · <a href="mailto:contact@wallnkap.com">contact@wallnkap.com</a></p>
+    <p>&copy; 2025 Wallnkap · <a href="/">Accueil</a> · <a href="/concept.html">Le concept</a> · <a href="/tarifs.html">Tarifs</a> · <a href="/#legal">Mentions légales</a> · <a href="mailto:contact@wallnkap.com">contact@wallnkap.com</a></p>
   </footer>
+  <script>
+    function openLinkedChapter() {
+      const chapter = document.getElementById(location.hash.slice(1));
+      if (chapter instanceof HTMLDetailsElement) chapter.open = true;
+    }
+    openLinkedChapter();
+    window.addEventListener('hashchange', openLinkedChapter);
+  </script>
 </body>
 </html>
