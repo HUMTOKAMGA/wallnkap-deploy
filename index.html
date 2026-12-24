@@ -7,15 +7,20 @@
 
   <title>Wallnkap — Application Tontine Digitale | Épargne Rotative iOS & Android</title>
 
-  <!-- LCP preload — hero background image is the Largest Contentful Paint element -->
-  <link rel="preload" as="image" href="./images/hero_soft.webp" fetchpriority="high">
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="icon" type="image/png" href="./favicon.png" />
   <link rel="shortcut icon" type="image/png" href="./favicon.png" />
   <link rel="apple-touch-icon" href="./images/logo.jpg" />
   <meta name="theme-color" content="#06091E" />
+
+  <script>
+    // Apply the saved palette before the first paint.
+    try {
+      if (localStorage.getItem('wk_theme') === 'light') {
+        document.documentElement.dataset.theme = 'light';
+        document.querySelector('meta[name="theme-color"]').content = '#f7f9fd';
+      }
+    } catch {}
+  </script>
 
   <!-- SEO -->
   <meta name="author" content="Wallnkap" />
@@ -45,11 +50,6 @@
   <meta name="twitter:image" content="https://wallnkap.com/images/banniere.png" />
   <meta name="twitter:image:alt" content="Wallnkap — Application de tontine digitale" />
 
-  <!-- Polices chargées en NON bloquant : preload as=style puis bascule en stylesheet à l'onload.
-       Évite que la requête CSS Google Fonts bloque le 1er rendu (FCP/LCP). display=swap
-       affiche immédiatement le texte avec une police système, puis échange à l'arrivée. -->
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap"></noscript>
   <style>
     :root {
       --bg:      #06091E;
@@ -114,7 +114,7 @@
     }
     .nav-links{display:flex;gap:36px;list-style:none}
 
-    /* ── NAV · scrim de lisibilité (haut de page, hero sombre dans les 2 thèmes) ── */
+    /* ── NAV · scrim de lisibilité (haut de page, hero sombre) ── */
     nav::before{
       content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;
       background:linear-gradient(to bottom,rgba(6,9,30,.62),rgba(6,9,30,0));
@@ -131,9 +131,6 @@
     .nav-links a:hover,.nav-links a:focus-visible{color:#fff}
     nav.solid .nav-links a{color:#AEB9D6;text-shadow:none}
     nav.solid .nav-links a:hover,nav.solid .nav-links a:focus-visible{color:#fff}
-    [data-theme="light"] nav.solid .nav-links a{color:#33406B}
-    [data-theme="light"] nav.solid .nav-links a:hover,
-    [data-theme="light"] nav.solid .nav-links a:focus-visible{color:#0A1130}
     /* soulignement animé (vivant / fluide) + indicateur de section active */
     .nav-links a::after{
       content:'';position:absolute;left:0;right:0;bottom:-7px;height:2px;border-radius:2px;
@@ -144,7 +141,6 @@
     .nav-links a:focus-visible::after,
     .nav-links a.is-active::after{transform:scaleX(1)}
     .nav-links a.is-active{color:#fff}
-    [data-theme="light"] nav.solid .nav-links a.is-active{color:#0A1130}
 
     /* ── A11Y · focus visible homogène sur toute la nav ── */
     .nav-links a:focus-visible,.nav-cta:focus-visible,.lang-btn:focus-visible,
@@ -167,55 +163,8 @@
       display:flex;align-items:center;
       padding:130px 60px 100px;
     }
-    #hero-bg{
-      position: absolute;
-      inset: -4%;        /* oversized to absorb scale-down without showing edges */
-      z-index: 0;
-      background-image: url(images/hero_soft.webp);
-      background-size: cover;
-      background-position: center;
-      background-repeat: no-repeat;
-      opacity: .55;
-      transform: scale(1.06);  /* initial zoom — matches JS start value */
-      transform-origin: center center;
-      will-change: transform, opacity;
-    }
-    
-    #hero-canvas{position:absolute;inset:0;z-index:1}
-    .hero-glow{position:absolute;border-radius:50%;filter:blur(120px);pointer-events:none}
-    .hg1{width:700px;height:700px;background:rgba(60,90,224,.12);top:-150px;right:5%;z-index:0}
-    .hg2{width:400px;height:400px;background:rgba(107,138,255,.08);bottom:-100px;left:3%;z-index:0}
-    .hero-inner{
-      position:relative;z-index:2;
-      display:flex;align-items:center;gap:80px;
-      width:100%;max-width:1280px;margin:0 auto;
-    }
-    .hero-copy{flex:1;max-width:620px}
-    .eyebrow{
-      display:inline-flex;align-items:center;gap:8px;
-      background:rgba(60,90,224,.12);border:1px solid rgba(60,90,224,.35);
-      padding:6px 16px;border-radius:100px;
-      font-size:13px;font-weight:600;color:var(--blue2);
-      margin-bottom:28px;
-    }
-    .ew-dot{
-      width:6px;height:6px;border-radius:50%;background:var(--blue2);
-      animation:blink 2s ease-in-out infinite;
-    }
-    @keyframes blink{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.3;transform:scale(.7)}}
-    h1{
-      font-size:clamp(38px,5.5vw,72px);
-      font-weight:800;line-height:1.05;
-      letter-spacing:-0.03em;margin-bottom:24px;
-    }
     .grad{background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
     .grad2{background:var(--grad2);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-    .hero-desc{
-      font-size:clamp(16px,1.8vw,19px);
-      color:var(--muted);line-height:1.78;
-      margin-bottom:44px;max-width:520px;
-    }
-    .hero-ctas{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:56px}
     .btn-primary{
       display:flex;align-items:center;gap:10px;
       background:var(--grad);color:#fff;
@@ -233,110 +182,6 @@
       transition:transform .25s,background .25s;
     }
     .btn-ghost:hover{transform:translateY(-3px);background:rgba(255,255,255,.09)}
-    .hero-stats{display:flex;gap:48px}
-    .hs-n{
-      font-family:'Space Grotesk',sans-serif;
-      font-size:28px;font-weight:800;color:var(--text);
-      font-variant-numeric:tabular-nums;font-feature-settings:"tnum";
-    }
-    .hs-l{font-size:13px;color:var(--muted);margin-top:4px}
-
-    /* ── PHONE MOCKUP ── */
-    .hero-phone{flex-shrink:0;position:relative;width:300px}
-    .phone-wrap{
-      position:relative;width:272px;height:558px;
-      animation:phoneFloat 7s ease-in-out infinite;
-    }
-    @keyframes phoneFloat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-18px) rotate(-2deg)}}
-    .phone-shadow{
-      position:absolute;bottom:-28px;left:50%;transform:translateX(-50%);
-      width:180px;height:18px;
-      background:radial-gradient(ellipse,rgba(60,90,224,.3) 0%,transparent 70%);
-      filter:blur(8px);
-      animation:shadowP 7s ease-in-out infinite;
-    }
-    @keyframes shadowP{0%,100%{opacity:.8;width:180px}50%{opacity:.3;width:130px}}
-    .phone-frame{
-      width:272px;height:558px;border-radius:42px;
-      background:linear-gradient(145deg,#141c3a,#0b1028);
-      border:1.5px solid rgba(255,255,255,.13);
-      box-shadow:0 40px 80px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.07);
-      overflow:hidden;position:relative;
-    }
-    .phone-notch{
-      position:absolute;top:14px;left:50%;transform:translateX(-50%);
-      width:88px;height:26px;
-      background:#060912;border-radius:0 0 14px 14px;z-index:10;
-    }
-    .phone-screen{
-      width:100%;height:100%;
-      background:linear-gradient(180deg,#0d1532 0%,#080f1e 100%);
-      padding:50px 16px 20px;
-      display:flex;flex-direction:column;gap:10px;
-      overflow:hidden;
-    }
-    .ps-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:2px}
-    .ps-av{width:32px;height:32px;border-radius:50%;background:var(--grad)}
-    .ps-name{font-family:'Space Grotesk',sans-serif;font-size:13px;font-weight:700}
-    .ps-greeting{font-size:10px;color:var(--muted)}
-    .ps-bell{
-      width:30px;height:30px;border-radius:9px;
-      background:var(--card);border:1px solid var(--border);
-      display:flex;align-items:center;justify-content:center;
-    }
-    .ps-bal{
-      background:linear-gradient(135deg,rgba(60,90,224,.2),rgba(107,138,255,.1));
-      border:1px solid rgba(107,138,255,.3);
-      border-radius:16px;padding:14px;
-    }
-    .ps-bal-label{font-size:10px;color:var(--muted);margin-bottom:3px}
-    .ps-bal-amt{
-      font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:800;
-      background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;
-    }
-    .ps-bal-sub{font-size:10px;color:var(--blue2);margin-top:2px}
-    .ps-sec{font-size:10px;font-weight:700;color:var(--muted);letter-spacing:.08em;margin-top:2px}
-    .ps-card{
-      background:var(--card);border:1px solid var(--border);
-      border-radius:13px;padding:10px;
-      display:flex;align-items:center;gap:9px;
-      animation:slideCard .5s ease forwards;opacity:0;
-    }
-    .ps-card:nth-child(1){animation-delay:.2s}
-    .ps-card:nth-child(2){animation-delay:.35s}
-    .ps-card:nth-child(3){animation-delay:.5s}
-    @keyframes slideCard{from{opacity:0;transform:translateX(16px)}to{opacity:1;transform:translateX(0)}}
-    .ps-icon{width:34px;height:34px;border-radius:9px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:15px}
-    .ic-b{background:rgba(60,90,224,.2)}
-    .ic-s{background:rgba(180,190,210,.15)}
-    .ic-l{background:rgba(107,138,255,.2)}
-    .ps-tname{font-size:11px;font-weight:600;color:var(--text)}
-    .ps-tsub{font-size:9px;color:var(--muted);margin-top:2px}
-    .ps-progress{height:3px;background:rgba(255,255,255,.08);border-radius:2px;margin-top:5px;overflow:hidden}
-    .ps-bar{height:100%;border-radius:2px}
-    .ps-amt{font-family:'Space Grotesk',sans-serif;font-size:12px;font-weight:700;margin-left:auto;white-space:nowrap}
-
-    /* Floating badges */
-    .fbadge{
-      position:absolute;z-index:5;
-      background:rgba(9,14,42,.92);
-      backdrop-filter:blur(16px);
-      border:1px solid var(--border);
-      border-radius:14px;padding:10px 14px;
-      display:flex;align-items:center;gap:10px;
-      white-space:nowrap;
-      box-shadow:0 16px 40px rgba(0,0,0,.5);
-    }
-    .fb1{top:14%;right:-22px;animation:fb1 5s ease-in-out infinite}
-    .fb2{bottom:24%;right:-28px;animation:fb2 6s ease-in-out infinite .5s}
-    .fb3{bottom:10%;left:-18px;animation:fb3 5.5s ease-in-out infinite 1s}
-    @keyframes fb1{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
-    @keyframes fb2{0%,100%{transform:translateY(0)}50%{transform:translateY(10px)}}
-    @keyframes fb3{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
-    .fbi{width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:14px}
-    .fb-lbl{font-size:11px;font-weight:600;color:var(--text)}
-    .fb-sub{font-size:10px;color:var(--muted)}
-
     /* ── TICKER BELT ── */
     .ticker-belt{
       background:var(--navy);
@@ -347,32 +192,9 @@
     }
     .ticker-track{
       display:flex;gap:0;white-space:nowrap;
-      animation:tickerScroll 28s linear infinite;
+
       width:max-content;
     }
-    .ticker-track:hover,.ticker-track.paused{animation-play-state:paused}
-    @keyframes tickerScroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
-    /* Bouton pause animation (RGAA 13.8) */
-    .anim-pause-btn{
-      position:absolute;right:12px;top:50%;transform:translateY(-50%);
-      z-index:10;background:rgba(60,90,224,.15);border:1px solid var(--border);
-      color:var(--muted);border-radius:6px;padding:4px 8px;cursor:pointer;
-      font-size:12px;font-family:'Inter',sans-serif;font-weight:500;
-      display:flex;align-items:center;gap:5px;
-      transition:background .2s,color .2s;
-    }
-    .anim-pause-btn:hover{background:rgba(60,90,224,.35);color:var(--text)}
-    .testi-marquee-wrap{position:relative}
-    .testi-pause-btn{
-      position:absolute;top:-36px;right:0;
-      background:rgba(60,90,224,.15);border:1px solid var(--border);
-      color:var(--muted);border-radius:6px;padding:4px 10px;cursor:pointer;
-      font-size:12px;font-family:'Inter',sans-serif;font-weight:500;
-      display:flex;align-items:center;gap:5px;
-      transition:background .2s,color .2s;
-    }
-    .testi-pause-btn:hover{background:rgba(60,90,224,.35);color:var(--text)}
-    .testi-track.paused{animation-play-state:paused}
     .ticker-item{
       display:inline-flex;align-items:center;gap:8px;
       padding:0 36px;font-size:13px;font-weight:500;color:var(--muted);
@@ -674,7 +496,7 @@
     .showcase-scroll-wrap{max-width:1280px;margin:0 auto;overflow:hidden;padding:20px 60px;-webkit-mask:linear-gradient(to right,transparent 0,black 6%,black 94%,transparent 100%);mask:linear-gradient(to right,transparent 0,black 6%,black 94%,transparent 100%)}
     .showcase-track{
       display:flex;gap:22px;
-      animation:scrollTrack 32s linear infinite;
+
       width:max-content;
     }
     .showcase-track:hover{animation-play-state:paused}
@@ -779,6 +601,8 @@
       cursor:pointer;border:none;background:none;color:var(--muted);transition:all .25s;
     }
     .pt-btn.on{background:var(--grad);color:#fff}
+    .pt-btn .discount{font-size:11px}
+    .pt-btn:not(.on) .discount{color:var(--blue2)}
     .price-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;max-width:860px;margin:0 auto}
     .price-card{
       background:var(--card);border:1px solid var(--border);
@@ -1028,7 +852,7 @@
 
     /* ── REVEAL ── */
     .reveal{
-      opacity:0;transform:translateY(30px);
+      opacity:1;
       transition:opacity .7s cubic-bezier(.4,0,.2,1),transform .7s cubic-bezier(.4,0,.2,1);
     }
     .reveal.up{opacity:1;transform:translateY(0)}
@@ -1040,8 +864,6 @@
       nav,nav.solid{padding:16px 28px}
       .nav-links{display:none}
       #hero{padding:110px 28px 80px}
-      .hero-inner{flex-direction:column;gap:60px}
-      .hero-phone{align-self:center}
       .section{padding:80px 28px}
       .section-inner{padding:0 28px}
       .showcase-scroll-wrap{padding:20px 28px}
@@ -1058,7 +880,6 @@
       .stats-inner{grid-template-columns:repeat(2,1fr)}
       .testi-grid{grid-template-columns:1fr}
       .price-grid{grid-template-columns:1fr}
-      .hero-stats{gap:32px}
     }
     @media(max-width:640px){
       .feat-grid{grid-template-columns:1fr}
@@ -1078,38 +899,8 @@
          Replace with opaque fallback backgrounds. */
       *{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
       nav.solid{background:rgba(6,9,30,.98)!important}
-      .fbadge{background:rgba(6,9,30,.97)!important}
       .nav-mobile{background:rgba(6,9,30,.99)!important}
 
-      /* Animations réactivées sur mobile (lévitation badges/téléphone, glows hero, draw-orb).
-         Toutes en transform/opacity → GPU. draw-orb tourne aussi (à surveiller sur très vieux mobiles). */
-
-      /* Isolate the infinite marquees on their own GPU layer so they don't
-         repaint siblings, and skip their work while scrolled off-screen.
-         content-visibility:auto + contain-intrinsic-size avoids layout shift. */
-      .ticker-track,.testi-track,.showcase-track{
-        will-change:transform;
-        transform:translateZ(0);
-        backface-visibility:hidden;
-      }
-      #features,#showcase,#testimonials,#how,#innovation,#stats{
-        content-visibility:auto;
-        contain-intrinsic-size:auto 900px;
-      }
-
-      /* Hero background: reposition for portrait — show face toward top-center */
-      #hero-bg{
-        background-position: 65% top;
-        background-size: cover;
-        opacity: .55;
-      }
-    }
-    @media(max-width:640px){
-      #hero-bg{
-        background-position: 68% 8%;
-        background-size: cover;
-        opacity: .6;
-      }
     }
 
     /* ── FOCUS VISIBLE (RGAA 10.7) ── */
@@ -1154,53 +945,6 @@
       content:'';display:block;width:20px;height:1.5px;
       background:var(--grad-gold);flex-shrink:0;
     }
-
-    /* ── EYEBROW GOLD ── */
-    .eyebrow{
-      background:rgba(245,158,11,.1);border-color:rgba(245,158,11,.3);color:var(--gold);
-    }
-    .ew-dot{background:var(--gold)}
-
-    /* ── HERO GOLD GLOW ── */
-    .hg3{width:500px;height:500px;background:rgba(245,158,11,.05);bottom:0;left:15%;z-index:0}
-
-    /* ── PHONE RING GLOW ── */
-    .phone-ring{
-      position:absolute;inset:-14px;border-radius:56px;
-      border:1.5px solid rgba(245,158,11,.22);
-      animation:ringPulse 3s ease-in-out infinite;
-      pointer-events:none;z-index:4;
-    }
-    .phone-ring-2{
-      position:absolute;inset:-26px;border-radius:68px;
-      border:1px solid rgba(60,90,224,.12);
-      animation:ringPulse 3s ease-in-out infinite .9s;
-      pointer-events:none;z-index:4;
-    }
-    @keyframes ringPulse{0%,100%{opacity:.5;transform:scale(1)}50%{opacity:1;transform:scale(1.015)}}
-
-    /* ── SCROLL INDICATOR ── */
-    .scroll-indicator{
-      position:absolute;bottom:32px;left:50%;transform:translateX(-50%);
-      display:flex;flex-direction:column;align-items:center;gap:6px;
-      z-index:3;opacity:.45;
-    }
-    .scroll-indicator span{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
-    .scroll-mouse{
-      width:22px;height:34px;border-radius:11px;
-      border:1.5px solid rgba(255,255,255,.18);
-      display:flex;justify-content:center;padding-top:5px;
-    }
-    .scroll-wheel{
-      width:3px;height:6px;background:var(--gold);border-radius:2px;
-      animation:scrollW 1.8s ease-in-out infinite;
-    }
-    @keyframes scrollW{0%,100%{transform:translateY(0);opacity:1}50%{transform:translateY(8px);opacity:.25}}
-
-    /* ── FBADGE SVG ICONS ── */
-    .fbi-gold{background:rgba(245,158,11,.15)}
-    .fbi-blue{background:rgba(60,90,224,.2)}
-    .fbi-purple{background:rgba(139,92,246,.2)}
 
     /* ── NAV HAMBURGER ── */
     .nav-burger{
@@ -1274,7 +1018,7 @@
       -webkit-mask:linear-gradient(to right,transparent 0,black 6%,black 94%,transparent 100%);
       mask:linear-gradient(to right,transparent 0,black 6%,black 94%,transparent 100%);
     }
-    .testi-track{display:flex;gap:20px;width:max-content;animation:testiScroll 40s linear infinite}
+    .testi-track{display:flex;gap:20px;width:max-content;}
     .testi-track:hover{animation-play-state:paused}
     @keyframes testiScroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
     .testi-track .testi-card{min-width:340px;max-width:340px;flex-shrink:0}
@@ -1623,10 +1367,6 @@
     }
     .lang-btn.active{background:var(--grad);color:#fff;box-shadow:0 2px 8px rgba(60,90,224,.3)}
     .lang-btn:hover:not(.active){color:#fff;background:rgba(255,255,255,.12)}
-    /* mode clair, barre opaque : texte/contour sombres pour le contraste */
-    [data-theme="light"] nav.solid .lang-toggle{background:rgba(0,0,50,.05);border-color:rgba(0,0,50,.16)}
-    [data-theme="light"] nav.solid .lang-btn:not(.active){color:#33406B}
-    [data-theme="light"] nav.solid .lang-btn:hover:not(.active){color:#0A1130;background:rgba(0,0,50,.06)}
     .nav-lang-mobile{
       display:none;align-items:center;justify-content:center;gap:8px;
       padding:12px 0 4px;
@@ -1638,256 +1378,8 @@
       .nav-lang-mobile{display:flex}
     }
 
-    /* ── LIGHT THEME ── */
-    [data-theme="light"] {
-      /* Palette « Bleu Acier · Periwinkle » — fond teinté pour faire ressortir le verre */
-      --bg: #DDE4F4;
-      --bg2: #D2DCF0;
-      --navy: #E3E9F7;
-      --card: rgba(255,255,255,0.7);
-      --blue: #3C5AE0;
-      --blue2: #3C5AE0;
-      --blue3: #6B8AFF;
-      --silver: #5A6A8A;
-      --text: #141A3D;
-      --muted: #44507A;
-      --border: rgba(20,26,61,0.12);
-      --grad: linear-gradient(135deg,#3C5AE0 0%,#7A9AFF 100%);
-      --gold: #B87612;
-      --gold2: #D49210;
-      --glass: rgba(255,255,255,0.6);
-      --glass-border: rgba(0,0,50,0.12);
-    }
-
-    /* ── LIGHT MODE — Hero legibility via glassmorphism ──
-       Instead of a flat opaque scrim, frost the photo *behind the copy* with a
-       glossy, near-transparent glass panel. The backdrop blur is what makes
-       the text readable while keeping the luxurious see-through glass look. */
-    /* Hero light mode: reproduce the dark-mode mood — image at low opacity
-       over a dark canvas, instead of a washed-out near-white veil. */
-    [data-theme="light"] #hero{ background:#0a0f24; }
-    [data-theme="light"] #hero-bg{ opacity:.6; }
-    [data-theme="light"] .hero-copy{
-      background:
-        linear-gradient(115deg, transparent 30%, rgba(255,255,255,.40) 43%, transparent 56%),
-        linear-gradient(135deg, rgba(255,255,255,.82) 0%, rgba(255,255,255,.66) 100%);
-      -webkit-backdrop-filter:blur(28px) saturate(160%);
-      backdrop-filter:blur(28px) saturate(160%);
-      border:1px solid rgba(255,255,255,.6);
-      border-radius:30px;
-      padding:44px 46px;
-      box-shadow:0 24px 70px rgba(20,35,80,.14),
-                 inset 0 1px 0 rgba(255,255,255,.78);
-    }
-    [data-theme="light"] .eyebrow{
-      background:rgba(255,255,255,.40);
-      -webkit-backdrop-filter:blur(6px);
-      backdrop-filter:blur(6px);
-      border-color:rgba(184,118,18,.45);
-      color:#7A4D0E;
-    }
-    [data-theme="light"] .ew-dot{ background:#B87612; }
-    [data-theme="light"] .hero-desc{ color:#27314F; }
-    /* Mobile: hero badge pill stays readable without the glass card */
-    @media(max-width:1024px){
-      [data-theme="light"] .eyebrow{ background:rgba(255,255,255,.85); }
-    }
-
-    /* Nav */
-    [data-theme="light"] nav.solid {
-      background: rgba(221,228,244,.92);
-      box-shadow: 0 4px 24px rgba(20,26,61,.12);
-    }
-    [data-theme="light"] .nav-mobile {
-      background: rgba(221,228,244,.98);
-      box-shadow: 0 4px 24px rgba(20,26,61,.14);
-    }
-    /* Floating badges */
-    [data-theme="light"] .fbadge {
-      background: rgba(255,255,255,.95);
-      border-color: rgba(0,0,80,.1);
-      box-shadow: 0 8px 32px rgba(0,0,80,.12);
-    }
-    /* Concept image overlay */
-    [data-theme="light"] .concept-overlay {
-      background: linear-gradient(to top,rgba(232,237,255,.7) 0%,transparent 55%);
-    }
-    /* How section dashboard overlay */
-    [data-theme="light"] .dash-overlay {
-      background: rgba(242,245,255,.92);
-      border-color: rgba(0,0,80,.1);
-    }
-    /* Cookie banner */
-    [data-theme="light"] .cookie-inner {
-      background: rgba(255,255,255,.98);
-      border-color: rgba(0,0,80,.1);
-      box-shadow: 0 -4px 24px rgba(0,0,80,.1);
-    }
-    /* Innovation strip */
-    [data-theme="light"] #innovation {
-      background: linear-gradient(135deg,rgba(60,90,224,.05) 0%,rgba(107,138,255,.03) 100%);
-    }
-
-    /* ════════════ HIVER GLACIAL · mode clair ════════════ */
-    /* sections positionnées (pour neige/aurores en couches) */
     #concept,#features{position:relative;overflow:hidden}
     #concept>.section,#features>.section{position:relative;z-index:1}
-    /* dégradés glaciaux */
-    [data-theme="light"] #concept,
-    [data-theme="light"] #features{
-      background:linear-gradient(180deg,#E1E8F7 0%,#CCD7F0 55%,#DCE3F6 100%);
-    }
-    [data-theme="light"] #innovation{
-      background:linear-gradient(180deg,#DCE3F6 0%,#C7D2EE 55%,#D8E0F4 100%);
-    }
-    /* aurores periwinkle dérivantes (concept & features) */
-    [data-theme="light"] #concept::before,
-    [data-theme="light"] #features::before{
-      content:'';position:absolute;inset:-15%;z-index:0;pointer-events:none;
-      background:
-        radial-gradient(40% 50% at 16% 12%,rgba(157,180,240,.55),transparent 70%),
-        radial-gradient(36% 46% at 86% 82%,rgba(185,200,242,.5),transparent 72%),
-        radial-gradient(30% 38% at 60% 32%,rgba(124,150,225,.32),transparent 70%);
-      filter:blur(34px);
-      animation:wkAurora 16s ease-in-out infinite alternate;
-    }
-    @keyframes wkAurora{
-      0%{transform:translate3d(0,0,0) scale(1)}
-      100%{transform:translate3d(0,-24px,0) scale(1.09)}
-    }
-    /* ambient techno + glow concept recolorés en periwinkle */
-    [data-theme="light"] #innovation .inno-ambient{
-      background:
-        radial-gradient(34% 46% at 14% 18%,rgba(157,180,240,.6),transparent 70%),
-        radial-gradient(32% 44% at 86% 84%,rgba(185,200,242,.5),transparent 72%);
-    }
-    [data-theme="light"] .concept-glow{
-      background:
-        radial-gradient(45% 45% at 28% 22%,rgba(157,180,240,.6),transparent 70%),
-        radial-gradient(42% 42% at 82% 86%,rgba(185,200,242,.45),transparent 72%);
-    }
-    /* couche neige (canvas, injectée par GSAP) */
-    .wk-snow{position:absolute;inset:0;z-index:0;pointer-events:none;opacity:0;transition:opacity 1s ease}
-    [data-theme="light"] .wk-snow{opacity:1}
-    @media (prefers-reduced-motion: reduce){
-      [data-theme="light"] #concept::before,
-      [data-theme="light"] #features::before{animation:none}
-    }
-    /* Inno cards */
-    [data-theme="light"] .inno-card {
-      background: rgba(255,255,255,.75);
-      border-color: rgba(0,0,80,.1);
-    }
-    /* Inno icon wraps */
-    [data-theme="light"] .inno-icon-wrap {
-      background: rgba(60,90,224,.08);
-    }
-    /* Stat boxes */
-    [data-theme="light"] .stat-box {
-      border-radius: 18px;
-      background: rgba(255,255,255,.7);
-      padding: 24px;
-      border: 1px solid rgba(0,0,80,.08);
-    }
-    /* Price cards */
-    [data-theme="light"] .price-card {
-      background: rgba(255,255,255,.8);
-      border-color: rgba(0,0,80,.1);
-      box-shadow: 0 8px 32px rgba(0,0,80,.06);
-    }
-    [data-theme="light"] .price-card.hot {
-      background: rgba(255,255,255,.95);
-      box-shadow: 0 16px 48px rgba(60,90,224,.15);
-    }
-    /* Footer */
-    [data-theme="light"] footer { background: #D6DEF0; }
-    [data-theme="light"] .f-newsletter {
-      background: rgba(255,255,255,.75);
-      border-color: rgba(0,0,80,.08);
-    }
-    [data-theme="light"] .f-nl-form input {
-      background: rgba(255,255,255,.9);
-      border-color: rgba(0,0,80,.12);
-      color: #06091E;
-    }
-    [data-theme="light"] .f-social,
-    [data-theme="light"] .f-app-btn {
-      background: rgba(255,255,255,.6);
-      border-color: rgba(0,0,80,.1);
-      color: #06091E;
-    }
-    [data-theme="light"] .f-contact-icon { background: rgba(60,90,224,.06); }
-    [data-theme="light"] .f-bottom { border-top-color: rgba(0,0,80,.08); }
-    /* Feature cards */
-    [data-theme="light"] .feat-card {
-      box-shadow: 0 4px 24px rgba(0,0,80,.06);
-    }
-    /* Testimonial cards */
-    [data-theme="light"] .testi-card {
-      background: rgba(255,255,255,.8);
-      border-color: rgba(0,0,80,.1);
-    }
-    /* Showcase cards */
-    [data-theme="light"] .sc-card {
-      background: #ffffff;
-      border-color: rgba(0,0,0,.08);
-      box-shadow: 0 8px 32px rgba(60,90,224,.10), 0 2px 8px rgba(0,0,0,.05);
-    }
-    [data-theme="light"] .sc-screen {
-      position: relative;
-      margin: 12px 12px 0;
-      border-radius: 14px 14px 0 0;
-      overflow: hidden;
-      box-shadow: 0 2px 12px rgba(60,90,224,.12);
-    }
-    [data-theme="light"] .sc-screen::before {
-      content: '';
-      position: absolute;
-      top: 8px; left: 50%; transform: translateX(-50%);
-      width: 30px; height: 3px;
-      background: rgba(60,90,224,.18);
-      border-radius: 99px;
-      z-index: 2;
-    }
-    [data-theme="light"] .sc-label {
-      color: #0f172a;
-      border-top: 1px solid rgba(0,0,0,.06);
-      margin: 10px 4px 0;
-      padding-top: 10px;
-    }
-    [data-theme="light"] .sc-sub {
-      color: #64748b;
-      margin-bottom: 4px;
-    }
-    /* Showcase screen – cold light palette */
-    [data-theme="light"] .scr-dark,
-    [data-theme="light"] .scr-mid {
-      background: linear-gradient(180deg, #eef2ff 0%, #dde6ff 100%);
-    }
-    [data-theme="light"] .scr-row {
-      background: rgba(255,255,255,.9);
-      border-color: rgba(60,90,224,.14);
-    }
-    [data-theme="light"] .scr-line {
-      background: rgba(60,90,224,.14);
-    }
-    [data-theme="light"] .sc-b {
-      background: rgba(60,90,224,.1);
-      color: #3c5ae0;
-    }
-    [data-theme="light"] .sc-s {
-      background: rgba(90,106,138,.1);
-      color: #5a6a8a;
-    }
-    [data-theme="light"] .draw-orb {
-      background: radial-gradient(circle, rgba(60,90,224,.45) 0%, transparent 70%);
-    }
-    [data-theme="light"] .draw-ring {
-      border-color: rgba(60,90,224,.25);
-    }
-    [data-theme="light"] .draw-ring:nth-child(2) {
-      border-color: rgba(60,90,224,.12);
-    }
     .sc-badge-locked {
       background: rgba(255,255,255,.02);
       border: 1px dashed rgba(255,255,255,.08);
@@ -1896,227 +1388,11 @@
       text-align: center;
       opacity: .35;
     }
-    [data-theme="light"] .sc-badge-locked {
-      background: rgba(60,90,224,.05);
-      border-color: rgba(60,90,224,.2);
-    }
-    [data-theme="light"] .sc-progress-track {
-      background: rgba(60,90,224,.1) !important;
-    }
-    /* Phone hero mockup – cold light palette */
-    [data-theme="light"] .phone-frame {
-      border-color: rgba(255,255,255,.06);
-      box-shadow: 0 24px 64px rgba(60,90,224,.18), 0 6px 20px rgba(0,0,0,.08), inset 0 1px 0 rgba(255,255,255,.06);
-    }
-    [data-theme="light"] .phone-screen {
-      background: linear-gradient(180deg, #eef2ff 0%, #dde6ff 100%);
-    }
-    [data-theme="light"] .ps-progress {
-      background: rgba(60,90,224,.1);
-    }
-    [data-theme="light"] .ps-bell {
-      background: rgba(255,255,255,.75);
-      border-color: rgba(60,90,224,.14);
-    }
-    [data-theme="light"] .ps-card {
-      background: rgba(255,255,255,.8);
-      border-color: rgba(60,90,224,.12);
-    }
-    [data-theme="light"] .ic-s {
-      background: rgba(90,106,138,.12);
-    }
-    [data-theme="light"] .phone-shadow {
-      background: radial-gradient(ellipse, rgba(60,90,224,.15) 0%, transparent 70%);
-    }
-    /* Legal cards */
-    [data-theme="light"] .legal-card {
-      background: rgba(255,255,255,.8);
-      border-color: rgba(0,0,80,.1);
-    }
-    /* FAQ */
-    [data-theme="light"] .faq-item-l {
-      background: rgba(255,255,255,.7);
-      border-color: rgba(0,0,80,.1);
-    }
-    /* App badge download buttons */
-    [data-theme="light"] .app-badge {
-      background: rgba(255,255,255,.1);
-      border-color: rgba(255,255,255,.2);
-    }
-    /* Step number circles */
-    [data-theme="light"] .step-num {
-      background: var(--bg2);
-    }
-    /* Mentions cards */
-    [data-theme="light"] .ment-card {
-      background: rgba(255,255,255,.7);
-      border-color: rgba(0,0,80,.1);
-    }
-    /* Plan tiles in legal */
-    [data-theme="light"] .plan-tile {
-      background: rgba(255,255,255,.7);
-      border-color: rgba(0,0,80,.1);
-    }
-    /* Hero glow adjust */
-    [data-theme="light"] .hg1 { background: rgba(60,90,224,.06); }
-    [data-theme="light"] .hg2 { background: rgba(107,138,255,.04); }
-    /* Legal warn */
-    [data-theme="light"] .legal-warn {
-      background: rgba(245,159,11,.08);
-      border-color: rgba(184,118,18,.2);
-    }
-    /* Restriction items */
-    [data-theme="light"] .restr-item svg path,
-    [data-theme="light"] .restr-item svg rect { color: var(--muted); }
 
-    /* ════════════ LIGHT MODE — UNIFIED GLASSMORPHISM ════════════
-       Glossy, near-transparent frosted glass on every surface. Scoped to
-       desktop/tablet-large because backdrop-filter is force-disabled ≤1024px
-       (perf) — mobile keeps the readable semi-opaque backgrounds above. */
-    @media (min-width:1025px){
-      [data-theme="light"] .feat-card,
-      [data-theme="light"] .cp,
-      [data-theme="light"] .testi-card,
-      [data-theme="light"] .inno-card,
-      [data-theme="light"] .stat-box,
-      [data-theme="light"] .price-card,
-      [data-theme="light"] .legal-card,
-      [data-theme="light"] .faq-item-l,
-      [data-theme="light"] .ment-card,
-      [data-theme="light"] .plan-tile,
-      [data-theme="light"] .f-newsletter,
-      [data-theme="light"] .cookie-inner,
-      [data-theme="light"] .dash-overlay,
-      [data-theme="light"] nav.solid,
-      [data-theme="light"] .fbadge,
-      [data-theme="light"] .ps-card,
-      [data-theme="light"] .ps-bell,
-      [data-theme="light"] .app-badge,
-      [data-theme="light"] .f-social,
-      [data-theme="light"] .f-app-btn{
-        background:
-          linear-gradient(115deg, transparent 32%, rgba(255,255,255,.22) 44%, transparent 56%),
-          linear-gradient(135deg, rgba(255,255,255,.22) 0%, rgba(255,255,255,.05) 100%) !important;
-        -webkit-backdrop-filter:blur(22px) saturate(160%);
-        backdrop-filter:blur(22px) saturate(160%);
-        border:1px solid rgba(255,255,255,.6) !important;
-        box-shadow:0 14px 44px rgba(20,35,80,.10),
-                   inset 0 1px 0 rgba(255,255,255,.78) !important;
-      }
-      /* Highlighted plan stays more present + brand-blue glow */
-      [data-theme="light"] .price-card.hot{
-        background:linear-gradient(135deg,
-          rgba(255,255,255,.55) 0%,
-          rgba(255,255,255,.30) 100%) !important;
-        box-shadow:0 22px 60px rgba(60,90,224,.20),
-                   inset 0 1px 0 rgba(255,255,255,.85) !important;
-      }
-      /* Glass nav: a touch more frost so links stay crisp over content */
-      [data-theme="light"] nav.solid{
-        background:linear-gradient(135deg,
-          rgba(255,255,255,.55) 0%,
-          rgba(255,255,255,.40) 100%) !important;
-        -webkit-backdrop-filter:blur(26px) saturate(160%);
-        backdrop-filter:blur(26px) saturate(160%);
-      }
-    }
-
-    /* ════════════ DARK MODE — UNIFIED GLASSMORPHISM ════════════
-       Same glossy frosted treatment, navy-tinted, on every surface.
-       Dark mode = absence of data-theme → scoped with :not([data-theme=light]). */
-    html:not([data-theme="light"]) .hero-copy{
-      background:
-        linear-gradient(115deg, transparent 30%, rgba(255,255,255,.12) 43%, transparent 56%),
-        linear-gradient(135deg, rgba(255,255,255,.08) 0%, rgba(255,255,255,.02) 100%);
-      -webkit-backdrop-filter:blur(26px) saturate(145%);
-      backdrop-filter:blur(26px) saturate(145%);
-      border:1px solid rgba(255,255,255,.14);
-      border-radius:30px;
-      padding:44px 46px;
-      box-shadow:0 24px 70px rgba(0,0,0,.38),
-                 inset 0 1px 0 rgba(255,255,255,.16);
-    }
-    @media (min-width:1025px){
-      html:not([data-theme="light"]) .feat-card,
-      html:not([data-theme="light"]) .testi-card,
-      html:not([data-theme="light"]) .inno-card,
-      html:not([data-theme="light"]) .stat-box,
-      html:not([data-theme="light"]) .price-card,
-      html:not([data-theme="light"]) .legal-card,
-      html:not([data-theme="light"]) .faq-item-l,
-      html:not([data-theme="light"]) .ment-card,
-      html:not([data-theme="light"]) .plan-tile,
-      html:not([data-theme="light"]) .f-newsletter,
-      html:not([data-theme="light"]) .cookie-inner,
-      html:not([data-theme="light"]) .dash-overlay,
-      html:not([data-theme="light"]) nav.solid,
-      html:not([data-theme="light"]) .fbadge,
-      html:not([data-theme="light"]) .ps-card,
-      html:not([data-theme="light"]) .ps-bell,
-      html:not([data-theme="light"]) .app-badge,
-      html:not([data-theme="light"]) .f-social,
-      html:not([data-theme="light"]) .f-app-btn{
-        background:
-          linear-gradient(115deg, transparent 32%, rgba(255,255,255,.09) 44%, transparent 56%),
-          linear-gradient(135deg, rgba(255,255,255,.08) 0%, rgba(255,255,255,.02) 100%) !important;
-        -webkit-backdrop-filter:blur(22px) saturate(150%);
-        backdrop-filter:blur(22px) saturate(150%);
-        border:1px solid rgba(255,255,255,.13) !important;
-        box-shadow:0 14px 44px rgba(0,0,0,.35),
-                   inset 0 1px 0 rgba(255,255,255,.13) !important;
-      }
-      html:not([data-theme="light"]) .price-card.hot{
-        background:
-          linear-gradient(135deg, rgba(60,90,224,.24) 0%, rgba(255,255,255,.04) 100%) !important;
-        border-color:rgba(107,138,255,.42) !important;
-        box-shadow:0 22px 60px rgba(60,90,224,.30),
-                   inset 0 1px 0 rgba(255,255,255,.18) !important;
-      }
-      html:not([data-theme="light"]) nav.solid{
-        background:linear-gradient(135deg, rgba(12,16,44,.55) 0%, rgba(12,16,44,.32) 100%) !important;
-        -webkit-backdrop-filter:blur(26px) saturate(150%);
-        backdrop-filter:blur(26px) saturate(150%);
-      }
-    }
-
-    /* ════════════ MOBILE — targeted glass (nav only) ════════════
-       Only the nav keeps the glass on mobile (cheap, single layer). The hero
-       copy is intentionally FREE (no glass block) — text sits over the photo. */
-    @media (max-width:1024px){
-      nav.solid{
-        -webkit-backdrop-filter:blur(18px) saturate(150%) !important;
-        backdrop-filter:blur(18px) saturate(150%) !important;
-      }
-      [data-theme="light"] nav.solid{
-        background:linear-gradient(135deg, rgba(255,255,255,.55) 0%, rgba(255,255,255,.4) 100%) !important;
-      }
-      html:not([data-theme="light"]) nav.solid{
-        background:linear-gradient(135deg, rgba(12,16,44,.55) 0%, rgba(12,16,44,.34) 100%) !important;
-      }
-      /* Hero: no glass card on mobile — free over the photo, like before */
-      [data-theme="light"] .hero-copy,
-      html:not([data-theme="light"]) .hero-copy{
-        background:none !important;
-        -webkit-backdrop-filter:none !important;
-        backdrop-filter:none !important;
-        border:0 !important;
-        border-radius:0 !important;
-        box-shadow:none !important;
-        padding:0 !important;
-      }
-      /* The hero photo is dark on mobile too → light-mode text must be light
-         so it stays readable directly over the photo (no glass card here). */
-      [data-theme="light"] .hero-copy h1{ color:#FFFFFF; }
-      [data-theme="light"] .hero-desc{ color:#D6E0FA; }
-      [data-theme="light"] .hs-n{ color:#FFFFFF; }
-      [data-theme="light"] .hs-l{ color:#C2CEEC; }
-    }
-
-    /* ── THEME TOGGLE BUTTON ── */
     .theme-toggle {
       width: 38px; height: 38px;
       border-radius: 12px;
-      /* visible d'emblée sur le hero sombre (les 2 thèmes, barre transparente) */
+      /* visible d'emblée sur le hero sombre */
       background: rgba(255,255,255,.12);
       border: 1px solid rgba(255,255,255,.22);
       backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
@@ -2126,19 +1402,10 @@
       color: #EAF0FF;
       flex-shrink: 0;
     }
-    /* barre opaque en mode clair → contour + icône foncés pour le contraste */
-    [data-theme="light"] nav.solid .theme-toggle {
-      background: rgba(0,0,50,.06);
-      border-color: rgba(0,0,50,.2);
-      color: #2A3556;
-    }
     .theme-toggle:hover {
       background: rgba(255,255,255,.18); color: #fff;
       border-color: rgba(255,255,255,.32);
       box-shadow: 0 0 18px rgba(60,90,224,.35);
-    }
-    [data-theme="light"] nav.solid .theme-toggle:hover {
-      background: rgba(0,0,50,.1); color:#0A1130; border-color: rgba(0,0,50,.28);
     }
     .theme-toggle:active { transform: scale(.92); }
     .theme-toggle .icon-sun { display: block; }
@@ -2262,75 +1529,6 @@
       width: 100%;
       aspect-ratio: 1;
     }
-    /* Polaroid card (light mode) */
-    .polaroid-card {
-      background: #fff;
-      padding: 6px 6px 22px;
-      box-shadow: 0 3px 14px rgba(0,0,0,.18), 0 1px 3px rgba(0,0,0,.1);
-      filter: blur(0);
-      will-change: transform, opacity;
-    }
-    .polaroid-card img {
-      display: block;
-      width: 60px; height: 60px;
-      object-fit: cover;
-    }
-    .polaroid-card span {
-      position: absolute;
-      bottom: 5px; left: 0; right: 0;
-      text-align: center;
-      font-family: 'Space Grotesk', system-ui, sans-serif;
-      font-size: 7.5px; font-weight: 600;
-      color: #333; letter-spacing: .04em;
-    }
-    /* Dark-mode photo card */
-    .polaroid-card.dark-card {
-      background: rgba(8, 16, 52, 0.88);
-      border: 1px solid rgba(80, 140, 255, 0.22);
-      box-shadow: 0 4px 24px rgba(0,0,0,.55), 0 0 0 1px rgba(0,180,255,.1);
-      padding: 5px 5px 20px;
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-    }
-    .polaroid-card.dark-card img {
-      border-radius: 2px;
-    }
-    .polaroid-card.dark-card span {
-      color: rgba(160, 200, 255, 0.9);
-      font-size: 7px;
-      font-weight: 700;
-      letter-spacing: .08em;
-      text-transform: uppercase;
-    }
-    /* Pulsing marker (dark mode) */
-    .gm-pulse {
-      position: absolute;
-      width: 24px; height: 24px;
-      transform: translate(-50%,-50%);
-      pointer-events: none;
-    }
-    .gm-pulse span {
-      position: absolute;
-      inset: 0;
-      border-radius: 50%;
-      border: 1.5px solid rgba(0,210,255,.85);
-      animation: gmpRing 2.4s ease-out infinite;
-    }
-    .gm-pulse span:nth-child(2) { animation-delay: 1.2s; }
-    .gm-pulse i {
-      position: absolute;
-      width: 6px; height: 6px;
-      border-radius: 50%;
-      background: #00e5ff;
-      top: 50%; left: 50%;
-      transform: translate(-50%,-50%);
-      box-shadow: 0 0 8px 2px rgba(0,210,255,.6);
-      font-style: normal;
-    }
-    @keyframes gmpRing {
-      0%   { transform: scale(.2);  opacity: .9; }
-      100% { transform: scale(2.6); opacity: 0;  }
-    }
     @media (max-width: 1024px) {
       .global-grid { grid-template-columns: 1fr; gap: 48px; }
       .globe-wrap { max-width: 340px; }
@@ -2342,17 +1540,20 @@
 
   </style>
   <link rel="stylesheet" href="./product-updates.css">
-  <script type="module" crossorigin src="./assets/index-DzmW6gp1.js"></script>
+  <link rel="preload" as="image" href="./images/hero_soft.webp">
+  <script type="module" crossorigin src="./assets/index-DSZHbTwc.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-ChTO-ogg.css">
 </head>
 <body>
 
 <!-- ═══ FOND FIXE CROSS-FADE (Concept · Technologie · Monde · Tarifs) ═══ -->
 <div id="bg-stage" aria-hidden="true">
+  <canvas id="current"></canvas>
   <div class="bg-img" data-sec="concept"></div>
   <div class="bg-img" data-sec="innovation"></div>
   <div class="bg-img" data-sec="global"></div>
   <div class="bg-img" data-sec="pricing"></div>
-  <div class="bg-img" data-sec="download"></div>
+
 </div>
 
 <!-- Skip link (RGAA 12.1) -->
@@ -2362,7 +1563,7 @@
 <header>
 <nav id="nav" aria-label="Navigation principale">
   <a href="/" class="nav-logo" aria-label="Wallnkap — Accueil">
-    <img src="images/logo-sm.webp" alt="Wallnkap" width="36" height="36" fetchpriority="high">
+    <img src="images/logo-sm.webp" alt="" width="36" height="36" fetchpriority="high">
     <span class="nav-logo-txt">Wallnkap</span>
   </a>
   <ul class="nav-links">
@@ -2377,6 +1578,7 @@
       <button class="lang-btn active" data-lang="fr" aria-pressed="true" aria-label="Français">FR</button>
       <button class="lang-btn" data-lang="en" aria-pressed="false" aria-label="English">EN</button>
     </div>
+    <button id="motion" type="button" aria-label="Animations" title="Animations" aria-pressed="true"><svg aria-hidden="true" viewBox="0 0 20 20" fill="currentColor" width="18" height="18"><path d="M5 4h3v12H5zm7 0h3v12h-3z"/></svg></button>
     <button class="theme-toggle" id="themeToggle" aria-label="Basculer le thème" aria-pressed="false">
       <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
       <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
@@ -2413,126 +1615,54 @@
 <!-- ═══ HERO ═══ -->
 <section id="hero" aria-labelledby="hero-heading">
   <div id="hero-bg" aria-hidden="true"></div>
-  <canvas id="hero-canvas" aria-hidden="true"></canvas>
-  <div class="hero-glow hg1"></div>
-  <div class="hero-glow hg2"></div>
-  <div class="hero-glow hg3"></div>
-  <div class="hero-inner">
-
-    <div class="hero-copy">
-      <div class="eyebrow reveal">
-        <span class="ew-dot"></span>
-        <span data-i18n="hero.eyebrow">Disponible sur iOS &amp; Android</span>
-      </div>
-      <h1 id="hero-heading" class="reveal d1" data-i18n-html="hero.h1">
-        La tontine,<br>
-        comme vous ne<br>
-        l'avez jamais <span class="grad">vécue.</span>
-      </h1>
-      <p class="hero-desc reveal d2" data-i18n="hero.desc">Organisez vos tours, suivez les cotisations et retrouvez votre groupe, même à distance. La tontine africaine, sur iOS et Android.</p>
-      <div class="hero-ctas reveal d3">
-        <a href="#download" class="btn-primary">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+  <div class="voyage">
+    <div class="opening hero-copy">
+      <p class="kicker"><i></i><span data-i18n="hero.eyebrow">Disponible sur iOS &amp; Android</span></p>
+      <h1 id="hero-heading" data-i18n-html="hero.h1">La tontine,<br>comme vous ne<br>l’avez jamais <span>vécue.</span></h1>
+      <p class="lead hero-desc" data-i18n="hero.desc">Organisez vos tours, suivez les cotisations et retrouvez votre groupe, même à distance. La tontine africaine, sur iOS et Android.</p>
+      <div class="hero-ctas journey-actions">
+        <a href="#download" class="btn-primary journey-primary">
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
           App Store
         </a>
         <a href="#download" class="btn-ghost">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M3.18 23.76c.3.17.64.24.98.2l13.08-12.08-2.74-2.74-11.32 14.62zm16.1-9.96l2.38-1.38c.45-.26.45-.69 0-.95l-2.5-1.44-2.89 2.89 2.89 2.89zm-3.07-11.52L3.14.23c-.35-.2-.74-.2-1.04-.03l11.54 11.54 2.57-2.57v.01zM2.1.23c-.38.22-.6.6-.6 1.1v20.84c0 .49.22.88.6 1.1l.1.06 11.66-11.66v-.27L2.1.23z"/></svg>
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M3 2.2v19.6L13 12ZM4.5 1.8l9.4 9.3 2.9-2.9Zm0 20.4 12.3-6.4-2.9-2.9ZM15 12l3 3 4-2.2c.7-.4.7-1.2 0-1.6L18 9Z"/></svg>
           Google Play
         </a>
       </div>
-      <div class="hero-stats reveal d4">
-        <div><div class="hs-n" data-count="500" data-suffix="+">0</div><div class="hs-l" data-i18n="hero.stat.groups">Groupes actifs</div></div>
-        <div><div class="hs-n" data-count="10000" data-suffix="+">0</div><div class="hs-l" data-i18n="hero.stat.members">Membres</div></div>
-        <div><div class="hs-n" data-static="4.8★">0</div><div class="hs-l" data-i18n="hero.stat.rating">Note App Store</div></div>
+      <div class="hero-stats">
+        <div><strong>500+</strong><span data-i18n="hero.stat.groups">Groupes actifs</span></div>
+        <div><strong>10 000+</strong><span data-i18n="hero.stat.members">Membres</span></div>
+        <div><strong data-i18n="hero.score">4,8 ★</strong><span data-i18n="hero.stat.rating">Note App Store</span></div>
       </div>
     </div>
-
-    <!-- phone mockup -->
-    <div class="hero-phone reveal d2">
-      <div class="phone-wrap">
-        <div class="phone-ring"></div>
-        <div class="phone-ring-2"></div>
-        <div class="fbadge fb1">
-          <div class="fbi fbi-gold">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2"/><path d="M1 10h22"/></svg>
-          </div>
-          <div><div class="fb-lbl" data-i18n="hero.badge1">Cotisation enregistrée</div><div class="fb-sub" data-i18n="hero.badge1.sub">+200 € · Tour #3</div></div>
-        </div>
-        <div class="fbadge fb2">
-          <div class="fbi fbi-blue">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--blue2)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
-          </div>
-          <div><div class="fb-lbl" data-i18n="hero.badge2">Badge obtenu</div><div class="fb-sub" data-i18n="hero.badge2.sub">Ponctualité parfaite</div></div>
-        </div>
-        <div class="fbadge fb3">
-          <div class="fbi fbi-purple">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#A78BFA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
-          </div>
-          <div><div class="fb-lbl" data-i18n="hero.badge3">Tirage dans 2h</div><div class="fb-sub" data-i18n="hero.badge3.sub">Groupe Famille · 8 membres</div></div>
-        </div>
-        <div class="phone-frame">
-          <div class="phone-notch"></div>
-          <div class="phone-screen">
-            <div class="ps-header">
-              <div style="display:flex;align-items:center;gap:9px">
-                <div class="ps-av"></div>
-                <div><div class="ps-greeting">Bonjour 👋</div><div class="ps-name">Aminata K.</div></div>
-              </div>
-              <div class="ps-bell">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--muted)" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
-              </div>
-            </div>
-            <div class="ps-bal">
-              <div class="ps-bal-label">Solde total épargné</div>
-              <div class="ps-bal-amt">2 450 €</div>
-              <div class="ps-bal-sub">↑ +320 € ce mois</div>
-            </div>
-            <div class="ps-sec">MES TONTINES</div>
-            <div class="ps-card">
-              <div class="ps-icon ic-b" aria-hidden="true">🏠</div>
-              <div style="flex:1">
-                <div class="ps-tname">Tontine Famille</div>
-                <div class="ps-tsub">Tour 3/8 · 12 membres</div>
-                <div class="ps-progress" role="progressbar" aria-valuenow="37" aria-valuemin="0" aria-valuemax="100" aria-label="Progression tontine Famille : tour 3 sur 8"><div class="ps-bar" style="width:37%;background:var(--blue2)"></div></div>
-              </div>
-              <div class="ps-amt" style="color:var(--blue2)">200€</div>
-            </div>
-            <div class="ps-card">
-              <div class="ps-icon ic-s" aria-hidden="true">💼</div>
-              <div style="flex:1">
-                <div class="ps-tname">Groupe Business</div>
-                <div class="ps-tsub">Tour 1/6 · 6 membres</div>
-                <div class="ps-progress" role="progressbar" aria-valuenow="16" aria-valuemin="0" aria-valuemax="100" aria-label="Progression Groupe Business : tour 1 sur 6"><div class="ps-bar" style="width:16%;background:var(--silver)"></div></div>
-              </div>
-              <div class="ps-amt" style="color:var(--silver)">500€</div>
-            </div>
-            <div class="ps-card">
-              <div class="ps-icon ic-l" aria-hidden="true">🌍</div>
-              <div style="flex:1">
-                <div class="ps-tname">Diaspora Paris</div>
-                <div class="ps-tsub">Tour 5/10 · 8 membres</div>
-                <div class="ps-progress" role="progressbar" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100" aria-label="Progression Diaspora Paris : tour 5 sur 10"><div class="ps-bar" style="width:50%;background:var(--blue)"></div></div>
-              </div>
-              <div class="ps-amt" style="color:var(--blue2)">350€</div>
-            </div>
-          </div>
-        </div>
-        <div class="phone-shadow"></div>
+    <div class="orbit opening-orbit" role="group" aria-label="Exemple de tontine">
+      <canvas id="hero-canvas" aria-hidden="true"></canvas>
+      <div class="orbit-total">
+        <span class="equation">4 × 100 €</span>
+        <strong>400 €</strong>
+        <span class="orbit-name">Pour Awa</span>
+      </div>
+      <div class="orbit-members">
+        <button class="face a" type="button" aria-pressed="true" aria-label="Tour d’Awa"></button>
+        <button class="face b" type="button" aria-pressed="false" aria-label="Tour de Joël"></button>
+        <button class="face c" type="button" aria-pressed="false" aria-label="Tour d’Inès"></button>
+        <button class="face d" type="button" aria-pressed="false" aria-label="Tour de Malik"></button>
+      </div>
+      <div class="orbit-controls">
+        <button type="button" class="step-back" aria-label="Tour précédent">←</button>
+        <span id="orbit-count">Tour 1 / 4</span>
+        <div class="orbit-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        <button type="button" class="step-next" aria-label="Tour suivant">→</button>
+        <button type="button" class="restart" hidden aria-label="Reprendre les tours automatiques"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" width="17" height="17"><path d="M7 4v16l13-8Z"/></svg></button>
       </div>
     </div>
   </div>
-  <div class="scroll-indicator" aria-hidden="true">
-    <div class="scroll-mouse"><div class="scroll-wheel"></div></div>
-    <span>Défiler</span>
-  </div>
+  <a class="explore journey-more" href="#exemple"><span data-i18n="hero.try">Voir un exemple</span><i></i></a>
 </section>
-
 <!-- ═══ TICKER BELT ═══ -->
-<div class="ticker-belt" role="marquee" aria-label="Fonctionnalités clés de Wallnkap">
-  <button class="anim-pause-btn" id="tickerPauseBtn" aria-label="Mettre en pause le défilement" aria-pressed="false">
-    <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
-    Pause
-  </button>
+<div class="ticker-wrap">
+<div class="ticker-belt" role="region" tabindex="0" aria-label="Fonctionnalités clés de Wallnkap">
   <div class="ticker-track" id="tickerTrack">
     <span class="ticker-item"><span class="dot"></span><strong data-i18n="ticker.1">Tirage algorithmique vérifiable</strong></span>
     <span class="ticker-item"><span class="dot"></span><span data-i18n="ticker.2">Authentification biométrique</span></span>
@@ -2542,26 +1672,19 @@
     <span class="ticker-item"><span class="dot"></span><span data-i18n="ticker.6">Infrastructure Supabase · 99.9% uptime</span></span>
     <span class="ticker-item"><span class="dot"></span><strong data-i18n="ticker.7">Multi-devises · Multi-pays</strong></span>
     <span class="ticker-item"><span class="dot"></span><span data-i18n="ticker.8">Historique immuable</span></span>
-    <!-- duplicate for loop — caché des AT (RGAA 1.2) -->
-    <span class="ticker-item" aria-hidden="true"><span class="dot"></span><strong>Tirage algorithmique vérifiable</strong></span>
-    <span class="ticker-item" aria-hidden="true"><span class="dot"></span><span>Authentification biométrique</span></span>
-    <span class="ticker-item" aria-hidden="true"><span class="dot"></span><strong>Connexion chiffrée</strong></span>
-    <span class="ticker-item" aria-hidden="true"><span class="dot"></span><span>Notifications push temps réel</span></span>
-    <span class="ticker-item" aria-hidden="true"><span class="dot"></span><strong>Rapports PDF automatiques</strong></span>
-    <span class="ticker-item" aria-hidden="true"><span class="dot"></span><span>Infrastructure Supabase · 99.9% uptime</span></span>
-    <span class="ticker-item" aria-hidden="true"><span class="dot"></span><strong>Multi-devises · Multi-pays</strong></span>
-    <span class="ticker-item" aria-hidden="true"><span class="dot"></span><span>Historique immuable</span></span>
   </div>
 </div>
 
 <!-- ═══ CONCEPT ═══ -->
+  <button class="strip-toggle" type="button" id="tickerPauseBtn" aria-label="Mettre en pause le défilement"></button>
+</div>
 <section id="concept">
   <div class="section">
     <div class="concept-grid">
       <div class="concept-visual reveal">
         <div class="concept-glow" aria-hidden="true"></div>
         <div class="concept-img-box">
-          <img src="images/thinking.webp" alt="Femme souriante — Wallnkap tontine digitale" loading="lazy" decoding="async">
+          <img src="images/hands.webp" alt="" loading="lazy" decoding="async">
           <div class="concept-overlay"></div>
         </div>
         <span class="concept-badge cb-1">
@@ -2579,13 +1702,8 @@
       </div>
       <div>
         <span class="s-label reveal" data-i18n="concept.label">Le concept</span>
-        <h2 class="s-title reveal d1" data-i18n-html="concept.h2">
-          Vous connaissez<br>déjà la tontine.<br>
-          <span class="grad">Nous l'avons amplifiée.</span>
-        </h2>
-        <p class="s-desc reveal d2" style="margin-bottom:32px" data-i18n="concept.desc">
-          La tontine existe depuis des siècles au cœur des communautés africaines. Wallnkap conserve cet esprit de solidarité et y ajoute la transparence, la traçabilité et la puissance du digital.
-        </p>
+        <h2 class="s-title reveal d1" data-i18n-html="concept.h2">Vous connaissez<br>déjà la tontine.<br><span class="grad">Nous l’avons amplifiée.</span></h2>
+        <p class="s-desc reveal d2" style="margin-bottom:32px" data-i18n="concept.desc">Depuis des générations, la tontine rassemble les familles, les amis et les communautés africaines. Wallnkap garde cet esprit de solidarité. Chacun retrouve les cotisations, les dates et les bénéficiaires, même à distance.</p>
         <div class="concept-points">
           <div class="cp reveal d2">
             <div class="cp-icon ci-b">
@@ -2617,15 +1735,50 @@
         </div>
       </div>
     </div>
+    <div class="rounds" id="exemple">
+      <div class="round-copy">
+        <span class="s-label reveal" data-i18n="round.example">Exemple · Tontine des amis</span>
+        <h2 class="s-title reveal" data-i18n-html="round.title">Tous ensemble.<br><span class="grad">Chacun son tour.</span></h2>
+        <p class="s-desc reveal" data-i18n="round.desc">Chaque mois, quatre amis cotisent la même somme. À tour de rôle, l’un d’eux reçoit la cagnotte, sa part comprise. Au bout de quatre mois, chacun a eu son tour.</p>
+        <div class="contribution">
+          <label for="amount" data-i18n="round.stake">Cotisation mensuelle par personne</label>
+          <div><button type="button" id="minus" aria-label="Retirer 25 euros">−</button><output id="amount">100 €</output><button type="button" id="plus" aria-label="Ajouter 25 euros">+</button></div>
+        </div>
+        <p class="s-desc round-trust" data-i18n="round.trust">Wallnkap tient le calendrier et le registre des cotisations. L’argent circule directement entre les membres.</p>
+        <div class="round-controls">
+          <button type="button" id="prev" aria-label="Tour précédent">←</button>
+          <div role="status" aria-live="off" aria-atomic="true" id="recipient">Awa reçoit 400 €</div>
+          <button type="button" id="next" aria-label="Tour suivant">→</button>
+        </div>
+      </div>
+      <div class="orbit calendar-orbit">
+        <canvas aria-hidden="true"></canvas>
+        <div class="round-demo" role="group" aria-label="Calendrier des tours">
+          <div class="round-head"><span>Wallnkap</span><span id="round-count">Tour 1 / 4</span></div>
+          <h3 data-i18n="round.name">Tontine des amis</h3>
+          <p class="schedule-total">4 × 100 € = 400 €</p>
+          <div class="schedule">
+            <button type="button" aria-pressed="true"><i class="face a"></i><span><small>Mois 01</small>Awa</span><b>400 €</b></button>
+            <button type="button" aria-pressed="false"><i class="face b"></i><span><small>Mois 02</small>Joël</span><b>400 €</b></button>
+            <button type="button" aria-pressed="false"><i class="face c"></i><span><small>Mois 03</small>Inès</span><b>400 €</b></button>
+            <button type="button" aria-pressed="false"><i class="face d"></i><span><small>Mois 04</small>Malik</span><b>400 €</b></button>
+          </div>
+          <div class="round-clock"></div>
+        </div>
+      </div>
+    </div>
+    <p id="tour-status" class="sr-only" aria-live="polite"></p>
   </div>
 </section>
 
 <!-- ═══ FEATURES ═══ -->
 <section id="features">
   <div class="section">
-    <span class="s-label reveal" data-i18n="feat.label">Fonctionnalités</span>
-    <h2 class="s-title reveal d1" data-i18n-html="feat.h2">Tout pour faire vivre<br><span class="grad">votre tontine.</span></h2>
-    <p class="s-desc reveal d2" data-i18n="feat.desc">Retrouvez les dernières nouveautés de Wallnkap et les outils qui vous accompagnent à chaque tour.</p>
+    <div class="chapter-intro">
+      <span class="s-label reveal" data-i18n="feat.label">Fonctionnalités</span>
+      <h2 class="s-title reveal d1" data-i18n-html="feat.h2">Tout pour faire vivre<br><span class="grad">votre tontine.</span></h2>
+      <p class="s-desc reveal d2" data-i18n="feat.desc">Retrouvez les dernières nouveautés de Wallnkap et les outils qui vous accompagnent à chaque tour.</p>
+    </div>
     <section class="product-updates" aria-labelledby="updates-heading">
       <h3 class="product-updates-label" id="updates-heading" data-i18n="updates.label">Nouveautés</h3>
       <div class="product-updates-grid">
@@ -2820,7 +1973,7 @@
 
       <div class="how-visual reveal d2">
         <img src="images/team.webp" alt="Équipe Wallnkap" loading="lazy" decoding="async">
-        <div class="dash-overlay">
+        <div lang="fr" class="dash-overlay">
           <div class="dash-title">Tableau de bord · Groupe Famille</div>
           <div class="dash-bars">
             <div class="db"></div><div class="db"></div><div class="db"></div>
@@ -2872,31 +2025,31 @@
         <div class="globe-wrap">
           <div class="globe-glow"></div>
           <div class="globe-canvas-wrap">
-            <canvas id="globe-canvas" style="opacity:0;transition:opacity 1.2s ease;cursor:grab;touch-action:none;width:100%;height:100%;display:block;border-radius:50%"></canvas>
-            <div id="globe-overlay" style="position:absolute;inset:0;pointer-events:none;overflow:hidden;border-radius:50%"></div>
+            <div id="globe-overlay" aria-hidden="true"><span class="destination"></span></div>
+            <div id="globe-polaroid-layer" aria-hidden="true"></div>
+            <canvas aria-hidden="true" id="globe-canvas" style="opacity:0;transition:opacity 1.2s ease;cursor:grab;touch-action:pan-y;width:100%;height:100%;display:block;border-radius:50%"></canvas>
           </div>
-          <!-- polaroid cards live here so they overflow the circle boundary -->
-          <div id="globe-polaroid-layer" style="position:absolute;inset:0;pointer-events:none;overflow:visible;"></div>
         </div>
-        <div class="globe-cities">
-          <div class="city-chip reveal d1"><span>🇫🇷</span> Paris</div>
-          <div class="city-chip reveal d2"><span>🇧🇪</span> Bruxelles</div>
-          <div class="city-chip reveal d1"><span>🇸🇳</span> Dakar</div>
-          <div class="city-chip reveal d3"><span>🇨🇲</span> Douala</div>
-          <div class="city-chip reveal d2"><span>🇨🇮</span> Abidjan</div>
-          <div class="city-chip reveal d1"><span>🇺🇸</span> New York</div>
-          <div class="city-chip reveal d3"><span>🇨🇦</span> Montréal</div>
-          <div class="city-chip reveal d2"><span>🇬🇧</span> Londres</div>
-          <div class="city-chip reveal d3"><span>🇯🇵</span> Tokyo</div>
-          <div class="city-chip reveal d1"><span>🇦🇪</span> Dubaï</div>
-          <div class="city-chip reveal d2"><span>🇧🇷</span> São Paulo</div>
-          <div class="city-chip reveal d3"><span>🇿🇦</span> Cape Town</div>
+        <p class="city-hint" data-i18n="city.hint">Choisissez une ville pour faire tourner le globe.</p>
+        <div class="globe-cities" role="group" aria-label="Centrer le globe sur une ville">
+          <button class="city-chip" type="button"><span>🇫🇷</span> Paris</button>
+          <button class="city-chip" type="button"><span>🇧🇪</span> Bruxelles</button>
+          <button class="city-chip" type="button"><span>🇸🇳</span> Dakar</button>
+          <button class="city-chip" type="button"><span>🇨🇲</span> Douala</button>
+          <button class="city-chip" type="button"><span>🇨🇮</span> Abidjan</button>
+          <button class="city-chip" type="button"><span>🇺🇸</span> New York</button>
+          <button class="city-chip" type="button"><span>🇨🇦</span> Montréal</button>
+          <button class="city-chip" type="button"><span>🇬🇧</span> Londres</button>
+          <button class="city-chip" type="button"><span>🇯🇵</span> Tokyo</button>
+          <button class="city-chip" type="button"><span>🇦🇪</span> Dubaï</button>
+          <button class="city-chip" type="button"><span>🇧🇷</span> São Paulo</button>
+          <button class="city-chip" type="button"><span>🇿🇦</span> Cape Town</button>
         </div>
       </div>
 
       <div class="global-copy">
         <span class="s-label reveal" data-i18n="global.label">Partout dans le monde</span>
-        <h2 class="s-title reveal d1" data-i18n-html="global.h2">Une tontine sans<br><span class="grad">frontières.</span></h2>
+        <h2 class="s-title reveal d1" data-i18n-html="global.h2">Vos proches,<br><span class="grad">de ville en ville.</span></h2>
         <p class="s-desc reveal d2" data-i18n="global.desc">Vos membres sont à Paris, Dakar, Bruxelles ou Montréal ? Wallnkap efface les distances. Votre cercle d'épargne fonctionne à l'identique, peu importe le fuseau horaire ou le continent.</p>
         <div class="global-feats reveal d3">
           <div class="gf-item">
@@ -2940,11 +2093,11 @@
     <span class="s-label reveal" data-i18n="showcase.label">Aperçu</span>
     <h2 class="s-title reveal d1" data-i18n-html="showcase.h2">L'app, dans tous<br><span class="grad">ses états.</span></h2>
   </div>
-  <div class="showcase-scroll-wrap">
+  <div class="showcase-scroll-wrap" tabindex="0" role="region" aria-label="Aperçus">
     <div class="showcase-track">
       <!-- Home -->
       <div class="sc-card">
-        <div class="sc-screen">
+        <div lang="fr" class="sc-screen">
           <div class="scr scr-dark">
             <div style="display:flex;justify-content:space-between;align-items:center">
               <span style="font-size:10px;color:var(--muted)">Accueil</span>
@@ -2965,7 +2118,7 @@
       </div>
       <!-- Live Draw -->
       <div class="sc-card">
-        <div class="sc-screen">
+        <div lang="fr" class="sc-screen">
           <div class="scr scr-mid" style="align-items:center;justify-content:center;text-align:center">
             <div style="font-size:10px;font-weight:700;letter-spacing:.1em;color:var(--blue2);text-transform:uppercase">Tirage en direct</div>
             <div class="draw-orb">
@@ -2988,7 +2141,7 @@
       </div>
       <!-- Feed -->
       <div class="sc-card">
-        <div class="sc-screen">
+        <div lang="fr" class="sc-screen">
           <div class="scr scr-dark">
             <div style="font-size:11px;font-weight:700">Activité du groupe</div>
             <div class="scr-row" style="flex-direction:column;align-items:flex-start;gap:5px">
@@ -3022,7 +2175,7 @@
       </div>
       <!-- Cagnotte -->
       <div class="sc-card">
-        <div class="sc-screen">
+        <div lang="fr" class="sc-screen">
           <div class="scr scr-dark">
             <div style="font-size:11px;font-weight:700">Cagnotte Vacances</div>
             <div style="background:linear-gradient(135deg,rgba(60,90,224,.15),rgba(107,138,255,.08));border-radius:12px;padding:12px;border:1px solid rgba(107,138,255,.2)">
@@ -3043,7 +2196,7 @@
       </div>
       <!-- Badges -->
       <div class="sc-card">
-        <div class="sc-screen">
+        <div lang="fr" class="sc-screen">
           <div class="scr scr-dark" style="align-items:center;gap:10px">
             <div style="font-size:11px;font-weight:700;text-align:center">Mes Trophées</div>
             <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:7px;width:100%">
@@ -3076,50 +2229,6 @@
         </div>
         <div class="sc-label" data-i18n="showcase.badges.label">Badges</div>
         <div class="sc-sub" data-i18n="showcase.badges.sub">Collectionnez vos trophées d'épargnant</div>
-      </div>
-      <!-- duplicates for infinite loop -->
-      <div class="sc-card">
-        <div class="sc-screen">
-          <div class="scr scr-dark">
-            <div style="display:flex;justify-content:space-between;align-items:center">
-              <span style="font-size:10px;color:var(--muted)">Accueil</span>
-              <div style="width:22px;height:22px;border-radius:50%;background:var(--grad)"></div>
-            </div>
-            <div style="background:linear-gradient(135deg,rgba(60,90,224,.18),rgba(107,138,255,.1));border-radius:12px;padding:12px;border:1px solid rgba(107,138,255,.2)">
-              <div style="font-size:10px;color:var(--muted)">Total épargné</div>
-              <div style="font-family:Space Grotesk,sans-serif;font-size:20px;font-weight:800;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent">2 450 €</div>
-            </div>
-            <div class="scr-row"><div class="scr-dot" style="background:var(--blue2)"></div><div class="scr-lines"><div class="scr-line scr-w80"></div><div class="scr-line scr-w60"></div></div><span class="scr-amt" style="color:var(--blue2)">200€</span></div>
-            <div class="scr-row"><div class="scr-dot" style="background:var(--silver)"></div><div class="scr-lines"><div class="scr-line scr-w80"></div><div class="scr-line scr-w60"></div></div><span class="scr-amt" style="color:var(--silver)">500€</span></div>
-          </div>
-        </div>
-        <div class="sc-label" data-i18n="showcase.home.label">Accueil</div>
-        <div class="sc-sub" data-i18n="showcase.home.sub">Toutes vos tontines d'un coup d'œil</div>
-      </div>
-      <div class="sc-card">
-        <div class="sc-screen">
-          <div class="scr scr-mid" style="align-items:center;justify-content:center;text-align:center">
-            <div style="font-size:10px;font-weight:700;letter-spacing:.1em;color:var(--blue2);text-transform:uppercase">Tirage en direct</div>
-            <div class="draw-orb"><div class="draw-ring"></div><div class="draw-ring"></div><div style="position:relative;z-index:2;font-size:26px">🎲</div></div>
-            <div style="font-family:Space Grotesk,sans-serif;font-size:13px;font-weight:800;margin:6px 0">Tour #4</div>
-            <div class="scr-chip sc-b">8 membres connectés</div>
-          </div>
-        </div>
-        <div class="sc-label" data-i18n="showcase.draw.label">Tirage Live</div>
-        <div class="sc-sub" data-i18n="showcase.draw.sub">Transparent · Vérifiable · Temps réel</div>
-      </div>
-      <div class="sc-card">
-        <div class="sc-screen">
-          <div class="scr scr-dark">
-            <div style="font-size:11px;font-weight:700">Cagnotte Vacances</div>
-            <div style="background:linear-gradient(135deg,rgba(60,90,224,.15),rgba(107,138,255,.08));border-radius:12px;padding:12px;border:1px solid rgba(107,138,255,.2)">
-              <div style="font-family:Space Grotesk,sans-serif;font-size:18px;font-weight:800;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent">3 000 €</div>
-              <div class="sc-progress-track" style="height:5px;background:rgba(255,255,255,.07);border-radius:3px;margin-top:8px;overflow:hidden"><div style="height:100%;width:67%;background:var(--grad);border-radius:3px"></div></div>
-            </div>
-          </div>
-        </div>
-        <div class="sc-label" data-i18n="showcase.pool.label">Cagnotte</div>
-        <div class="sc-sub" data-i18n="showcase.pool.sub">Épargnez ensemble vers un objectif</div>
       </div>
     </div>
   </div>
@@ -3164,54 +2273,9 @@
   <div class="section">
     <span class="s-label reveal" data-i18n="testi.label">Témoignages</span>
     <h2 class="s-title reveal d1" data-i18n-html="testi.h2">Ils font confiance<br><span class="grad">à Wallnkap.</span></h2>
-    <div class="testi-marquee-wrap reveal d1">
-      <button class="testi-pause-btn" id="testiPauseBtn" aria-label="Mettre en pause le carrousel de témoignages" aria-pressed="false">
-        <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
-        Pause
-      </button>
+    <div class="testi-marquee-wrap reveal d1" tabindex="0" role="region" aria-label="Témoignages">
       <div class="testi-track" id="testiTrack">
         <!-- set 1 -->
-        <div class="testi-card">
-          <div class="testi-stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
-          <p class="testi-quote" data-i18n="testi.1.quote">"Enfin une app qui comprend vraiment comment fonctionne une tontine. On gérait tout ça sur WhatsApp avant — c'était le chaos. Wallnkap a tout changé."</p>
-          <div class="testi-author">
-            <div class="testi-av" style="background:var(--grad)">A</div>
-            <div><div class="testi-name">Aminata Coulibaly</div><div class="testi-role" data-i18n="testi.1.role">Organisatrice · Paris</div></div>
-          </div>
-        </div>
-        <div class="testi-card">
-          <div class="testi-stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
-          <p class="testi-quote" data-i18n="testi.2.quote">"Les tirages en direct ont éliminé toute suspicion dans notre groupe. Tout le monde voit le résultat en même temps. C'est ce qui manquait depuis des années."</p>
-          <div class="testi-author">
-            <div class="testi-av" style="background:linear-gradient(135deg,var(--silver),#8893a8)">I</div>
-            <div><div class="testi-name">Ibrahim Diallo</div><div class="testi-role" data-i18n="testi.2.role">Membre · Lyon</div></div>
-          </div>
-        </div>
-        <div class="testi-card">
-          <div class="testi-stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
-          <p class="testi-quote" data-i18n="testi.3.quote">"La cagnotte pour le mariage de ma fille a été gérée via Wallnkap. Les rapports PDF, les notifications auto… c'est professionnel et rassurant pour tous."</p>
-          <div class="testi-author">
-            <div class="testi-av" style="background:linear-gradient(135deg,var(--blue2),var(--blue))">M</div>
-            <div><div class="testi-name">Mariam Traoré</div><div class="testi-role" data-i18n="testi.3.role">Gestionnaire · Marseille</div></div>
-          </div>
-        </div>
-        <div class="testi-card">
-          <div class="testi-stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
-          <p class="testi-quote" data-i18n="testi.4.quote">"J'organise 3 tontines simultanément pour la diaspora camerounaise à Bruxelles. Sans Wallnkap, ce serait impossible. La transparence a renforcé la confiance de tous."</p>
-          <div class="testi-author">
-            <div class="testi-av" style="background:linear-gradient(135deg,var(--gold),var(--gold2))">D</div>
-            <div><div class="testi-name">Danielle Mbida</div><div class="testi-role" data-i18n="testi.4.role">Organisatrice · Bruxelles</div></div>
-          </div>
-        </div>
-        <div class="testi-card">
-          <div class="testi-stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
-          <p class="testi-quote" data-i18n="testi.5.quote">"Les badges de ponctualité ont créé une saine émulation dans notre groupe. Tout le monde veut être à jour maintenant — les retards ont chuté de 90%."</p>
-          <div class="testi-author">
-            <div class="testi-av" style="background:linear-gradient(135deg,#7C3AED,var(--blue2))">K</div>
-            <div><div class="testi-name">Kofi Asante</div><div class="testi-role" data-i18n="testi.5.role">Membre · Amsterdam</div></div>
-          </div>
-        </div>
-        <!-- set 2 (duplicate for loop) -->
         <div class="testi-card">
           <div class="testi-stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
           <p class="testi-quote" data-i18n="testi.1.quote">"Enfin une app qui comprend vraiment comment fonctionne une tontine. On gérait tout ça sur WhatsApp avant — c'était le chaos. Wallnkap a tout changé."</p>
@@ -3265,8 +2329,8 @@
       <h2 class="s-title reveal d1" data-i18n-html="pricing.h2">Simple, transparent,<br><span class="grad">sans mauvaise surprise.</span></h2>
       <p class="s-desc reveal d2" style="margin:0 auto" data-i18n="pricing.desc">30 jours pour essayer les fonctions essentielles. Premium débloque les outils de gestion avancés.</p>
       <div class="pt-toggle reveal d3">
-        <button class="pt-btn on" id="ptM" data-i18n="pricing.monthly">Mensuel</button>
-        <button class="pt-btn" id="ptY"><span data-i18n="pricing.yearly">Annuel</span> <span style="color:var(--blue2);font-size:11px">−20%</span></button>
+        <button class="pt-btn on" aria-pressed="true" id="ptM" data-i18n="pricing.monthly">Mensuel</button>
+        <button class="pt-btn" aria-pressed="false" id="ptY"><span data-i18n="pricing.yearly">Annuel</span> <span class="discount">−20%</span></button>
       </div>
     </div>
     <div class="price-grid">
@@ -3297,7 +2361,7 @@
       <div class="price-card hot reveal d2">
         <div class="pop-badge" data-i18n="pricing.prem.badge">Tout inclus</div>
         <div class="plan-name" data-i18n="pricing.prem.name">Premium</div>
-        <div class="plan-price gp" id="pPrice">9,99€</div>
+        <div class="plan-price gp" id="pPrice" aria-live="polite">9,99€</div>
         <div class="plan-period" id="pPeriod" data-i18n="pricing.prem.period">/mois · par organisateur</div>
         <div class="plan-desc" data-i18n="pricing.prem.desc">Accédez aux outils Premium selon votre rôle dans le groupe.</div>
         <div class="plan-div"></div>
@@ -3323,7 +2387,7 @@
 <!-- ═══ DOWNLOAD ═══ -->
 <section id="download" style="position:relative">
   <div class="dl-glow"></div>
-  <div class="dl-inner">
+  <div class="download-story"><div class="dl-inner">
     <img src="images/logo-sm.webp" class="dl-logo reveal" alt="Wallnkap" width="80" height="80" loading="lazy" decoding="async">
     <h2 class="dl-title reveal d1" data-i18n-html="dl.h2">
       Votre tontine<br>vous attend dans<br><span class="grad">votre poche.</span>
@@ -3338,7 +2402,7 @@
       </a>
       <a href="https://play.google.com/store/apps/details?id=com.wallnkap.tontine" class="app-badge">
         <span class="ab-icon">
-          <svg width="30" height="30" viewBox="0 0 24 24" fill="white"><path d="M3.18 23.76c.3.17.64.24.98.2l13.08-12.08-2.74-2.74-11.32 14.62zm16.1-9.96l2.38-1.38c.45-.26.45-.69 0-.95l-2.5-1.44-2.89 2.89 2.89 2.89zm-3.07-11.52L3.14.23c-.35-.2-.74-.2-1.04-.03l11.54 11.54 2.57-2.57v.01zM2.1.23c-.38.22-.6.6-.6 1.1v20.84c0 .49.22.88.6 1.1l.1.06 11.66-11.66v-.27L2.1.23z"/></svg>
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="white"><path d="M3 2.2v19.6L13 12ZM4.5 1.8l9.4 9.3 2.9-2.9Zm0 20.4 12.3-6.4-2.9-2.9ZM15 12l3 3 4-2.2c.7-.4.7-1.2 0-1.6L18 9Z"/></svg>
         </span>
         <div><div class="ab-sub" data-i18n="dl.play.sub">Disponible sur</div><div class="ab-store">Google Play</div></div>
       </a>
@@ -3370,14 +2434,20 @@
       </div>
     </div>
   </div>
+    <div class="orbit reunion-orbit" aria-hidden="true">
+      <canvas></canvas><img src="images/family.webp" loading="lazy" decoding="async" alt="">
+    </div>
+  </div>
 </section>
 
 <!-- ═══ LÉGAL & RGPD ═══ -->
 <section id="legal">
   <div class="section">
-    <span class="s-label reveal" data-i18n="legal.label">Légal &amp; RGPD</span>
-    <h2 class="s-title reveal d1" data-i18n-html="legal.h2">Transparence &amp; <span class="grad">protection de vos données.</span></h2>
-    <p class="s-desc reveal d2" data-i18n="legal.desc">Vos droits, nos engagements — tout est ici, en toute clarté.</p>
+    <div class="chapter-intro">
+      <span class="s-label reveal" data-i18n="legal.label">Légal &amp; RGPD</span>
+      <h2 class="s-title reveal d1" data-i18n-html="legal.h2">Transparence &amp; <span class="grad">protection de vos données.</span></h2>
+      <p class="s-desc reveal d2" data-i18n="legal.desc">Vos droits, nos engagements — tout est ici, en toute clarté.</p>
+    </div>
 
     <!-- ── Tab navigation (RGAA 7.1 — pattern ARIA tabs) ── -->
     <div class="legal-tabs reveal d2" role="tablist" aria-label="Sections légales">
@@ -3402,7 +2472,7 @@
     <!-- ════════════════════════
          PANEL: CONFIDENTIALITÉ
     ════════════════════════ -->
-    <div class="legal-panel active" id="tab-confidentialite" role="tabpanel" aria-labelledby="tab-btn-confidentialite" tabindex="0">
+    <div lang="fr" class="legal-panel active" id="tab-confidentialite" role="tabpanel" aria-labelledby="tab-btn-confidentialite" tabindex="0">
       <div class="legal-grid">
 
         <!-- Données collectées -->
@@ -3560,7 +2630,7 @@
     <!-- ════════════════════════
          PANEL: CGU / CGV
     ════════════════════════ -->
-    <div class="legal-panel" id="tab-cgu" role="tabpanel" aria-labelledby="tab-btn-cgu" tabindex="0">
+    <div lang="fr" class="legal-panel" id="tab-cgu" role="tabpanel" aria-labelledby="tab-btn-cgu" tabindex="0">
       <div class="legal-grid">
 
         <!-- Plans (full width) -->
@@ -3730,7 +2800,7 @@
     <!-- ════════════════════════
          PANEL: FAQ
     ════════════════════════ -->
-    <div class="legal-panel" id="tab-faq" role="tabpanel" aria-labelledby="tab-btn-faq" tabindex="0">
+    <div lang="fr" class="legal-panel" id="tab-faq" role="tabpanel" aria-labelledby="tab-btn-faq" tabindex="0">
       <div class="faq-list-l">
 
         <div class="faq-item-l">
@@ -3844,7 +2914,7 @@
     <!-- ════════════════════════
          PANEL: MENTIONS LÉGALES
     ════════════════════════ -->
-    <div class="legal-panel" id="tab-mentions" role="tabpanel" aria-labelledby="tab-btn-mentions" tabindex="0">
+    <div lang="fr" class="legal-panel" id="tab-mentions" role="tabpanel" aria-labelledby="tab-btn-mentions" tabindex="0">
       <div class="mentions-g">
 
         <div class="ment-card">
@@ -3945,14 +3015,14 @@
         <div class="f-nl-text">
           <h3 class="f-nl-title" data-i18n-html="footer.nl.title">Rejoignez la communauté<br><span class="grad">Wallnkap</span></h3>
           <p class="f-nl-desc" data-i18n="footer.nl.desc">Des milliers de familles gèrent déjà leur épargne rotative avec Wallnkap. Recevez nos actualités et conseils tontine.</p>
-          <form class="f-nl-form" id="footerNlForm" novalidate>
+          <form class="f-nl-form" id="footerNlForm">
             <input type="email" id="footerEmail" placeholder="Votre adresse email" aria-label="Adresse email pour la newsletter" autocomplete="email" required data-i18n-placeholder="footer.nl.placeholder">
             <button type="submit">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-              <span data-i18n="footer.nl.btn">S'inscrire</span>
+              <span data-i18n="footer.nl.btn">Préparer l’e-mail</span>
             </button>
           </form>
-          <p class="f-nl-success" id="footerNlSuccess" role="status" aria-live="polite" data-i18n="footer.nl.success">✓ Merci ! Vous êtes inscrit(e) à nos actualités.</p>
+          <p class="f-nl-success" id="footerNlSuccess" role="status" aria-live="polite" data-i18n="footer.nl.success">Envoyez le message préparé dans votre messagerie pour demander votre inscription à wallnkap@gmail.com.</p>
         </div>
 
         <div class="f-nl-visual" aria-hidden="true">
@@ -3976,27 +3046,27 @@
         </div>
         <p class="f-brand-desc" data-i18n-html="footer.tagline">La tontine digitale — épargne collective,<br>transparence et solidarité pour les communautés modernes.</p>
         <div class="f-socials">
-          <a href="#" class="f-social" aria-label="Wallnkap sur Instagram">
+          <a href="https://www.instagram.com/wallnkap" class="f-social" aria-label="Wallnkap sur Instagram">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
           </a>
-          <a href="#" class="f-social" aria-label="Wallnkap sur Twitter / X">
+          <a href="https://twitter.com/wallnkap" class="f-social" aria-label="Wallnkap sur Twitter / X">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
           </a>
-          <a href="#" class="f-social" aria-label="Wallnkap sur LinkedIn">
+          <a href="https://www.linkedin.com/company/wallnkap" class="f-social" aria-label="Wallnkap sur LinkedIn">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
           </a>
-          <a href="#" class="f-social" aria-label="Wallnkap sur Facebook">
+          <a href="https://www.facebook.com/wallnkap" class="f-social" aria-label="Wallnkap sur Facebook">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
           </a>
         </div>
         <!-- App download badges -->
         <div class="f-app-btns">
-          <a href="#download" class="f-app-btn">
+          <a href="https://apps.apple.com/app/id6758226841" class="f-app-btn">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="var(--text)" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
             <div class="f-app-btn-txt"><small data-i18n="dl.ios.sub">Télécharger sur</small><strong>App Store</strong></div>
           </a>
-          <a href="#download" class="f-app-btn">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="var(--text)" aria-hidden="true"><path d="M3.18 23.76c.3.17.64.24.98.2l13.08-12.08-2.74-2.74-11.32 14.62zm16.1-9.96l2.38-1.38c.45-.26.45-.69 0-.95l-2.5-1.44-2.89 2.89 2.89 2.89zm-3.07-11.52L3.14.23c-.35-.2-.74-.2-1.04-.03l11.54 11.54 2.57-2.57v.01zM2.1.23c-.38.22-.6.6-.6 1.1v20.84c0 .49.22.88.6 1.1l.1.06 11.66-11.66v-.27L2.1.23z"/></svg>
+          <a href="https://play.google.com/store/apps/details?id=com.wallnkap.tontine" class="f-app-btn">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="var(--text)" aria-hidden="true"><path d="M3 2.2v19.6L13 12ZM4.5 1.8l9.4 9.3 2.9-2.9Zm0 20.4 12.3-6.4-2.9-2.9ZM15 12l3 3 4-2.2c.7-.4.7-1.2 0-1.6L18 9Z"/></svg>
             <div class="f-app-btn-txt"><small data-i18n="dl.play.sub">Disponible sur</small><strong>Google Play</strong></div>
           </a>
         </div>
@@ -4018,10 +3088,10 @@
       <div class="f-col">
         <h4 class="f-col-title" data-i18n="footer.col.resources">Ressources</h4>
         <ul class="f-col-links">
-          <li><a href="#" data-i18n="footer.link.help">Centre d'aide</a></li>
-          <li><a href="#" data-i18n="footer.link.tutorials">Tutoriels</a></li>
-          <li><a href="#" data-i18n="footer.link.blog">Blog</a></li>
-          <li><a href="#" data-i18n="footer.link.community">Communauté</a></li>
+          <li><a href="#legal" data-legal-tab="faq" data-i18n="footer.link.help">Centre d'aide</a></li>
+          <li><a href="/comment-ca-marche.html" data-i18n="footer.link.tutorials">Tutoriels</a></li>
+          <li><a href="/fonctionnalites.html#catalogue" data-i18n="updates.label">Blog</a></li>
+          <li><a href="#testimonials" data-i18n="footer.link.community">Communauté</a></li>
         </ul>
       </div>
 
@@ -4092,13 +3162,13 @@
 </footer>
 
 <!-- ═══ COOKIE CONSENT BANNER ═══ -->
-<div id="cookie-banner" role="dialog" aria-live="polite" aria-label="Consentement aux cookies">
+<div id="cookie-banner" inert role="region" aria-live="polite" aria-label="Consentement aux cookies">
   <div class="cookie-inner">
     <div class="cookie-icon">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--blue2)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 1 0 10 10 4 4 0 0 1-5-5 4 4 0 0 1-5-5"/><path d="M8.5 8.5v.01"/><path d="M16 15.5v.01"/><path d="M12 12v.01"/></svg>
     </div>
     <div class="cookie-text">
-      <p data-i18n-html="cookie.text"><strong>Wallnkap</strong> utilise des cookies pour améliorer l'expérience. Aucune donnée n'est transmise à des fins publicitaires. <a href="#legal" data-legal-tab="mentions">En savoir plus</a></p>
+      <p data-i18n-html="cookie.text">Nous utilisons des cookies pour mesurer l’audience avec votre accord. <a href="#legal" data-legal-tab="mentions">En savoir plus</a></p>
     </div>
     <div class="cookie-actions">
       <button class="cookie-refuse" id="cookieRefuse" type="button" data-i18n="cookie.refuse">Refuser</button>
@@ -4126,20 +3196,31 @@
       'updates.live.desc':'Repérez depuis l’accueil quand votre groupe est en réunion et retrouvez les membres dans le salon vocal.',
       'updates.more':'Consulter le guide des fonctionnalités',
       'nav.concept':'Le concept','nav.features':'Fonctionnalités','nav.how':'Comment ça marche','nav.pricing':'Tarifs','nav.legal':'Légal & RGPD','nav.cta':'Télécharger',
-      'hero.eyebrow':'Disponible sur iOS & Android',
-      'hero.h1':'La tontine,<br>comme vous ne<br>l\'avez jamais <span class="grad">vécue.</span>',
-      'hero.desc':'Organisez vos tours, suivez les cotisations et retrouvez votre groupe, même à distance. La tontine africaine, sur iOS et Android.',
-      'hero.stat.groups':'Groupes actifs','hero.stat.members':'Membres','hero.stat.rating':'Note App Store',
-      'hero.badge1':'Cotisation enregistrée','hero.badge1.sub':'+200 € · Tour #3',
-      'hero.badge2':'Badge obtenu','hero.badge2.sub':'Ponctualité parfaite',
-      'hero.badge3':'Tirage dans 2h','hero.badge3.sub':'Groupe Famille · 8 membres',
+      'hero.eyebrow':"Disponible sur iOS & Android",
+      'hero.stat.groups':"Groupes actifs",
+      'hero.stat.members':"Membres",
+      'hero.stat.rating':"Note App Store",
+      'hero.score':"4,8 ★",
+      'round.name':"Tontine des amis",
+      'round.stake':"Cotisation mensuelle par personne",
+      'hero.h1':"La tontine,<br>comme vous ne<br>l’avez jamais <span>vécue.</span>",
+      'hero.desc':"Organisez vos tours, suivez les cotisations et retrouvez votre groupe, même à distance. La tontine africaine, sur iOS et Android.",
+      'hero.get':"Télécharger l’app",
+      'hero.try':"Voir un exemple",
+      'hero.rating':"4,8/5 sur l’App Store",
+      'hero.members':"Plus de 10 000 membres",
+      'round.group':'La vie du groupe','city.hint':'Choisissez une ville pour faire tourner le globe.',
+      'round.title':"Tous ensemble.<br><span class=\"grad\">Chacun son tour.</span>",
+      'round.desc':"Chaque mois, quatre amis cotisent la même somme. À tour de rôle, l’un d’eux reçoit la cagnotte, sa part comprise. Au bout de quatre mois, chacun a eu son tour.",
+      'round.trust':"Wallnkap tient le calendrier et le registre des cotisations. L’argent circule directement entre les membres.",
+      'round.example':"Exemple · Tontine des amis",
       'hero.scroll':'Défiler',
       'ticker.1':'Tirage algorithmique vérifiable','ticker.2':'Authentification biométrique','ticker.3':'Connexion chiffrée',
       'ticker.4':'Notifications push temps réel','ticker.5':'Rapports PDF automatiques','ticker.6':'Infrastructure Supabase · 99.9% uptime',
       'ticker.7':'Multi-devises · Multi-pays','ticker.8':'Historique immuable',
       'concept.label':'Le concept',
-      'concept.h2':'Vous connaissez<br>déjà la tontine.<br><span class="grad">Nous l\'avons amplifiée.</span>',
-      'concept.desc':'La tontine existe depuis des siècles au cœur des communautés africaines. Wallnkap conserve cet esprit de solidarité et y ajoute la transparence, la traçabilité et la puissance du digital.',
+      'concept.h2':"Vous connaissez<br>déjà la tontine.<br><span class=\"grad\">Nous l’avons amplifiée.</span>",
+      'concept.desc':"Depuis des générations, la tontine rassemble les familles, les amis et les communautés africaines. Wallnkap garde cet esprit de solidarité. Chacun retrouve les cotisations, les dates et les bénéficiaires, même à distance.",
       'concept.cp1.title':'Sécurité de niveau bancaire','concept.cp1.desc':'Authentification biométrique, stockage chiffré (flutter_secure_storage), infrastructure Supabase certifiée. Votre argent et vos données sont inviolables.',
       'concept.cp2.title':'Transparence totale & vérifiable','concept.cp2.desc':'Chaque cotisation, tirage et transaction est enregistrée et visible par tous les membres en temps réel. L\'algorithme de tirage est auditable.',
       'concept.cp3.title':'100% mobile · toujours synchronisé','concept.cp3.desc':'iOS et Android, interface bilingue (fr/en), notifications instantanées. Gérez votre tontine depuis n\'importe quel continent.',
@@ -4208,12 +3289,12 @@
       'footer.link.concept':'Le concept','footer.link.faq':'FAQ','footer.link.mentions':'Mentions légales',
       'footer.nl.title':'Rejoignez la communauté<br><span class="grad">Wallnkap</span>',
       'footer.nl.desc':'Des milliers de familles gèrent déjà leur épargne rotative avec Wallnkap. Recevez nos actualités et conseils tontine.',
-      'footer.nl.placeholder':'Votre adresse email','footer.nl.btn':"S'inscrire",
-      'footer.nl.success':'✓ Merci ! Vous êtes inscrit(e) à nos actualités.',
-      'cookie.text':'<strong>Wallnkap</strong> utilise des cookies pour améliorer l\'expérience. Aucune donnée n\'est transmise à des fins publicitaires. <a href="#legal" data-legal-tab="mentions">En savoir plus</a>',
+      'footer.nl.placeholder':'Votre adresse email','footer.nl.btn':"Préparer l’e-mail",
+      'footer.nl.success':'Envoyez le message préparé dans votre messagerie pour demander votre inscription à wallnkap@gmail.com.',
+      'cookie.text':"Nous utilisons des cookies pour mesurer l’audience avec votre accord. <a href=\"#legal\" data-legal-tab=\"mentions\">En savoir plus</a>",
       'cookie.accept':'Accepter','cookie.refuse':'Refuser',
       'global.label':'Partout dans le monde',
-      'global.h2':'Une tontine sans<br><span class="grad">frontières.</span>',
+      'global.h2':'Vos proches,<br><span class="grad">de ville en ville.</span>',
       'global.desc':'Vos membres sont à Paris, Dakar, Bruxelles ou Montréal ? Wallnkap efface les distances. Votre cercle d\'épargne fonctionne à l\'identique, peu importe le fuseau horaire ou le continent.',
       'global.feat1.title':'Multi-continents',
       'global.feat1.desc':'Europe, Afrique, Amériques — la tontine tourne partout.',
@@ -4238,20 +3319,31 @@
       'updates.live.desc':'See from the home screen when your group is meeting and join the members in the voice room.',
       'updates.more':'Browse the feature guide',
       'nav.concept':'The concept','nav.features':'Features','nav.how':'How it works','nav.pricing':'Pricing','nav.legal':'Legal & GDPR','nav.cta':'Download',
-      'hero.eyebrow':'Available on iOS & Android',
-      'hero.h1':'The tontine,<br>as you\'ve never<br><span class="grad">experienced it.</span>',
-      'hero.desc':'Organize your rounds, track contributions and stay close to your group from anywhere. African rotating savings on iOS and Android.',
-      'hero.stat.groups':'Active groups','hero.stat.members':'Members','hero.stat.rating':'App Store rating',
-      'hero.badge1':'Payment recorded','hero.badge1.sub':'+€200 · Round #3',
-      'hero.badge2':'Badge earned','hero.badge2.sub':'Perfect punctuality',
-      'hero.badge3':'Draw in 2h','hero.badge3.sub':'Family Group · 8 members',
+      'hero.eyebrow':"Available on iOS & Android",
+      'hero.stat.groups':"Active groups",
+      'hero.stat.members':"Members",
+      'hero.stat.rating':"App Store rating",
+      'hero.score':"4.8 ★",
+      'round.name':"Friends circle",
+      'round.stake':"Monthly contribution per person",
+      'hero.h1':"The tontine,<br>as you’ve never<br><span>experienced it.</span>",
+      'hero.desc':"Plan your rounds, track contributions and stay close to your group, wherever you are. African savings circles on iOS and Android.",
+      'hero.get':"Download the app",
+      'hero.try':"See an example",
+      'hero.rating':"4.8/5 on the App Store",
+      'hero.members':"Over 10,000 members",
+      'round.group':'Group life','city.hint':'Select a city to rotate the globe.',
+      'round.title':"One group.<br><span class=\"grad\">A turn for everyone.</span>",
+      'round.desc':"Four friends contribute the same amount each month. They take turns receiving the pot, including their own contribution. After four months, everyone has had a turn.",
+      'round.trust':"Wallnkap keeps the calendar and contribution records. Money goes directly from one member to another.",
+      'round.example':"Example · Friends circle",
       'hero.scroll':'Scroll',
       'ticker.1':'Verifiable algorithmic draw','ticker.2':'Biometric authentication','ticker.3':'Encrypted connection',
       'ticker.4':'Real-time push notifications','ticker.5':'Automatic PDF reports','ticker.6':'Supabase infrastructure · 99.9% uptime',
       'ticker.7':'Multi-currency · Multi-country','ticker.8':'Immutable history',
       'concept.label':'The concept',
-      'concept.h2':'You already know<br>the tontine.<br><span class="grad">We\'ve amplified it.</span>',
-      'concept.desc':'The tontine has existed for centuries at the heart of African communities. Wallnkap preserves that spirit of solidarity and adds transparency, traceability and the power of digital.',
+      'concept.h2':"You already know<br>the tontine.<br><span class=\"grad\">We’ve amplified it.</span>",
+      'concept.desc':"For generations, African families, friends and communities have saved together through tontines. Wallnkap keeps that spirit of solidarity alive. Everyone can see contributions, dates and recipients, wherever they are.",
       'concept.cp1.title':'Bank-level security','concept.cp1.desc':'Biometric authentication, encrypted storage (flutter_secure_storage), certified Supabase infrastructure. Your money and data are inviolable.',
       'concept.cp2.title':'Total & verifiable transparency','concept.cp2.desc':'Every contribution, draw and transaction is recorded and visible to all members in real time. The draw algorithm is fully auditable.',
       'concept.cp3.title':'100% mobile · always in sync','concept.cp3.desc':'iOS and Android, bilingual interface (fr/en), instant notifications. Manage your tontine from any continent.',
@@ -4320,12 +3412,12 @@
       'footer.link.concept':'The concept','footer.link.faq':'FAQ','footer.link.mentions':'Legal notices',
       'footer.nl.title':'Join the <span class="grad">Wallnkap</span> community',
       'footer.nl.desc':'Thousands of families already manage their rotating savings with Wallnkap. Get our news and tontine tips.',
-      'footer.nl.placeholder':'Your email address','footer.nl.btn':'Subscribe',
-      'footer.nl.success':'✓ Thank you! You are now subscribed.',
-      'cookie.text':'<strong>Wallnkap</strong> uses cookies to improve your experience. No data is shared for advertising purposes. <a href="#legal" data-legal-tab="mentions">Learn more</a>',
+      'footer.nl.placeholder':'Your email address','footer.nl.btn':'Prepare email',
+      'footer.nl.success':'Send the draft in your email app to request a subscription from wallnkap@gmail.com.',
+      'cookie.text':"With your permission, we use cookies to measure site traffic. <a href=\"#legal\" data-legal-tab=\"mentions\">Learn more</a>",
       'cookie.accept':'Accept','cookie.refuse':'Decline',
       'global.label':'Across the Globe',
-      'global.h2':'A tontine without<br><span class="grad">borders.</span>',
+      'global.h2':'Your circle,<br><span class="grad">city by city.</span>',
       'global.desc':'Your members are in Paris, Dakar, Brussels or Montreal? Wallnkap erases the distance. Your savings circle works identically, regardless of time zone or continent.',
       'global.feat1.title':'Multi-continent',
       'global.feat1.desc':'Europe, Africa, Americas — the tontine runs everywhere.',
@@ -4350,11 +3442,18 @@
       var v = t[el.getAttribute('data-i18n-html')];
       if(v !== undefined) el.innerHTML = v;
     });
+    document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+      el.placeholder = t[el.dataset.i18nPlaceholder] || el.placeholder;
+    });
     document.documentElement.lang = lang;
+    const burger = document.getElementById('navBurger');
+    const opened = burger.getAttribute('aria-expanded') === 'true';
+    burger.setAttribute('aria-label',lang==='en' ? (opened?'Close menu':'Open menu') : (opened?'Fermer le menu de navigation':'Ouvrir le menu de navigation'));
     localStorage.setItem('wk_lang', lang);
     currentLang = lang;
     document.querySelectorAll('.lang-btn').forEach(function(b){
       b.classList.toggle('active', b.getAttribute('data-lang') === lang);
+      b.setAttribute('aria-pressed',String(b.dataset.lang === lang));
     });
     document.dispatchEvent(new CustomEvent('wk-lang-change', { detail: { lang: lang } }));
   }
@@ -4375,53 +3474,6 @@
 const nav = document.getElementById('nav');
 addEventListener('scroll', () => nav.classList.toggle('solid', scrollY > 40), {passive:true});
 
-// ── Particle canvas
-(function(){
-  const c = document.getElementById('hero-canvas');
-  const ctx = c.getContext('2d');
-  let W, H, pts = [];
-  function resize(){ W = c.width = c.offsetWidth; H = c.height = c.offsetHeight; }
-  addEventListener('resize', resize); resize();
-  function Pt(){
-    this.x = Math.random()*W; this.y = Math.random()*H;
-    this.vx = (Math.random()-.5)*.4; this.vy = (Math.random()-.5)*.4;
-    this.r = Math.random()*1.4+.4;
-    this.a = Math.random()*.4+.1;
-    this.c = Math.random()>.5 ? '#3C5AE0' : '#6B8AFF';
-  }
-  const isMobile = window.innerWidth < 1024;
-  for(let i=0;i<(isMobile?20:70);i++) pts.push(new Pt());
-  function drawStatic(){
-    ctx.clearRect(0,0,W,H);
-    pts.forEach(p=>{
-      ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
-      ctx.fillStyle=p.c; ctx.globalAlpha=p.a; ctx.fill();
-    });
-    ctx.globalAlpha=1;
-  }
-  function drawAnimated(){
-    ctx.clearRect(0,0,W,H);
-    pts.forEach(p=>{
-      p.x+=p.vx; p.y+=p.vy;
-      if(p.x<0||p.x>W) p.vx*=-1;
-      if(p.y<0||p.y>H) p.vy*=-1;
-      ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
-      ctx.fillStyle=p.c; ctx.globalAlpha=p.a; ctx.fill();
-    });
-    ctx.globalAlpha=1;
-    for(let i=0;i<pts.length;i++) for(let j=i+1;j<pts.length;j++){
-      const dx=pts[i].x-pts[j].x, dy=pts[i].y-pts[j].y;
-      const d=Math.sqrt(dx*dx+dy*dy);
-      if(d<110){
-        ctx.beginPath(); ctx.moveTo(pts[i].x,pts[i].y); ctx.lineTo(pts[j].x,pts[j].y);
-        ctx.strokeStyle='#3C5AE0'; ctx.globalAlpha=(1-d/110)*.1; ctx.lineWidth=.5; ctx.stroke();
-      }
-    }
-    requestAnimationFrame(drawAnimated);
-  }
-  if(isMobile){ drawStatic(); } else { drawAnimated(); }
-})();
-
 // ── Reveals & compteurs : gérés par gsap-enhance.js (module).
 //    Filet de sécurité : si le module n'a pas démarré (erreur/blocage réseau),
 //    on rend tout le contenu .reveal visible et on fige les compteurs.
@@ -4436,27 +3488,21 @@ setTimeout(()=>{
 // ── Pricing toggle
 const ptM=document.getElementById('ptM'), ptY=document.getElementById('ptY');
 const pP=document.getElementById('pPrice'), pPer=document.getElementById('pPeriod');
-ptM.addEventListener('click',()=>{
-  ptM.classList.add('on'); ptY.classList.remove('on');
-  pP.textContent='9,99€';
-  pPer.textContent=wkI18n.getCurrentLang()==='en' ? '/month · per organizer' : '/mois · par organisateur';
-});
-ptY.addEventListener('click',()=>{
-  ptY.classList.add('on'); ptM.classList.remove('on');
-  pP.textContent='95,90€';
-  pPer.textContent=wkI18n.getCurrentLang()==='en' ? '/year · that\'s €7.99/mo (-20%)' : '/an · soit 7,99€/mois (-20%)';
-});
-
-// ── Smooth scroll
-document.querySelectorAll('a[href^="#"]').forEach(a=>{
-  a.addEventListener('click',e=>{
-    const t=document.getElementById(a.getAttribute('href').slice(1));
-    if(t){ e.preventDefault(); t.scrollIntoView({behavior:'smooth'}); }
-  });
-});
-
-// Hero reveals on load — fallback si gsap-enhance.js n'a pas pris la main
-setTimeout(()=>{ if(!window.__wkAnim) document.querySelectorAll('#hero .reveal').forEach(el=>el.classList.add('up')); },120);
+function setBilling(annual) {
+  const en = wkI18n.getCurrentLang() === 'en';
+  for (const button of [ptM,ptY]) {
+    const active = (button === ptY) === annual;
+    button.classList.toggle('on',active);
+    button.setAttribute('aria-pressed',String(active));
+  }
+  pP.textContent = annual ? '95,90€' : '9,99€';
+  pPer.textContent = annual
+    ? (en ? '/year · €7.99/mo (-20%)' : '/an · soit 7,99€/mois (-20%)')
+    : (en ? '/month · per organizer' : '/mois · par organisateur');
+}
+ptM.onclick = () => setBilling(false);
+ptY.onclick = () => setBilling(true);
+document.addEventListener('wk-lang-change', () => setBilling(ptY.classList.contains('on')));
 
 // ── Hamburger menu (RGAA 7.1 — aria-expanded + aria-hidden)
 function closeMobileNav(){
@@ -4465,7 +3511,7 @@ function closeMobileNav(){
   m.classList.remove('open');
   m.setAttribute('aria-hidden','true');
   b.setAttribute('aria-expanded','false');
-  b.setAttribute('aria-label','Ouvrir le menu de navigation');
+  b.setAttribute('aria-label', document.documentElement.lang === 'en' ? 'Open menu' : 'Ouvrir le menu de navigation');
 }
 document.getElementById('navBurger').addEventListener('click',()=>{
   var m = document.getElementById('navMobile');
@@ -4473,60 +3519,8 @@ document.getElementById('navBurger').addEventListener('click',()=>{
   var isOpen = m.classList.toggle('open');
   m.setAttribute('aria-hidden', isOpen ? 'false' : 'true');
   b.setAttribute('aria-expanded', String(isOpen));
-  b.setAttribute('aria-label', isOpen ? 'Fermer le menu de navigation' : 'Ouvrir le menu de navigation');
+  b.setAttribute('aria-label', document.documentElement.lang === 'en' ? (isOpen ? 'Close menu' : 'Open menu') : (isOpen ? 'Fermer le menu de navigation' : 'Ouvrir le menu de navigation'));
 });
-
-// ── 3D Phone Tilt
-(function(){
-  const hero = document.getElementById('hero');
-  const phoneWrap = hero.querySelector('.phone-wrap');
-  if(!phoneWrap) return;
-  hero.addEventListener('mousemove', e => {
-    const r = hero.getBoundingClientRect();
-    const x = (e.clientX - r.left) / r.width;
-    const y = (e.clientY - r.top) / r.height;
-    const rx = (y - .5) * -12;
-    const ry = (x - .5) * 14;
-    phoneWrap.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg)`;
-  });
-  hero.addEventListener('mouseleave', () => {
-    phoneWrap.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg)';
-  });
-})();
-
-// ── Parallax hero bg — depth effect (desktop only)
-// Three-layer effect: translateY (parallax) + scale-out (recession) + opacity fade
-(function(){
-  const bg   = document.getElementById('hero-bg');
-  const hero = document.getElementById('hero');
-  if(!bg || !hero) return;
-  if(window.innerWidth < 1024) return;
-
-  let rafId = null;
-  // heroH mis en cache : le lire dans la boucle rAF forcerait un recalcul de layout
-  // à chaque frame de scroll. On le recalcule seulement au resize.
-  let heroH = hero.offsetHeight;
-  addEventListener('resize', () => { heroH = hero.offsetHeight; }, {passive:true});
-
-  function updateDepth(){
-    const progress = Math.min(scrollY / heroH, 1);   // 0 at top → 1 at hero bottom
-
-    const ty      = scrollY * 0.42;                  // parallax: bg moves at 42% scroll speed
-    const scale   = 1.06 - progress * 0.06;          // zoom-out: 1.06 → 1.00
-    const opacity = 0.55 - progress * 0.30;          // fade:      0.55 → 0.25
-
-    bg.style.transform = `translateY(${ty}px) scale(${scale})`;
-    bg.style.opacity   = Math.max(opacity, 0.25).toFixed(3);
-    rafId = null;
-  }
-
-  addEventListener('scroll', () => {
-    if(rafId) return;
-    rafId = requestAnimationFrame(updateDepth);
-  }, {passive:true});
-
-  updateDepth(); // sync state on load
-})();
 
 // ── Legal section: Tab switching (RGAA 7.1/7.3 — pattern ARIA tabs + navigation clavier)
 (function(){
@@ -4572,16 +3566,13 @@ document.getElementById('navBurger').addEventListener('click',()=>{
   });
 
   // Footer links that point to specific tabs
-  document.querySelectorAll('[data-legal-tab]').forEach(link => {
-    link.addEventListener('click', e => {
-      e.preventDefault();
-      const tabName = link.dataset.legalTab;
-      switchTab(tabName);
-      const section = document.getElementById('legal');
-      if(section){
-        setTimeout(() => section.scrollIntoView({behavior:'smooth'}), 80);
-      }
-    });
+  document.addEventListener('click', e => {
+    const link = e.target.closest('[data-legal-tab]');
+    if (!link) return;
+    e.preventDefault();
+    switchTab(link.dataset.legalTab);
+    document.querySelector('.legal-tab-btn.active').focus({ preventScroll: true });
+    document.getElementById('legal').scrollIntoView();
   });
 })();
 
@@ -4618,6 +3609,7 @@ document.getElementById('navBurger').addEventListener('click',()=>{
 
   function hideBanner(){
     if(banner){
+      banner.inert = true;
       banner.style.pointerEvents = 'none';
       banner.classList.remove('visible');
     }
@@ -4625,8 +3617,10 @@ document.getElementById('navBurger').addEventListener('click',()=>{
 
   function showBanner(){
     if(banner) setTimeout(function(){
+      banner.inert = false;
       banner.style.pointerEvents = '';
       banner.classList.add('visible');
+      if(document.activeElement === resetBtn) document.getElementById('cookieRefuse').focus({preventScroll:true});
     }, 700);
   }
 
@@ -4649,6 +3643,7 @@ document.getElementById('navBurger').addEventListener('click',()=>{
   document.getElementById('cookieRefuse').addEventListener('click', function(){
     hideBanner();
     localStorage.setItem(CONSENT_KEY, 'refused');
+    if (gtmLoaded) location.reload();
   });
 
   // Footer "Gérer les cookies" — resets and re-shows banner
@@ -4665,8 +3660,6 @@ document.getElementById('navBurger').addEventListener('click',()=>{
 (function(){
   var THEME_KEY = 'wk_theme';
   var html = document.documentElement;
-  var stored = localStorage.getItem(THEME_KEY);
-  if(stored === 'light') html.setAttribute('data-theme','light');
 
   function updateThemeBtnState(){
     var isLight = html.getAttribute('data-theme') === 'light';
@@ -4685,6 +3678,7 @@ document.getElementById('navBurger').addEventListener('click',()=>{
       html.setAttribute('data-theme','light');
       localStorage.setItem(THEME_KEY,'light');
     }
+    document.querySelector('meta[name="theme-color"]').content = isLight ? '#06091E' : '#f7f9fd';
     updateThemeBtnState();
     document.dispatchEvent(new CustomEvent('wk-theme-change'));
   }
@@ -4693,45 +3687,6 @@ document.getElementById('navBurger').addEventListener('click',()=>{
   var btnM = document.getElementById('themeToggleMobile');
   if(btn) btn.addEventListener('click', toggleTheme);
   if(btnM) btnM.addEventListener('click', toggleTheme);
-})();
-
-// ── Lang buttons (RGAA 7.1 — aria-pressed)
-(function(){
-  document.querySelectorAll('.lang-btn').forEach(function(btn){
-    btn.addEventListener('click', function(){
-      var lang = btn.dataset.lang;
-      document.querySelectorAll('.lang-btn[data-lang="'+lang+'"]').forEach(function(b){
-        b.setAttribute('aria-pressed','true');
-        b.classList.add('active');
-      });
-      document.querySelectorAll('.lang-btn:not([data-lang="'+lang+'"])').forEach(function(b){
-        b.setAttribute('aria-pressed','false');
-        b.classList.remove('active');
-      });
-    });
-  });
-})();
-
-// ── Animation pause buttons (RGAA 13.8)
-(function(){
-  var tickerTrack = document.getElementById('tickerTrack');
-  var tickerBtn   = document.getElementById('tickerPauseBtn');
-  var testiTrack  = document.getElementById('testiTrack');
-  var testiBtn    = document.getElementById('testiPauseBtn');
-
-  function setupPause(btn, track){
-    if(!btn || !track) return;
-    btn.addEventListener('click', function(){
-      var paused = track.classList.toggle('paused');
-      btn.setAttribute('aria-pressed', String(paused));
-      btn.querySelector('svg').innerHTML = paused
-        ? '<polygon points="5 3 19 12 5 21 5 3" fill="currentColor"/>'
-        : '<rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/>';
-      btn.childNodes[btn.childNodes.length-1].textContent = paused ? ' Reprendre' : ' Pause';
-    });
-  }
-  setupPause(tickerBtn, tickerTrack);
-  setupPause(testiBtn, testiTrack);
 })();
 
 // ── Footer newsletter form
@@ -4743,8 +3698,10 @@ document.getElementById('navBurger').addEventListener('click',()=>{
     e.preventDefault();
     var email = document.getElementById('footerEmail').value.trim();
     if(!email || !email.includes('@')) return;
-    form.style.display = 'none';
+    const en = document.documentElement.lang === 'en';
+    const body = en ? 'Please subscribe this address to the newsletter: ' : 'Merci de m’inscrire à la newsletter avec cette adresse : ';
     success.classList.add('show');
+    location.href = 'mailto:wallnkap@gmail.com?subject=Newsletter%20Wallnkap&body='+encodeURIComponent(body+email);
   });
 })();
 
@@ -4769,6 +3726,7 @@ document.getElementById('navBurger').addEventListener('click',()=>{
   });
 })();
 </script>
+
 
 
 <script type="application/ld+json">
