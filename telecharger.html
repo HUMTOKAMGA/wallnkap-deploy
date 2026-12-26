@@ -17,6 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <script>try{if(localStorage.getItem('wk_theme')==='light')document.documentElement.dataset.theme='light'}catch{}</script>
   <style>
     *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
     :root{
@@ -88,6 +89,7 @@
     footer a{color:var(--blue2);text-decoration:none}
     @media(max-width:768px){.nav-links{display:none}.trust-signals{gap:12px}}
   </style>
+  <link rel="stylesheet" href="/pages.css">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -125,20 +127,24 @@
   </script>
 </head>
 <body>
-  <nav>
+  <nav aria-label="Navigation principale">
     <div class="nav-inner">
       <a href="/" class="nav-logo">
         <img src="/images/logo.jpg" alt="Wallnkap">
         Wallnkap
       </a>
-      <ul class="nav-links">
+      <ul class="nav-links" id="navMenu">
         <li><a href="/concept.html">Le concept</a></li>
         <li><a href="/fonctionnalites.html">Fonctionnalités</a></li>
         <li><a href="/comment-ca-marche.html">Comment ça marche</a></li>
         <li><a href="/tarifs.html">Tarifs</a></li>
-        <li><a href="/telecharger.html" class="active">Télécharger</a></li>
+        <li><a href="/telecharger.html" class="active" aria-current="page">Télécharger</a></li>
       </ul>
-      <a href="/telecharger.html" class="nav-cta">Essai gratuit</a>
+      <div class="nav-actions">
+        <button class="nav-btn" id="themeToggle" type="button" aria-label="Mode clair" aria-pressed="false"><svg aria-hidden="true" class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg><svg aria-hidden="true" class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>
+        <a href="/telecharger.html" class="nav-cta">Essai gratuit</a>
+        <button class="nav-btn nav-burger" id="navBurger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="navMenu"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      </div>
     </div>
   </nav>
 
@@ -152,7 +158,7 @@
     <img src="/images/logo.jpg" alt="Wallnkap" class="dl-logo" loading="lazy">
     <span class="s-label">Télécharger</span>
     <h1 class="dl-title">Votre tontine vous attend<br><span class="grad">dans votre poche.</span></h1>
-    <p class="dl-desc">Rejoignez des milliers de personnes qui ont déjà digitalisé leur épargne collective. Téléchargement gratuit, configuration en 2 minutes.</p>
+    <p class="dl-desc">Suivez votre tontine avec tout le groupe, où que vous soyez. Téléchargement gratuit, configuration en 2 minutes.</p>
     <div class="app-badges">
       <a href="https://apps.apple.com/app/id6758226841" class="app-badge" aria-label="Télécharger Wallnkap sur l'App Store iOS">
         <svg width="30" height="30" viewBox="0 0 24 24" fill="white"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
@@ -170,7 +176,7 @@
       </div>
       <div class="trust-item">
         <div class="trust-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
-        Infrastructure certifiée
+        Données hébergées en Europe
       </div>
       <div class="trust-item">
         <div class="trust-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#22C55E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div>
@@ -189,15 +195,15 @@
         <div class="why-icon wi-b">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--blue2)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
         </div>
-        <div class="why-title">Sécurisé comme une banque</div>
-        <div class="why-desc">Authentification biométrique, stockage chiffré, infrastructure Supabase certifiée. Votre argent est protégé à chaque instant.</div>
+        <div class="why-title">Vos données protégées</div>
+        <div class="why-desc">Authentification biométrique et stockage chiffré sur votre téléphone. Wallnkap n'a jamais accès à votre argent.</div>
       </div>
       <div class="why-card">
         <div class="why-icon wi-gold">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
         </div>
         <div class="why-title">Transparence totale</div>
-        <div class="why-desc">Chaque cotisation et tirage est visible en temps réel par tous les membres. Algorithme auditable, aucune manipulation possible.</div>
+        <div class="why-desc">Chaque cotisation et tirage est visible en temps réel par tous les membres. L'ordre est tiré au hasard par notre serveur, pas par l'organisateur.</div>
       </div>
       <div class="why-card">
         <div class="why-icon wi-g">
@@ -251,7 +257,8 @@
   </div>
 
   <footer>
-    <p>&copy; 2025 Wallnkap · <a href="/">Accueil</a> · <a href="/concept.html">Le concept</a> · <a href="/fonctionnalites.html">Fonctionnalités</a> · <a href="/tarifs.html">Tarifs</a> · <a href="/#legal">Mentions légales</a> · <a href="mailto:contact@wallnkap.com">contact@wallnkap.com</a></p>
+    <p>&copy; 2026 Wallnkap · <a href="/">Accueil</a> · <a href="/concept.html">Le concept</a> · <a href="/fonctionnalites.html">Fonctionnalités</a> · <a href="/tarifs.html">Tarifs</a> · <a href="/#legal">Mentions légales</a> · <a href="mailto:contact@wallnkap.com">contact@wallnkap.com</a></p>
   </footer>
+  <script src="/pages.js"></script>
 </body>
 </html>

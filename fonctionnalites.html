@@ -17,6 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <script>try{if(localStorage.getItem('wk_theme')==='light')document.documentElement.dataset.theme='light'}catch{}</script>
   <style>
     *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
     :root{
@@ -60,6 +61,7 @@
     .section-desc{color:var(--silver);margin-bottom:32px;font-size:15px}
     @media(max-width:768px){.nav-links{display:none}.btn-ghost{margin-left:0;margin-top:12px}}
   </style>
+  <link rel="stylesheet" href="/pages.css">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -86,20 +88,24 @@
   <link rel="stylesheet" href="/product-updates.css">
 </head>
 <body>
-  <nav>
+  <nav aria-label="Navigation principale">
     <div class="nav-inner">
       <a href="/" class="nav-logo">
         <img src="/images/logo.jpg" alt="Wallnkap">
         Wallnkap
       </a>
-      <ul class="nav-links">
+      <ul class="nav-links" id="navMenu">
         <li><a href="/concept.html">Le concept</a></li>
-        <li><a href="/fonctionnalites.html" class="active">Fonctionnalités</a></li>
+        <li><a href="/fonctionnalites.html" class="active" aria-current="page">Fonctionnalités</a></li>
         <li><a href="/comment-ca-marche.html">Comment ça marche</a></li>
         <li><a href="/tarifs.html">Tarifs</a></li>
         <li><a href="/telecharger.html">Télécharger</a></li>
       </ul>
-      <a href="/telecharger.html" class="nav-cta">Essai gratuit</a>
+      <div class="nav-actions">
+        <button class="nav-btn" id="themeToggle" type="button" aria-label="Mode clair" aria-pressed="false"><svg aria-hidden="true" class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg><svg aria-hidden="true" class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>
+        <a href="/telecharger.html" class="nav-cta">Essai gratuit</a>
+        <button class="nav-btn nav-burger" id="navBurger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="navMenu"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      </div>
     </div>
   </nav>
 
@@ -262,7 +268,7 @@
   </main>
 
   <footer>
-    <p>&copy; 2025 Wallnkap · <a href="/">Accueil</a> · <a href="/concept.html">Le concept</a> · <a href="/tarifs.html">Tarifs</a> · <a href="/#legal">Mentions légales</a> · <a href="mailto:contact@wallnkap.com">contact@wallnkap.com</a></p>
+    <p>&copy; 2026 Wallnkap · <a href="/">Accueil</a> · <a href="/concept.html">Le concept</a> · <a href="/tarifs.html">Tarifs</a> · <a href="/#legal">Mentions légales</a> · <a href="mailto:contact@wallnkap.com">contact@wallnkap.com</a></p>
   </footer>
   <script>
     function openLinkedChapter() {
@@ -272,5 +278,6 @@
     openLinkedChapter();
     window.addEventListener('hashchange', openLinkedChapter);
   </script>
+  <script src="/pages.js"></script>
 </body>
 </html>

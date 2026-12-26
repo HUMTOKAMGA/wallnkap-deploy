@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Wallnkap est l'application mobile de tontine digitale. Gérez vos groupes d'épargne rotative, cotisations et tirages en toute sécurité. iOS & Android. Essai gratuit 30 jours.">
+  <meta name="description" content="Wallnkap tient le cahier de votre tontine : cotisations, dates et ordre de passage. Tout le groupe voit la même chose, même à distance. iPhone et Android, essai gratuit 30 jours.">
 
   <title>Wallnkap — Application Tontine Digitale | Épargne Rotative iOS & Android</title>
 
@@ -37,7 +37,7 @@
   <meta property="og:site_name" content="Wallnkap" />
   <meta property="og:locale" content="fr_FR" />
   <meta property="og:title" content="Wallnkap — Application Tontine Digitale | Épargne Rotative iOS & Android" />
-  <meta property="og:description" content="Gérez vos tontines et groupes d'épargne rotative avec Wallnkap. Application mobile sécurisée, conforme RGPD. Cotisations, tirages en direct, cagnotte collective. Essai gratuit 30 jours." />
+  <meta property="og:description" content="Wallnkap tient le cahier de votre tontine : cotisations, dates et ordre de passage. Tout le groupe voit la même chose, même à distance. iPhone et Android, essai gratuit 30 jours." />
   <meta property="og:image" content="https://wallnkap.com/images/banniere.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -46,7 +46,7 @@
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Wallnkap — Application Tontine Digitale" />
-  <meta name="twitter:description" content="Gérez vos tontines et épargnes rotatives sur mobile. iOS & Android. Sécurisé, RGPD, essai gratuit 30 jours." />
+  <meta name="twitter:description" content="Wallnkap tient le cahier de votre tontine : cotisations, dates et ordre de passage. Tout le groupe voit la même chose, même à distance. iPhone et Android, essai gratuit 30 jours." />
   <meta name="twitter:image" content="https://wallnkap.com/images/banniere.png" />
   <meta name="twitter:image:alt" content="Wallnkap — Application de tontine digitale" />
 
@@ -374,16 +374,17 @@
       transform:translate3d(0,0,0);
     }
     /* ── images · mode sombre (défaut) ── */
-    .bg-img[data-sec="concept"]   {background-image:url(images/back1_sombre.webp)}
+    .bg-img[data-sec="concept"]   {background-image:url(images/back4_sombre.webp)}
     .bg-img[data-sec="innovation"]{background-image:url(images/back2_sombre.webp)}
     .bg-img[data-sec="global"]    {background-image:url(images/back3_sombre.webp)}
     .bg-img[data-sec="pricing"]   {background-image:url(images/back4_sombre.webp)}
-    .bg-img[data-sec="download"]  {background-image:url(images/hands.webp)} /* image unique (clair+sombre) */
+    .bg-img[data-sec="download"]  {background-image:url(images/back4_sombre.webp)}
     /* ── images · mode clair ── */
     [data-theme="light"] .bg-img[data-sec="concept"]   {background-image:url(images/back1.webp)}
     [data-theme="light"] .bg-img[data-sec="innovation"]{background-image:url(images/back2.webp)}
     [data-theme="light"] .bg-img[data-sec="global"]    {background-image:url(images/back3.webp)}
     [data-theme="light"] .bg-img[data-sec="pricing"]   {background-image:url(images/back4.webp)}
+    [data-theme="light"] .bg-img[data-sec="download"]  {background-image:url(images/back4.webp)}
 
     /* ── FEATURES ── */
     #features .s-title{text-align:center}
@@ -574,8 +575,6 @@
       transition:transform .3s,border-color .3s;
     }
     .testi-card:hover{transform:translateY(-6px);border-color:rgba(60,90,224,.3)}
-    .testi-stars{display:flex;gap:3px;margin-bottom:16px}
-    .star{color:var(--blue2);font-size:16px}
     .testi-quote{font-size:15px;color:var(--text);line-height:1.72;margin-bottom:24px;font-style:italic}
     .testi-author{display:flex;align-items:center;gap:12px}
     .testi-av{
@@ -1018,11 +1017,10 @@
       -webkit-mask:linear-gradient(to right,transparent 0,black 6%,black 94%,transparent 100%);
       mask:linear-gradient(to right,transparent 0,black 6%,black 94%,transparent 100%);
     }
-    .testi-track{display:flex;gap:20px;width:max-content;}
+    .testi-track{display:flex;gap:20px;width:max-content;margin-inline:auto}
     .testi-track:hover{animation-play-state:paused}
     @keyframes testiScroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
     .testi-track .testi-card{min-width:340px;max-width:340px;flex-shrink:0}
-    .testi-stars .star{color:var(--gold)}
 
     /* ── TRUST SIGNALS ── */
     .trust-signals{
@@ -1540,9 +1538,9 @@
 
   </style>
   <link rel="stylesheet" href="./product-updates.css">
-  <link rel="preload" as="image" href="./images/hero_soft.webp">
-  <script type="module" crossorigin src="./assets/index-DSZHbTwc.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-ChTO-ogg.css">
+  <link rel="preload" as="image" href="./images/hands.webp">
+  <script type="module" crossorigin src="./assets/index-Ch9btilm.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-i8_nKGes.css">
 </head>
 <body>
 
@@ -1617,9 +1615,9 @@
   <div id="hero-bg" aria-hidden="true"></div>
   <div class="voyage">
     <div class="opening hero-copy">
-      <p class="kicker"><i></i><span data-i18n="hero.eyebrow">Disponible sur iOS &amp; Android</span></p>
-      <h1 id="hero-heading" data-i18n-html="hero.h1">La tontine,<br>comme vous ne<br>l’avez jamais <span>vécue.</span></h1>
-      <p class="lead hero-desc" data-i18n="hero.desc">Organisez vos tours, suivez les cotisations et retrouvez votre groupe, même à distance. La tontine africaine, sur iOS et Android.</p>
+      <p class="kicker"><i></i><span data-i18n="hero.eyebrow">En test avec nos premiers groupes · Bientôt sur iPhone et Android</span></p>
+      <h1 id="hero-heading" data-i18n-html="hero.h1">Qui a cotisé ?<br>À qui <span>le tour ?</span></h1>
+      <p class="lead hero-desc" data-i18n="hero.desc">Wallnkap tient le cahier de votre tontine : les cotisations, les dates et l'ordre de passage. Tout le groupe voit la même chose, même à distance. L'argent passe directement entre vous.</p>
       <div class="hero-ctas journey-actions">
         <a href="#download" class="btn-primary journey-primary">
           <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
@@ -1631,9 +1629,9 @@
         </a>
       </div>
       <div class="hero-stats">
-        <div><strong>500+</strong><span data-i18n="hero.stat.groups">Groupes actifs</span></div>
-        <div><strong>10 000+</strong><span data-i18n="hero.stat.members">Membres</span></div>
-        <div><strong data-i18n="hero.score">4,8 ★</strong><span data-i18n="hero.stat.rating">Note App Store</span></div>
+        <div><strong data-i18n="hero.trial">30 jours</strong><span data-i18n="hero.stat.trial">Essai gratuit</span></div>
+        <div><strong data-i18n="hero.langs">2 langues</strong><span data-i18n="hero.stat.langs">Français et anglais</span></div>
+        <div><strong data-i18n="hero.money">0 €</strong><span data-i18n="hero.stat.money">Ne passe par Wallnkap</span></div>
       </div>
     </div>
     <div class="orbit opening-orbit" role="group" aria-label="Exemple de tontine">
@@ -1669,7 +1667,7 @@
     <span class="ticker-item"><span class="dot"></span><strong data-i18n="ticker.3">Connexion chiffrée</strong></span>
     <span class="ticker-item"><span class="dot"></span><span data-i18n="ticker.4">Notifications push temps réel</span></span>
     <span class="ticker-item"><span class="dot"></span><strong data-i18n="ticker.5">Rapports PDF automatiques</strong></span>
-    <span class="ticker-item"><span class="dot"></span><span data-i18n="ticker.6">Infrastructure Supabase · 99.9% uptime</span></span>
+    <span class="ticker-item"><span class="dot"></span><span data-i18n="ticker.6">Données hébergées en Europe</span></span>
     <span class="ticker-item"><span class="dot"></span><strong data-i18n="ticker.7">Multi-devises · Multi-pays</strong></span>
     <span class="ticker-item"><span class="dot"></span><span data-i18n="ticker.8">Historique immuable</span></span>
   </div>
@@ -1684,7 +1682,7 @@
       <div class="concept-visual reveal">
         <div class="concept-glow" aria-hidden="true"></div>
         <div class="concept-img-box">
-          <img src="images/hands.webp" alt="" loading="lazy" decoding="async">
+          <img src="images/cahier.webp" alt="" style="object-position:center bottom" loading="lazy" decoding="async">
           <div class="concept-overlay"></div>
         </div>
         <span class="concept-badge cb-1">
@@ -1693,7 +1691,7 @@
         </span>
         <span class="concept-badge cb-2">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-          <span data-i18n="concept.badge2">Auditable</span>
+          <span data-i18n="concept.badge2">Traçable</span>
         </span>
         <span class="concept-badge cb-3">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
@@ -1710,8 +1708,8 @@
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--blue2)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
             </div>
             <div>
-              <div class="cp-title" data-i18n="concept.cp1.title">Sécurité de niveau bancaire</div>
-              <div class="cp-desc" data-i18n="concept.cp1.desc">Authentification biométrique, stockage chiffré (flutter_secure_storage), infrastructure Supabase certifiée. Votre argent et vos données sont inviolables.</div>
+              <div class="cp-title" data-i18n="concept.cp1.title">Vos données protégées</div>
+              <div class="cp-desc" data-i18n="concept.cp1.desc">Authentification biométrique et stockage chiffré sur votre téléphone. Wallnkap n'a jamais accès à votre argent.</div>
             </div>
           </div>
           <div class="cp reveal d3">
@@ -1720,7 +1718,7 @@
             </div>
             <div>
               <div class="cp-title" data-i18n="concept.cp2.title">Transparence totale &amp; vérifiable</div>
-              <div class="cp-desc" data-i18n="concept.cp2.desc">Chaque cotisation, tirage et transaction est enregistrée et visible par tous les membres en temps réel. L'algorithme de tirage est auditable.</div>
+              <div class="cp-desc" data-i18n="concept.cp2.desc">Chaque cotisation, tirage et transaction est enregistrée et visible par tous les membres en temps réel. L'ordre est tiré au hasard par notre serveur.</div>
             </div>
           </div>
           <div class="cp reveal d4">
@@ -1827,7 +1825,7 @@
           <img src="images/team.webp" alt="Wallnkap — Tontines rotatives en groupe avec gestion des membres" loading="lazy" decoding="async">
         </div>
         <div class="feat-body">
-          <span class="feat-tag ft-b"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-3.43"/></svg> Core feature</span>
+          <span class="feat-tag ft-b"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-3.43"/></svg> <span data-i18n="feat.card1.tag">Fonction principale</span></span>
           <div class="feat-name" data-i18n="feat.card1.name">Tontines rotatives</div>
           <div class="feat-desc" data-i18n="feat.card1.desc">Fixez les montants, la fréquence et l’ordre des bénéficiaires. Le groupe retrouve ses tours, ses rappels et ses confirmations au même endroit.</div>
         </div>
@@ -1898,7 +1896,7 @@
   <div class="inno-header">
     <span class="s-label reveal" data-i18n="inno.label">Technologie</span>
     <h2 class="s-title reveal d1" style="text-align:center" data-i18n-html="inno.h2">Ce qui nous <span class="grad">distingue.</span></h2>
-    <p class="s-desc reveal d2" style="text-align:center;margin:0 auto" data-i18n="inno.desc">Wallnkap n'est pas une simple app de gestion. C'est une infrastructure financière pensée pour votre communauté.</p>
+    <p class="s-desc reveal d2" style="text-align:center;margin:0 auto" data-i18n="inno.desc">Wallnkap n'est pas une simple app de gestion. C'est le cahier de votre tontine, partagé avec tout le groupe.</p>
   </div>
   <div class="inno-grid">
     <div class="inno-card reveal d1">
@@ -1906,8 +1904,8 @@
         <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="6" height="6" rx="1"/><rect x="16" y="2" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="16" y="16" width="6" height="6" rx="1"/><path d="M9 5h6M5 9v6M19 9v6M9 19h6"/></svg>
       </div>
       <div class="inno-title" data-i18n="inno.card1.title">Tirage vérifiable</div>
-      <div class="inno-desc" data-i18n="inno.card1.desc">L'algorithme de tirage au sort est auditable par chaque membre. Aucune manipulation possible. Résultats affichés en direct devant tous.</div>
-      <span class="inno-chip" data-i18n="inno.card1.chip">Algorithme ouvert</span>
+      <div class="inno-desc" data-i18n="inno.card1.desc">C'est notre serveur qui tire l'ordre au hasard, pas le téléphone de l'organisateur. Le groupe peut suivre le résultat en direct.</div>
+      <span class="inno-chip" data-i18n="inno.card1.chip">Tirage enregistré</span>
     </div>
     <div class="inno-card reveal d2">
       <div class="inno-icon-wrap iw-blue">
@@ -1921,9 +1919,9 @@
       <div class="inno-icon-wrap iw-blue">
         <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--blue2)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
       </div>
-      <div class="inno-title" data-i18n="inno.card3.title">Temps réel absolu</div>
+      <div class="inno-title" data-i18n="inno.card3.title">Tout le monde voit la même chose</div>
       <div class="inno-desc" data-i18n="inno.card3.desc">Supabase Realtime synchronise chaque action instantanément entre tous les membres. Plus d'attente, plus de doute.</div>
-      <span class="inno-chip" data-i18n="inno.card3.chip">Realtime sync</span>
+      <span class="inno-chip" data-i18n="inno.card3.chip">Synchronisation</span>
     </div>
     <div class="inno-card reveal d4">
       <div class="inno-icon-wrap iw-silver">
@@ -1949,7 +1947,7 @@
             <div class="step-body">
               <div class="step-title" data-i18n="how.step1.title">Créez votre groupe</div>
               <div class="step-desc" data-i18n="how.step1.desc">Donnez un nom à votre groupe, personnalisez-le et invitez vos proches via un lien ou un code unique. En moins de 2 minutes, votre communauté est prête.</div>
-              <div class="step-micro" data-i18n="how.step1.micro">⚡ Invitation par lien · QR code · Code personnel</div>
+              <div class="step-micro" data-i18n="how.step1.micro">Invitation par lien · QR code · Code personnel</div>
             </div>
           </div>
           <div class="step reveal d2">
@@ -1957,7 +1955,7 @@
             <div class="step-body">
               <div class="step-title" data-i18n="how.step2.title">Configurez la tontine</div>
               <div class="step-desc" data-i18n="how.step2.desc">Définissez les règles : montant des cotisations, fréquence, ordre des bénéficiaires (manuel ou tirage algorithmique). Le système s'adapte à vos habitudes.</div>
-              <div class="step-micro" data-i18n="how.step2.micro">🔄 Tirage automatique · Ordre fixe · Hybride</div>
+              <div class="step-micro" data-i18n="how.step2.micro">Tirage automatique · Ordre fixe · Hybride</div>
             </div>
           </div>
           <div class="step reveal d3">
@@ -1965,7 +1963,7 @@
             <div class="step-body">
               <div class="step-title" data-i18n="how.step3.title">Suivez en temps réel</div>
               <div class="step-desc" data-i18n="how.step3.desc">Notifications automatiques, rappels de cotisation, rapports financiers complets et historique immuable. Chaque membre sait où en est la tontine, à tout instant.</div>
-              <div class="step-micro" data-i18n="how.step3.micro">📊 Rapports PDF · Historique · Alertes push</div>
+              <div class="step-micro" data-i18n="how.step3.micro">Rapports PDF · Historique · Alertes push</div>
             </div>
           </div>
         </div>
@@ -2239,31 +2237,31 @@
   <div class="stats-inner">
     <div class="stat-box reveal">
       <div class="stat-icon si-blue">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--blue2)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--blue2)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
       </div>
-      <div class="stat-n" data-count="500" data-suffix="+">0</div>
-      <div class="stat-l" data-i18n="stats.groups">Groupes actifs</div>
+      <div class="stat-n" data-count="30">0</div>
+      <div class="stat-l" data-i18n="stats.trial">Jours d'essai gratuit</div>
     </div>
     <div class="stat-box reveal d1">
       <div class="stat-icon si-gold">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2"/><path d="M1 10h22"/></svg>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
       </div>
-      <div class="stat-n" data-count="10" data-suffix="k+">0</div>
-      <div class="stat-l" data-i18n="stats.members">Membres enregistrés</div>
+      <div class="stat-n" data-count="2">0</div>
+      <div class="stat-l" data-i18n="stats.langs">Langues, français et anglais</div>
     </div>
     <div class="stat-box reveal d2">
       <div class="stat-icon si-green">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#22C55E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
       </div>
-      <div class="stat-n" data-static="0">0</div>
-      <div class="stat-l" data-i18n="stats.disputes">Litige enregistré</div>
+      <div class="stat-n" data-static="0 €">0 €</div>
+      <div class="stat-l" data-i18n="stats.money">Ne passe par Wallnkap</div>
     </div>
     <div class="stat-box reveal d3">
       <div class="stat-icon si-gold">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg>
       </div>
-      <div class="stat-n" data-static="4.8★">0</div>
-      <div class="stat-l" data-i18n="stats.rating">Note App Store</div>
+      <div class="stat-n" data-count="2">0</div>
+      <div class="stat-l" data-i18n="stats.platforms">Plateformes, iPhone et Android</div>
     </div>
   </div>
 </section>
@@ -2271,49 +2269,21 @@
 <!-- ═══ TESTIMONIALS ═══ -->
 <section id="testimonials">
   <div class="section">
-    <span class="s-label reveal" data-i18n="testi.label">Témoignages</span>
-    <h2 class="s-title reveal d1" data-i18n-html="testi.h2">Ils font confiance<br><span class="grad">à Wallnkap.</span></h2>
-    <div class="testi-marquee-wrap reveal d1" tabindex="0" role="region" aria-label="Témoignages">
+    <span class="s-label reveal" data-i18n="testi.label">Notre histoire</span>
+    <h2 class="s-title reveal d1" data-i18n-html="testi.h2">Au pays,<br><span class="grad">on avait un cahier.</span></h2>
+    <div class="testi-marquee-wrap reveal d1" tabindex="0" role="region" aria-label="Notre histoire">
       <div class="testi-track" id="testiTrack">
-        <!-- set 1 -->
         <div class="testi-card">
-          <div class="testi-stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
-          <p class="testi-quote" data-i18n="testi.1.quote">"Enfin une app qui comprend vraiment comment fonctionne une tontine. On gérait tout ça sur WhatsApp avant — c'était le chaos. Wallnkap a tout changé."</p>
-          <div class="testi-author">
-            <div class="testi-av" style="background:var(--grad)">A</div>
-            <div><div class="testi-name">Aminata Coulibaly</div><div class="testi-role" data-i18n="testi.1.role">Organisatrice · Paris</div></div>
-          </div>
+          <p class="testi-quote" data-i18n="testi.1">Au Cameroun, on se réunissait chaque week-end ou chaque fin de mois. Un cahier suffisait pour suivre nos tontines.</p>
         </div>
         <div class="testi-card">
-          <div class="testi-stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
-          <p class="testi-quote" data-i18n="testi.2.quote">"Les tirages en direct ont éliminé toute suspicion dans notre groupe. Tout le monde voit le résultat en même temps. C'est ce qui manquait depuis des années."</p>
-          <div class="testi-author">
-            <div class="testi-av" style="background:linear-gradient(135deg,var(--silver),#8893a8)">I</div>
-            <div><div class="testi-name">Ibrahim Diallo</div><div class="testi-role" data-i18n="testi.2.role">Membre · Lyon</div></div>
-          </div>
+          <p class="testi-quote" data-i18n="testi.2">Puis je suis venu vivre en Europe. J'y ai retrouvé de la famille, mais dispersée un peu partout. On ne pouvait plus se réunir comme avant.</p>
         </div>
         <div class="testi-card">
-          <div class="testi-stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
-          <p class="testi-quote" data-i18n="testi.3.quote">"La cagnotte pour le mariage de ma fille a été gérée via Wallnkap. Les rapports PDF, les notifications auto… c'est professionnel et rassurant pour tous."</p>
+          <p class="testi-quote" data-i18n="testi.3">J'ai créé Wallnkap pour qu'on puisse continuer à suivre nos tontines, chacun depuis là où il vit.</p>
           <div class="testi-author">
-            <div class="testi-av" style="background:linear-gradient(135deg,var(--blue2),var(--blue))">M</div>
-            <div><div class="testi-name">Mariam Traoré</div><div class="testi-role" data-i18n="testi.3.role">Gestionnaire · Marseille</div></div>
-          </div>
-        </div>
-        <div class="testi-card">
-          <div class="testi-stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
-          <p class="testi-quote" data-i18n="testi.4.quote">"J'organise 3 tontines simultanément pour la diaspora camerounaise à Bruxelles. Sans Wallnkap, ce serait impossible. La transparence a renforcé la confiance de tous."</p>
-          <div class="testi-author">
-            <div class="testi-av" style="background:linear-gradient(135deg,var(--gold),var(--gold2))">D</div>
-            <div><div class="testi-name">Danielle Mbida</div><div class="testi-role" data-i18n="testi.4.role">Organisatrice · Bruxelles</div></div>
-          </div>
-        </div>
-        <div class="testi-card">
-          <div class="testi-stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
-          <p class="testi-quote" data-i18n="testi.5.quote">"Les badges de ponctualité ont créé une saine émulation dans notre groupe. Tout le monde veut être à jour maintenant — les retards ont chuté de 90%."</p>
-          <div class="testi-author">
-            <div class="testi-av" style="background:linear-gradient(135deg,#7C3AED,var(--blue2))">K</div>
-            <div><div class="testi-name">Kofi Asante</div><div class="testi-role" data-i18n="testi.5.role">Membre · Amsterdam</div></div>
+            <div class="testi-av" aria-hidden="true">W</div>
+            <div><div class="testi-name" data-i18n="testi.author">Le créateur de Wallnkap</div></div>
           </div>
         </div>
       </div>
@@ -2379,7 +2349,7 @@
 
     </div>
     <p style="text-align:center;color:var(--muted);font-size:13px;margin-top:28px" data-i18n="pricing.payment">
-      🔒 Paiement sécurisé via Apple Pay &amp; Google Pay · Chargé dynamiquement depuis l'App Store / Google Play
+      Paiement sécurisé via Apple Pay &amp; Google Pay · Chargé dynamiquement depuis l'App Store / Google Play
     </p>
   </div>
 </section>
@@ -2392,7 +2362,7 @@
     <h2 class="dl-title reveal d1" data-i18n-html="dl.h2">
       Votre tontine<br>vous attend dans<br><span class="grad">votre poche.</span>
     </h2>
-    <p class="dl-desc reveal d2" data-i18n="dl.desc">Rejoignez des milliers de personnes qui ont déjà digitalisé leur épargne collective. Téléchargement gratuit, configuration en 2 minutes.</p>
+    <p class="dl-desc reveal d2" data-i18n="dl.desc">Suivez votre tontine avec tout le groupe, où que vous soyez. Téléchargement gratuit, configuration en 2 minutes.</p>
     <div class="app-badges reveal d3">
       <a href="https://apps.apple.com/app/id6758226841" class="app-badge">
         <span class="ab-icon">
@@ -2418,7 +2388,7 @@
         <div class="trust-icon">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
         </div>
-        <span data-i18n="dl.trust.cert">Infrastructure certifiée</span>
+        <span data-i18n="dl.trust.cert">Données hébergées en Europe</span>
       </div>
       <div class="trust-item">
         <div class="trust-icon">
@@ -2487,7 +2457,8 @@
           <ul>
             <li><strong>Identification :</strong> Nom, prénom, adresse email, photo de profil (facultative)</li>
             <li><strong>Tontine :</strong> Historique des tours, contributions, groupes créés</li>
-            <li><strong>Messages :</strong> Vos messages et réactions dans la discussion en direct pendant un tirage au sort</li>
+            <li><strong>Discussions de tirage :</strong> Vos messages et réactions dans la discussion en direct pendant un tirage au sort</li>
+            <li><strong>Messagerie :</strong> Vos messages, photos et réactions dans les conversations privées et de groupe. La position GPS est retirée des photos avant l'envoi</li>
             <li><strong>Techniques :</strong> Adresse IP, type de navigateur, système d'exploitation (pour la sécurité)</li>
           </ul>
           <div class="legal-warn">
@@ -2526,11 +2497,11 @@
           </h3>
           <p>Nous mettons en œuvre toutes les mesures techniques et organisationnelles nécessaires pour protéger vos données :</p>
           <ul>
-            <li>Chiffrement de bout en bout des données en transit</li>
-            <li>Infrastructure hébergée chez <strong>OVH</strong> (France)</li>
+            <li>Connexion chiffrée entre l'application et nos serveurs</li>
+            <li>Données de l'application hébergées chez <strong>Supabase</strong>, en Europe (Irlande)</li>
             <li>Accès restreint aux données par le personnel autorisé</li>
-            <li>Aucun cookie de suivi ou de publicité utilisé sur notre site</li>
-            <li>Cookies techniques uniquement, nécessaires au fonctionnement</li>
+            <li>Sur ce site, les cookies de mesure d'audience (Google Tag Manager) sont déposés uniquement avec votre accord</li>
+            <li>Vous pouvez changer d'avis à tout moment via le lien « Gérer les cookies » en bas de page</li>
           </ul>
           <p>En cas de violation de données, vous serez notifié dans les délais imposés par le RGPD (72h auprès de la CNIL).</p>
         </div>
@@ -2624,6 +2595,25 @@
           <p>Certaines données peuvent être conservées plus longtemps en cas d'obligation légale de conservation.</p>
         </div>
 
+        <!-- Messagerie -->
+        <div class="legal-card legal-card-full" id="conservation-messagerie">
+          <h3>
+            <span class="lc-icon lci-blue">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--blue2)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            </span>
+            Messagerie : durées de conservation
+          </h3>
+          <p>Ces durées s'appliquent aux conversations privées et de groupe, et se comptent à partir de l'envoi :</p>
+          <ul>
+            <li><strong>Textes</strong> : conservés <strong>sans limite de durée</strong>, sauf si vous les effacez</li>
+            <li><strong>Photos</strong> : supprimées automatiquement après <strong>12 mois</strong>. Le texte qui les accompagne est conservé</li>
+            <li><strong>Messages vocaux et vidéos</strong>, lorsqu'ils seront disponibles : supprimés automatiquement après <strong>90 jours</strong></li>
+            <li><strong>Messages signalés</strong> : une copie du texte est conservée avec le signalement. Les photos signalées sont gardées au moins jusqu'à son traitement, même au-delà de 12 mois</li>
+            <li><strong>Si vous supprimez votre compte</strong> : vos messages restent visibles dans leurs conversations, sous votre pseudonyme. Vos photos y restent jusqu'à la fin de leurs 12 mois. Pour les retirer plus tôt, effacez-les avant de supprimer votre compte</li>
+          </ul>
+          <p>Vos messages sont visibles par les participants à la conversation. Un message signalé peut aussi être examiné par les gestionnaires du groupe ou, pour une conversation privée, par l'équipe Wallnkap. La connexion entre l'application et nos serveurs est chiffrée, mais Wallnkap <strong>a techniquement accès</strong> aux messages enregistrés.</p>
+        </div>
+
       </div>
     </div><!-- /tab-confidentialite -->
 
@@ -2650,8 +2640,6 @@
                 <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#22C55E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Création de groupes &amp; tontines</li>
                 <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#22C55E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Invitation de membres</li>
                 <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#22C55E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Tirage en direct</li>
-                <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#EF4444" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg> Cagnotte &amp; publications</li>
-                <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#EF4444" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg> Rôle Gestionnaire</li>
               </ul>
             </div>
             <div class="plan-tile plan-tile-premium">
@@ -2681,7 +2669,7 @@
           <p>Conformément à la législation européenne, vous disposez d'un <strong>droit de rétractation de 14 jours</strong> à compter de la souscription d'un abonnement.</p>
           <p>Pour exercer votre droit :</p>
           <ul>
-            <li>Sur iOS : Réglages de votre iPhone → Subscriptions</li>
+            <li>Sur iOS : Réglages de votre iPhone → Abonnements</li>
             <li>Sur Android : Play Store → Abonnements</li>
             <li>Par email : <a href="mailto:contact@wallnkap.com">contact@wallnkap.com</a></li>
           </ul>
@@ -2842,8 +2830,8 @@
           <div class="faq-a-wrap" id="faq-panel-3" role="region" aria-labelledby="faq-btn-3"><div class="faq-a-body">
             À l'expiration de votre essai gratuit, certaines fonctionnalités seront limitées :
             <ul>
-              <li>Vous ne pourrez plus créer de nouveaux groupes, tontines ou cagnottes</li>
-              <li>Vous ne pourrez plus inviter de nouveaux membres ni créer de publications</li>
+              <li>Vous ne pourrez plus créer de nouveaux groupes ou tontines</li>
+              <li>Vous ne pourrez plus inviter de nouveaux membres</li>
               <li>Vous pourrez toujours consulter vos données existantes</li>
             </ul>
             Pour continuer à utiliser toutes les fonctionnalités, vous pouvez souscrire à l'abonnement <strong>Premium (9,99 €/mois)</strong>.
@@ -2866,7 +2854,7 @@
               <li>Faites défiler jusqu'en bas, puis cliquez sur <strong>"Supprimer mon compte"</strong></li>
               <li>Confirmez votre choix</li>
             </ol>
-            Vos données d'identification (nom, prénom, email, photo) sont effacées <strong>immédiatement</strong>. Votre historique de tontine reste visible par vos anciens groupes, mais sous un pseudonyme anonyme — l'effacer fausserait les comptes des autres membres. Les messages des discussions de tirage sont supprimés automatiquement après <strong>12 mois</strong>. Vous pouvez également contacter <a href="mailto:contact@wallnkap.com">contact@wallnkap.com</a>.
+            Vos données d'identification (nom, prénom, email, photo) sont effacées <strong>immédiatement</strong>. Votre historique de tontine reste visible par vos anciens groupes, mais sous un pseudonyme anonyme — l'effacer fausserait les comptes des autres membres. Les messages des discussions de tirage sont supprimés automatiquement après <strong>12 mois</strong>. Dans la messagerie, vos textes restent sous ce pseudonyme et vos photos sont supprimées <strong>12 mois</strong> après leur envoi. Vous pouvez également contacter <a href="mailto:contact@wallnkap.com">contact@wallnkap.com</a>.
           </div></div>
         </div>
 
@@ -2880,11 +2868,11 @@
           <div class="faq-a-wrap" id="faq-panel-5" role="region" aria-labelledby="faq-btn-5"><div class="faq-a-body">
             <strong>Oui, Wallnkap est entièrement conforme au RGPD (Règlement Général sur la Protection des Données — UE 2016/679).</strong>
             <ul>
-              <li>✅ Droit d'accès, de rectification et d'effacement</li>
-              <li>✅ Droit à la portabilité et d'opposition</li>
-              <li>✅ Suppression du compte : identification effacée immédiatement, historique anonymisé</li>
-              <li>✅ Aucune donnée bancaire collectée</li>
-              <li>✅ Aucun partage avec des tiers à des fins commerciales</li>
+              <li>Droit d'accès, de rectification et d'effacement</li>
+              <li>Droit à la portabilité et d'opposition</li>
+              <li>Suppression du compte : identification effacée immédiatement, historique anonymisé</li>
+              <li>Aucune donnée bancaire collectée</li>
+              <li>Aucun partage avec des tiers à des fins commerciales</li>
             </ul>
             Pour exercer vos droits, contactez-nous à <a href="mailto:contact@wallnkap.com">contact@wallnkap.com</a>.
           </div></div>
@@ -2900,7 +2888,7 @@
           <div class="faq-a-wrap" id="faq-panel-6" role="region" aria-labelledby="faq-btn-6"><div class="faq-a-body">
             <strong>Oui.</strong> Conformément à la législation européenne, vous disposez d'un droit de rétractation de <strong>14 jours</strong> à compter de la souscription.
             <ul>
-              <li>Sur iOS : Réglages → Apple ID → Subscriptions</li>
+              <li>Sur iOS : Réglages → Apple ID → Abonnements</li>
               <li>Sur Android : Play Store → Abonnements</li>
               <li>Par email : <a href="mailto:contact@wallnkap.com">contact@wallnkap.com</a></li>
             </ul>
@@ -2922,7 +2910,7 @@
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="var(--blue2)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
             Éditeur
           </div>
-          <p><strong>Wallnkap</strong><br>Contact : wallnkap@gmail.com<br>Développeur indépendant<br>Montpellier, France</p>
+          <p><strong>Wallnkap</strong><br>Contact : contact@wallnkap.com<br>Développeur indépendant<br>Montpellier, France</p>
         </div>
 
         <div class="ment-card">
@@ -2938,7 +2926,9 @@
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="var(--blue2)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8m-4-4v4"/></svg>
             Hébergeur
           </div>
-          <p><strong>OVH SAS</strong><br>2, rue Kellermann<br>59100 Roubaix, France</p>
+          <p><strong>Site :</strong> GitHub Pages — GitHub, Inc.<br>88 Colin P. Kelly Jr. St., San Francisco, CA 94107, États-Unis</p>
+          <p><strong>Données de l'application :</strong> Supabase, région Europe de l'Ouest (Irlande)</p>
+          <p><strong>Nom de domaine :</strong> OVH SAS<br>2, rue Kellermann, 59100 Roubaix, France</p>
         </div>
 
         <div class="ment-card">
@@ -3014,7 +3004,7 @@
 
         <div class="f-nl-text">
           <h3 class="f-nl-title" data-i18n-html="footer.nl.title">Rejoignez la communauté<br><span class="grad">Wallnkap</span></h3>
-          <p class="f-nl-desc" data-i18n="footer.nl.desc">Des milliers de familles gèrent déjà leur épargne rotative avec Wallnkap. Recevez nos actualités et conseils tontine.</p>
+          <p class="f-nl-desc" data-i18n="footer.nl.desc">Recevez nos actualités et conseils tontine.</p>
           <form class="f-nl-form" id="footerNlForm">
             <input type="email" id="footerEmail" placeholder="Votre adresse email" aria-label="Adresse email pour la newsletter" autocomplete="email" required data-i18n-placeholder="footer.nl.placeholder">
             <button type="submit">
@@ -3022,7 +3012,7 @@
               <span data-i18n="footer.nl.btn">Préparer l’e-mail</span>
             </button>
           </form>
-          <p class="f-nl-success" id="footerNlSuccess" role="status" aria-live="polite" data-i18n="footer.nl.success">Envoyez le message préparé dans votre messagerie pour demander votre inscription à wallnkap@gmail.com.</p>
+          <p class="f-nl-success" id="footerNlSuccess" role="status" aria-live="polite" data-i18n="footer.nl.success">Envoyez le message préparé dans votre messagerie pour demander votre inscription à contact@wallnkap.com.</p>
         </div>
 
         <div class="f-nl-visual" aria-hidden="true">
@@ -3138,7 +3128,7 @@
               <span class="f-contact-icon">
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--blue2)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8m-4-4v4"/></svg>
               </span>
-              <span>Hébergé par OVH SAS, Roubaix</span>
+              <span data-i18n="footer.host">Données de l'app : Supabase, Irlande</span>
             </div>
           </li>
         </ul>
@@ -3148,7 +3138,7 @@
 
     <!-- ── Bottom bar ── -->
     <div class="f-bottom">
-      <p class="f-copy" data-i18n="footer.copyright">© 2026 Wallnkap — wallnkap@gmail.com. Tous droits réservés.</p>
+      <p class="f-copy" data-i18n="footer.copyright">© 2026 Wallnkap — contact@wallnkap.com. Tous droits réservés.</p>
       <p class="f-made" data-i18n="footer.made">Fait avec ♥ pour les tontines</p>
       <div class="f-bottom-links">
         <a href="#legal" data-legal-tab="confidentialite" data-i18n="footer.link.privacy">Confidentialité</a>
@@ -3196,19 +3186,17 @@
       'updates.live.desc':'Repérez depuis l’accueil quand votre groupe est en réunion et retrouvez les membres dans le salon vocal.',
       'updates.more':'Consulter le guide des fonctionnalités',
       'nav.concept':'Le concept','nav.features':'Fonctionnalités','nav.how':'Comment ça marche','nav.pricing':'Tarifs','nav.legal':'Légal & RGPD','nav.cta':'Télécharger',
-      'hero.eyebrow':"Disponible sur iOS & Android",
-      'hero.stat.groups':"Groupes actifs",
-      'hero.stat.members':"Membres",
-      'hero.stat.rating':"Note App Store",
-      'hero.score':"4,8 ★",
+      'hero.eyebrow':"En test avec nos premiers groupes · Bientôt sur iPhone et Android",
+      'hero.stat.trial':"Essai gratuit",
+      'hero.stat.langs':"Français et anglais",
+      'hero.stat.money':"Ne passe par Wallnkap",
+      'hero.trial':"30 jours",'hero.langs':"2 langues",'hero.money':"0 €",
       'round.name':"Tontine des amis",
       'round.stake':"Cotisation mensuelle par personne",
-      'hero.h1':"La tontine,<br>comme vous ne<br>l’avez jamais <span>vécue.</span>",
-      'hero.desc':"Organisez vos tours, suivez les cotisations et retrouvez votre groupe, même à distance. La tontine africaine, sur iOS et Android.",
+      'hero.h1':"Qui a cotisé ?<br>À qui <span>le tour ?</span>",
+      'hero.desc':"Wallnkap tient le cahier de votre tontine : les cotisations, les dates et l'ordre de passage. Tout le groupe voit la même chose, même à distance. L'argent passe directement entre vous.",
       'hero.get':"Télécharger l’app",
       'hero.try':"Voir un exemple",
-      'hero.rating':"4,8/5 sur l’App Store",
-      'hero.members':"Plus de 10 000 membres",
       'round.group':'La vie du groupe','city.hint':'Choisissez une ville pour faire tourner le globe.',
       'round.title':"Tous ensemble.<br><span class=\"grad\">Chacun son tour.</span>",
       'round.desc':"Chaque mois, quatre amis cotisent la même somme. À tour de rôle, l’un d’eux reçoit la cagnotte, sa part comprise. Au bout de quatre mois, chacun a eu son tour.",
@@ -3216,46 +3204,42 @@
       'round.example':"Exemple · Tontine des amis",
       'hero.scroll':'Défiler',
       'ticker.1':'Tirage algorithmique vérifiable','ticker.2':'Authentification biométrique','ticker.3':'Connexion chiffrée',
-      'ticker.4':'Notifications push temps réel','ticker.5':'Rapports PDF automatiques','ticker.6':'Infrastructure Supabase · 99.9% uptime',
+      'ticker.4':'Notifications push temps réel','ticker.5':'Rapports PDF automatiques','ticker.6':"Données hébergées en Europe",
       'ticker.7':'Multi-devises · Multi-pays','ticker.8':'Historique immuable',
       'concept.label':'Le concept',
       'concept.h2':"Vous connaissez<br>déjà la tontine.<br><span class=\"grad\">Nous l’avons amplifiée.</span>",
       'concept.desc':"Depuis des générations, la tontine rassemble les familles, les amis et les communautés africaines. Wallnkap garde cet esprit de solidarité. Chacun retrouve les cotisations, les dates et les bénéficiaires, même à distance.",
-      'concept.cp1.title':'Sécurité de niveau bancaire','concept.cp1.desc':'Authentification biométrique, stockage chiffré (flutter_secure_storage), infrastructure Supabase certifiée. Votre argent et vos données sont inviolables.',
-      'concept.cp2.title':'Transparence totale & vérifiable','concept.cp2.desc':'Chaque cotisation, tirage et transaction est enregistrée et visible par tous les membres en temps réel. L\'algorithme de tirage est auditable.',
+      'concept.cp1.title':"Vos données protégées",'concept.cp1.desc':"Authentification biométrique et stockage chiffré sur votre téléphone. Wallnkap n'a jamais accès à votre argent.",
+      'concept.cp2.title':'Transparence totale & vérifiable','concept.cp2.desc':'Chaque cotisation, tirage et transaction est enregistrée et visible par tous les membres en temps réel. L\'ordre est tiré au hasard par notre serveur.',
       'concept.cp3.title':'100% mobile · toujours synchronisé','concept.cp3.desc':'iOS et Android, interface bilingue (fr/en), notifications instantanées. Gérez votre tontine depuis n\'importe quel continent.',
-      'concept.badge1':'Chiffré','concept.badge2':'Auditable','concept.badge3':'Temps réel',
+      'concept.badge1':'Chiffré','concept.badge2':'Traçable','concept.badge3':'Temps réel',
       'inno.label':'Technologie','inno.h2':'Ce qui nous <span class="grad">distingue.</span>',
-      'inno.desc':'Wallnkap n\'est pas une simple app de gestion. C\'est une infrastructure financière pensée pour votre communauté.',
-      'inno.card1.title':'Tirage vérifiable','inno.card1.desc':'L\'algorithme de tirage au sort est auditable par chaque membre. Aucune manipulation possible. Résultats affichés en direct devant tous.','inno.card1.chip':'Algorithme ouvert',
+      'inno.desc':"Wallnkap n'est pas une simple app de gestion. C'est le cahier de votre tontine, partagé avec tout le groupe.",
+      'inno.card1.title':'Tirage vérifiable','inno.card1.desc':"C'est notre serveur qui tire l'ordre au hasard, pas le téléphone de l'organisateur. Le groupe peut suivre le résultat en direct.",'inno.card1.chip':"Tirage enregistré",
       'inno.card2.title':'Sécurité biométrique','inno.card2.desc':'Empreinte digitale ou Face ID requis à chaque session sensible. Vos identifiants ne quittent jamais votre appareil.','inno.card2.chip':'Face ID · Touch ID',
-      'inno.card3.title':'Temps réel absolu','inno.card3.desc':'Supabase Realtime synchronise chaque action instantanément entre tous les membres. Plus d\'attente, plus de doute.','inno.card3.chip':'Realtime sync',
+      'inno.card3.title':"Tout le monde voit la même chose",'inno.card3.desc':'Supabase Realtime synchronise chaque action instantanément entre tous les membres. Plus d\'attente, plus de doute.','inno.card3.chip':"Synchronisation",
       'inno.card4.title':'Rapports intelligents','inno.card4.desc':'Tableaux de bord automatiques, export PDF, historique complet. Chaque groupe dispose de sa propre comptabilité digitale.','inno.card4.chip':'PDF auto · Analytics',
       'feat.label':'Fonctionnalités','feat.h2':'Tout pour faire vivre<br><span class="grad">votre tontine.</span>',
       'feat.desc':'Retrouvez les dernières nouveautés de Wallnkap et les outils qui vous accompagnent à chaque tour.',
-      'feat.card1.name':'Tontines rotatives','feat.card1.desc':'Fixez les montants, la fréquence et l’ordre des bénéficiaires. Le groupe retrouve ses tours, ses rappels et ses confirmations au même endroit.',
+      'feat.card1.tag':'Fonction principale','feat.card1.name':'Tontines rotatives','feat.card1.desc':'Fixez les montants, la fréquence et l’ordre des bénéficiaires. Le groupe retrouve ses tours, ses rappels et ses confirmations au même endroit.',
       'feat.card2.name':'Cagnottes collectives','feat.card2.desc':'Créez des cagnottes pour un objectif commun — voyage, mariage, investissement. Chaque membre contribue à son rythme, tout est tracé.',
       'feat.card3.name':'Tirage en direct','feat.card3.desc':'Suivez le tirage avec les membres de votre groupe. Retrouvez ensuite le calendrier des tours et le récapitulatif du tirage en PDF.',
       'feat.card4.name':'Suivi des cotisations','feat.card4.desc':'Tableau de bord temps réel, historique complet, export PDF. Sachez exactement qui a payé, combien et quand. Zéro ambiguïté.',
       'feat.card5.name':'Actus du groupe','feat.card5.desc':'Partagez annonces, photos et vidéos entre membres. La pastille Actus garde le signal des publications que vous n’avez pas encore vues.',
       'feat.card6.name':'Badges & Récompenses','feat.card6.desc':'Des badges valorisent la ponctualité, la fidélité et l\'engagement. Collectionnez, comparez et défiez vos proches à travers vos groupes.',
       'how.label':'Comment ça marche','how.h2':'Lancez votre tontine<br><span class="grad">en 3 étapes.</span>',
-      'how.step1.title':'Créez votre groupe','how.step1.desc':'Donnez un nom à votre groupe, personnalisez-le et invitez vos proches via un lien ou un code unique. En moins de 2 minutes, votre communauté est prête.','how.step1.micro':'⚡ Invitation par lien · QR code · Code personnel',
-      'how.step2.title':'Configurez la tontine','how.step2.desc':'Définissez les règles : montant des cotisations, fréquence, ordre des bénéficiaires (manuel ou tirage algorithmique). Le système s\'adapte à vos habitudes.','how.step2.micro':'🔄 Tirage automatique · Ordre fixe · Hybride',
-      'how.step3.title':'Suivez en temps réel','how.step3.desc':'Notifications automatiques, rappels de cotisation, rapports financiers complets et historique immuable. Chaque membre sait où en est la tontine, à tout instant.','how.step3.micro':'📊 Rapports PDF · Historique · Alertes push',
+      'how.step1.title':'Créez votre groupe','how.step1.desc':'Donnez un nom à votre groupe, personnalisez-le et invitez vos proches via un lien ou un code unique. En moins de 2 minutes, votre communauté est prête.','how.step1.micro':'Invitation par lien · QR code · Code personnel',
+      'how.step2.title':'Configurez la tontine','how.step2.desc':'Définissez les règles : montant des cotisations, fréquence, ordre des bénéficiaires (manuel ou tirage algorithmique). Le système s\'adapte à vos habitudes.','how.step2.micro':'Tirage automatique · Ordre fixe · Hybride',
+      'how.step3.title':'Suivez en temps réel','how.step3.desc':'Notifications automatiques, rappels de cotisation, rapports financiers complets et historique immuable. Chaque membre sait où en est la tontine, à tout instant.','how.step3.micro':'Rapports PDF · Historique · Alertes push',
       'showcase.label':'Aperçu','showcase.h2':'L\'app, dans tous<br><span class="grad">ses états.</span>',
       'showcase.home.label':'Accueil','showcase.home.sub':'Toutes vos tontines d\'un coup d\'œil',
       'showcase.draw.label':'Tirage Live','showcase.draw.sub':'Transparent · Vérifiable · Temps réel',
       'showcase.feed.label':'Actus du groupe','showcase.feed.sub':'Publications et annonces entre membres',
       'showcase.pool.label':'Cagnotte','showcase.pool.sub':'Épargnez ensemble vers un objectif',
       'showcase.badges.label':'Badges','showcase.badges.sub':'Collectionnez vos trophées d\'épargnant',
-      'stats.groups':'Groupes actifs','stats.members':'Membres enregistrés','stats.disputes':'Litige enregistré','stats.rating':'Note App Store',
-      'testi.label':'Témoignages','testi.h2':'Ils font confiance<br><span class="grad">à Wallnkap.</span>',
-      'testi.1.quote':'"Enfin une app qui comprend vraiment comment fonctionne une tontine. On gérait tout ça sur WhatsApp avant — c\'était le chaos. Wallnkap a tout changé."','testi.1.role':'Organisatrice · Paris',
-      'testi.2.quote':'"Les tirages en direct ont éliminé toute suspicion dans notre groupe. Tout le monde voit le résultat en même temps. C\'est ce qui manquait depuis des années."','testi.2.role':'Membre · Lyon',
-      'testi.3.quote':'"La cagnotte pour le mariage de ma fille a été gérée via Wallnkap. Les rapports PDF, les notifications auto… c\'est professionnel et rassurant pour tous."','testi.3.role':'Gestionnaire · Marseille',
-      'testi.4.quote':'"J\'organise 3 tontines simultanément pour la diaspora camerounaise à Bruxelles. Sans Wallnkap, ce serait impossible. La transparence a renforcé la confiance de tous."','testi.4.role':'Organisatrice · Bruxelles',
-      'testi.5.quote':'"Les badges de ponctualité ont créé une saine émulation dans notre groupe. Tout le monde veut être à jour maintenant — les retards ont chuté de 90%."','testi.5.role':'Membre · Amsterdam',
+      'stats.trial':"Jours d'essai gratuit",'stats.langs':"Langues, français et anglais",'stats.money':"Ne passe par Wallnkap",'stats.platforms':"Plateformes, iPhone et Android",
+      'testi.1':"Au Cameroun, on se réunissait chaque week-end ou chaque fin de mois. Un cahier suffisait pour suivre nos tontines.",'testi.2':"Puis je suis venu vivre en Europe. J'y ai retrouvé de la famille, mais dispersée un peu partout. On ne pouvait plus se réunir comme avant.",'testi.3':"J'ai créé Wallnkap pour qu'on puisse continuer à suivre nos tontines, chacun depuis là où il vit.",'testi.author':"Le créateur de Wallnkap",
+      'testi.label':"Notre histoire",'testi.h2':'Au pays,<br><span class="grad">on avait un cahier.</span>',
       'pricing.label':'Tarifs','pricing.h2':'Simple, transparent,<br><span class="grad">sans mauvaise surprise.</span>',
       'pricing.desc':'30 jours pour essayer les fonctions essentielles. Premium débloque les outils de gestion avancés.',
       'pricing.monthly':'Mensuel','pricing.yearly':'Annuel',
@@ -3272,11 +3256,11 @@
       'pricing.prem.f1':'Publications texte, photo & vidéo','pricing.prem.f2':'Cagnotte complète (dépôts, retraits, historique)','pricing.prem.f3':'Rôle Gestionnaire — délégation des droits',
       'pricing.prem.f4':'Comptes rendus de groupe','pricing.prem.f5':'Filtrage & modération des publications','pricing.prem.f6':'Groupes, tontines & membres illimités','pricing.prem.f7':'Support prioritaire',
       'pricing.prem.cta':'Passer en Premium','pricing.prem.note':'30 jours d\'essai inclus · Annulable à tout moment',
-      'pricing.payment':'🔒 Paiement sécurisé via Apple Pay & Google Pay · Chargé dynamiquement depuis l\'App Store / Google Play',
+      'pricing.payment':'Paiement sécurisé via Apple Pay & Google Pay · Chargé dynamiquement depuis l\'App Store / Google Play',
       'dl.h2':'Votre tontine<br>vous attend dans<br><span class="grad">votre poche.</span>',
-      'dl.desc':'Rejoignez des milliers de personnes qui ont déjà digitalisé leur épargne collective. Téléchargement gratuit, configuration en 2 minutes.',
+      'dl.desc':"Suivez votre tontine avec tout le groupe, où que vous soyez. Téléchargement gratuit, configuration en 2 minutes.",
       'dl.ios.sub':'Télécharger sur','dl.play.sub':'Disponible sur',
-      'dl.trust.enc':'Connexion chiffrée','dl.trust.cert':'Infrastructure certifiée','dl.trust.trial':'30 jours d\'essai gratuit','dl.trust.support':'Support 7j/7',
+      'dl.trust.enc':'Connexion chiffrée','dl.trust.cert':"Données hébergées en Europe",'dl.trust.trial':'30 jours d\'essai gratuit','dl.trust.support':'Support 7j/7',
       'legal.label':'Légal & RGPD','legal.h2':'Transparence & <span class="grad">protection de vos données.</span>',
       'legal.desc':'Vos droits, nos engagements — tout est ici, en toute clarté.',
       'legal.tab.confidentialite':'Confidentialité','legal.tab.cgu':'CGU / CGV','legal.tab.faq':'FAQ','legal.tab.mentions':'Mentions Légales',
@@ -3285,12 +3269,12 @@
       'footer.link.features':'Fonctionnalités','footer.link.how':'Comment ça marche','footer.link.pricing':'Tarifs','footer.link.showcase':'Aperçu',
       'footer.link.help':'Centre d\'aide','footer.link.tutorials':'Tutoriels','footer.link.blog':'Blog','footer.link.community':'Communauté',
       'footer.link.cgu':'Conditions d\'utilisation','footer.link.privacy':'Confidentialité','footer.link.cookies':'Cookies & Mentions','footer.link.rgpd':'RGPD',
-      'footer.copyright':'© 2026 Wallnkap — wallnkap@gmail.com. Tous droits réservés.','footer.cookie.btn':'Gérer les cookies','footer.made':'Fait avec ♥ pour les tontines',
+      'footer.copyright':'© 2026 Wallnkap — contact@wallnkap.com. Tous droits réservés.','footer.cookie.btn':'Gérer les cookies','footer.host':"Données de l'app : Supabase, Irlande",'footer.made':'Fait avec ♥ pour les tontines',
       'footer.link.concept':'Le concept','footer.link.faq':'FAQ','footer.link.mentions':'Mentions légales',
       'footer.nl.title':'Rejoignez la communauté<br><span class="grad">Wallnkap</span>',
-      'footer.nl.desc':'Des milliers de familles gèrent déjà leur épargne rotative avec Wallnkap. Recevez nos actualités et conseils tontine.',
+      'footer.nl.desc':"Recevez nos actualités et conseils tontine.",
       'footer.nl.placeholder':'Votre adresse email','footer.nl.btn':"Préparer l’e-mail",
-      'footer.nl.success':'Envoyez le message préparé dans votre messagerie pour demander votre inscription à wallnkap@gmail.com.',
+      'footer.nl.success':'Envoyez le message préparé dans votre messagerie pour demander votre inscription à contact@wallnkap.com.',
       'cookie.text':"Nous utilisons des cookies pour mesurer l’audience avec votre accord. <a href=\"#legal\" data-legal-tab=\"mentions\">En savoir plus</a>",
       'cookie.accept':'Accepter','cookie.refuse':'Refuser',
       'global.label':'Partout dans le monde',
@@ -3319,19 +3303,17 @@
       'updates.live.desc':'See from the home screen when your group is meeting and join the members in the voice room.',
       'updates.more':'Browse the feature guide',
       'nav.concept':'The concept','nav.features':'Features','nav.how':'How it works','nav.pricing':'Pricing','nav.legal':'Legal & GDPR','nav.cta':'Download',
-      'hero.eyebrow':"Available on iOS & Android",
-      'hero.stat.groups':"Active groups",
-      'hero.stat.members':"Members",
-      'hero.stat.rating':"App Store rating",
-      'hero.score':"4.8 ★",
+      'hero.eyebrow':"In testing with our first groups · Coming soon to iPhone and Android",
+      'hero.stat.trial':"Free trial",
+      'hero.stat.langs':"French and English",
+      'hero.stat.money':"Goes through Wallnkap",
+      'hero.trial':"30 days",'hero.langs':"2 languages",'hero.money':"€0",
       'round.name':"Friends circle",
       'round.stake':"Monthly contribution per person",
-      'hero.h1':"The tontine,<br>as you’ve never<br><span>experienced it.</span>",
-      'hero.desc':"Plan your rounds, track contributions and stay close to your group, wherever you are. African savings circles on iOS and Android.",
+      'hero.h1':"Who has paid in?<br>Whose <span>turn is it?</span>",
+      'hero.desc':"Wallnkap keeps your tontine's notebook: contributions, dates and whose turn comes next. The whole group sees the same thing, even from afar. Money goes directly between you.",
       'hero.get':"Download the app",
       'hero.try':"See an example",
-      'hero.rating':"4.8/5 on the App Store",
-      'hero.members':"Over 10,000 members",
       'round.group':'Group life','city.hint':'Select a city to rotate the globe.',
       'round.title':"One group.<br><span class=\"grad\">A turn for everyone.</span>",
       'round.desc':"Four friends contribute the same amount each month. They take turns receiving the pot, including their own contribution. After four months, everyone has had a turn.",
@@ -3339,46 +3321,42 @@
       'round.example':"Example · Friends circle",
       'hero.scroll':'Scroll',
       'ticker.1':'Verifiable algorithmic draw','ticker.2':'Biometric authentication','ticker.3':'Encrypted connection',
-      'ticker.4':'Real-time push notifications','ticker.5':'Automatic PDF reports','ticker.6':'Supabase infrastructure · 99.9% uptime',
+      'ticker.4':'Real-time push notifications','ticker.5':'Automatic PDF reports','ticker.6':"Data hosted in Europe",
       'ticker.7':'Multi-currency · Multi-country','ticker.8':'Immutable history',
       'concept.label':'The concept',
       'concept.h2':"You already know<br>the tontine.<br><span class=\"grad\">We’ve amplified it.</span>",
       'concept.desc':"For generations, African families, friends and communities have saved together through tontines. Wallnkap keeps that spirit of solidarity alive. Everyone can see contributions, dates and recipients, wherever they are.",
-      'concept.cp1.title':'Bank-level security','concept.cp1.desc':'Biometric authentication, encrypted storage (flutter_secure_storage), certified Supabase infrastructure. Your money and data are inviolable.',
-      'concept.cp2.title':'Total & verifiable transparency','concept.cp2.desc':'Every contribution, draw and transaction is recorded and visible to all members in real time. The draw algorithm is fully auditable.',
+      'concept.cp1.title':"Your data, protected",'concept.cp1.desc':"Biometric authentication and encrypted storage on your phone. Wallnkap never has access to your money.",
+      'concept.cp2.title':'Total & verifiable transparency','concept.cp2.desc':'Every contribution, draw and transaction is recorded and visible to all members in real time. The order is drawn at random by our server.',
       'concept.cp3.title':'100% mobile · always in sync','concept.cp3.desc':'iOS and Android, bilingual interface (fr/en), instant notifications. Manage your tontine from any continent.',
-      'concept.badge1':'Encrypted','concept.badge2':'Auditable','concept.badge3':'Real-time',
+      'concept.badge1':'Encrypted','concept.badge2':'Traceable','concept.badge3':'Real-time',
       'inno.label':'Technology','inno.h2':'What sets us <span class="grad">apart.</span>',
-      'inno.desc':'Wallnkap is not just a management app. It\'s a financial infrastructure built for your community.',
-      'inno.card1.title':'Verifiable draw','inno.card1.desc':'The draw algorithm is fully auditable by every member. No manipulation possible. Results displayed live in front of everyone.','inno.card1.chip':'Open algorithm',
+      'inno.desc':"Wallnkap is not just a management app. It's your tontine's notebook, shared with the whole group.",
+      'inno.card1.title':'Verifiable draw','inno.card1.desc':"Our server draws the order at random, not the organizer's phone. The group can follow the result live.",'inno.card1.chip':"Recorded draw",
       'inno.card2.title':'Biometric security','inno.card2.desc':'Fingerprint or Face ID required for every sensitive session. Your credentials never leave your device.','inno.card2.chip':'Face ID · Touch ID',
-      'inno.card3.title':'Absolute real-time','inno.card3.desc':'Supabase Realtime syncs every action instantly across all members. No more waiting, no more doubt.','inno.card3.chip':'Realtime sync',
+      'inno.card3.title':"Everyone sees the same thing",'inno.card3.desc':'Supabase Realtime syncs every action instantly across all members. No more waiting, no more doubt.','inno.card3.chip':"Synchronization",
       'inno.card4.title':'Smart reports','inno.card4.desc':'Automatic dashboards, PDF export, complete history. Each group has its own digital accounting.','inno.card4.chip':'PDF auto · Analytics',
       'feat.label':'Features','feat.h2':'Everything you need<br><span class="grad">to run your tontine.</span>',
       'feat.desc':'Explore what’s new in Wallnkap and the tools that help you through each round.',
-      'feat.card1.name':'Rotating tontines','feat.card1.desc':'Set contribution amounts, frequency and beneficiary order. Find rounds, reminders and confirmations in one place.',
+      'feat.card1.tag':'Main feature','feat.card1.name':'Rotating tontines','feat.card1.desc':'Set contribution amounts, frequency and beneficiary order. Find rounds, reminders and confirmations in one place.',
       'feat.card2.name':'Group savings pools','feat.card2.desc':'Create savings pools for a common goal — travel, wedding, investment. Each member contributes at their own pace, everything is tracked.',
       'feat.card3.name':'Live draw','feat.card3.desc':'Follow the draw with your group. Then find your round schedule and the draw recap in PDF format.',
       'feat.card4.name':'Payment tracking','feat.card4.desc':'Real-time dashboard, full history, PDF export. Know exactly who paid, how much and when. Zero ambiguity.',
       'feat.card5.name':'Group updates','feat.card5.desc':'Share announcements, photos and videos with members. The Updates badge keeps track of posts you haven’t seen yet.',
       'feat.card6.name':'Badges & Rewards','feat.card6.desc':'Badges reward punctuality, loyalty and engagement. Collect, compare and challenge your friends across groups.',
       'how.label':'How it works','how.h2':'Launch your tontine<br><span class="grad">in 3 steps.</span>',
-      'how.step1.title':'Create your group','how.step1.desc':'Name your group, customize it and invite your loved ones via a unique link or code. In less than 2 minutes, your community is ready.','how.step1.micro':'⚡ Invite by link · QR code · Personal code',
-      'how.step2.title':'Set up the tontine','how.step2.desc':'Define the rules: contribution amount, frequency, beneficiary order (manual or algorithmic draw). The system adapts to your habits.','how.step2.micro':'🔄 Automatic draw · Fixed order · Hybrid',
-      'how.step3.title':'Track in real-time','how.step3.desc':'Automatic notifications, payment reminders, complete financial reports and immutable history. Every member knows where the tontine stands, at any time.','how.step3.micro':'📊 PDF Reports · History · Push alerts',
+      'how.step1.title':'Create your group','how.step1.desc':'Name your group, customize it and invite your loved ones via a unique link or code. In less than 2 minutes, your community is ready.','how.step1.micro':'Invite by link · QR code · Personal code',
+      'how.step2.title':'Set up the tontine','how.step2.desc':'Define the rules: contribution amount, frequency, beneficiary order (manual or algorithmic draw). The system adapts to your habits.','how.step2.micro':'Automatic draw · Fixed order · Hybrid',
+      'how.step3.title':'Track in real-time','how.step3.desc':'Automatic notifications, payment reminders, complete financial reports and immutable history. Every member knows where the tontine stands, at any time.','how.step3.micro':'PDF Reports · History · Push alerts',
       'showcase.label':'Preview','showcase.h2':'The app, in all<br><span class="grad">its forms.</span>',
       'showcase.home.label':'Home','showcase.home.sub':'All your tontines at a glance',
       'showcase.draw.label':'Live Draw','showcase.draw.sub':'Transparent · Verifiable · Real-time',
       'showcase.feed.label':'Group updates','showcase.feed.sub':'Posts and announcements from members',
       'showcase.pool.label':'Savings pool','showcase.pool.sub':'Save together towards a goal',
       'showcase.badges.label':'Badges','showcase.badges.sub':'Collect your saver trophies',
-      'stats.groups':'Active groups','stats.members':'Registered members','stats.disputes':'Dispute recorded','stats.rating':'App Store rating',
-      'testi.label':'Testimonials','testi.h2':'They trust<br><span class="grad">Wallnkap.</span>',
-      'testi.1.quote':'"Finally an app that truly understands how a tontine works. We managed everything on WhatsApp before — it was chaos. Wallnkap changed everything."','testi.1.role':'Organizer · Paris',
-      'testi.2.quote':'"Live draws eliminated all suspicion in our group. Everyone sees the result at the same time. This is what we\'ve been missing for years."','testi.2.role':'Member · Lyon',
-      'testi.3.quote':'"My daughter\'s wedding savings pool was managed through Wallnkap. PDF reports, auto notifications… it\'s professional and reassuring for everyone."','testi.3.role':'Manager · Marseille',
-      'testi.4.quote':'"I manage 3 tontines simultaneously for the Cameroonian diaspora in Brussels. Without Wallnkap, it would be impossible. Transparency has strengthened everyone\'s trust."','testi.4.role':'Organizer · Brussels',
-      'testi.5.quote':'"Punctuality badges created healthy competition in our group. Everyone wants to stay up to date now — late payments dropped by 90%."','testi.5.role':'Member · Amsterdam',
+      'stats.trial':"Days of free trial",'stats.langs':"Languages, French and English",'stats.money':"Goes through Wallnkap",'stats.platforms':"Platforms, iPhone and Android",
+      'testi.1':"In Cameroon, we met every weekend or at the end of every month. A notebook was all we needed to keep track of our tontines.",'testi.2':"Then I moved to Europe. I had family here, but scattered all over. We could no longer meet the way we used to.",'testi.3':"I created Wallnkap so we could keep track of our tontines, each from wherever we live.",'testi.author':"The creator of Wallnkap",
+      'testi.label':"Our story",'testi.h2':'Back home,<br><span class="grad">we had a notebook.</span>',
       'pricing.label':'Pricing','pricing.h2':'Simple, transparent,<br><span class="grad">no surprises.</span>',
       'pricing.desc':'Try the core features for 30 days. Premium unlocks advanced management tools.',
       'pricing.monthly':'Monthly','pricing.yearly':'Annual',
@@ -3395,11 +3373,11 @@
       'pricing.prem.f1':'Text, photo & video posts','pricing.prem.f2':'Full savings pool (deposits, withdrawals, history)','pricing.prem.f3':'Manager role — rights delegation',
       'pricing.prem.f4':'Group reports','pricing.prem.f5':'Post filtering & moderation','pricing.prem.f6':'Unlimited groups, tontines & members','pricing.prem.f7':'Priority support',
       'pricing.prem.cta':'Go Premium','pricing.prem.note':'30-day trial included · Cancel anytime',
-      'pricing.payment':'🔒 Secure payment via Apple Pay & Google Pay · Dynamically charged from App Store / Google Play',
+      'pricing.payment':'Secure payment via Apple Pay & Google Pay · Dynamically charged from App Store / Google Play',
       'dl.h2':'Your tontine<br>is waiting for you<br><span class="grad">in your pocket.</span>',
-      'dl.desc':'Join thousands of people who have already digitized their collective savings. Free download, set up in 2 minutes.',
+      'dl.desc':"Keep track of your tontine with the whole group, wherever you are. Free download, set up in 2 minutes.",
       'dl.ios.sub':'Download on the','dl.play.sub':'Get it on',
-      'dl.trust.enc':'Encrypted connection','dl.trust.cert':'Certified infrastructure','dl.trust.trial':'30-day free trial','dl.trust.support':'Support 7 days/week',
+      'dl.trust.enc':'Encrypted connection','dl.trust.cert':"Data hosted in Europe",'dl.trust.trial':'30-day free trial','dl.trust.support':'Support 7 days/week',
       'legal.label':'Legal & GDPR','legal.h2':'Transparency & <span class="grad">your data protection.</span>',
       'legal.desc':'Your rights, our commitments — everything is here, with full clarity.',
       'legal.tab.confidentialite':'Privacy','legal.tab.cgu':'Terms of Use','legal.tab.faq':'FAQ','legal.tab.mentions':'Legal Notice',
@@ -3408,12 +3386,12 @@
       'footer.link.features':'Features','footer.link.how':'How it works','footer.link.pricing':'Pricing','footer.link.showcase':'Preview',
       'footer.link.help':'Help center','footer.link.tutorials':'Tutorials','footer.link.blog':'Blog','footer.link.community':'Community',
       'footer.link.cgu':'Terms of use','footer.link.privacy':'Privacy','footer.link.cookies':'Cookies & Legal','footer.link.rgpd':'GDPR',
-      'footer.copyright':'© 2026 Wallnkap — wallnkap@gmail.com. All rights reserved.','footer.cookie.btn':'Manage cookies','footer.made':'Made with ♥ for tontines',
+      'footer.copyright':'© 2026 Wallnkap — contact@wallnkap.com. All rights reserved.','footer.cookie.btn':'Manage cookies','footer.host':'App data: Supabase, Ireland','footer.made':'Made with ♥ for tontines',
       'footer.link.concept':'The concept','footer.link.faq':'FAQ','footer.link.mentions':'Legal notices',
       'footer.nl.title':'Join the <span class="grad">Wallnkap</span> community',
-      'footer.nl.desc':'Thousands of families already manage their rotating savings with Wallnkap. Get our news and tontine tips.',
+      'footer.nl.desc':"Get our news and tontine tips.",
       'footer.nl.placeholder':'Your email address','footer.nl.btn':'Prepare email',
-      'footer.nl.success':'Send the draft in your email app to request a subscription from wallnkap@gmail.com.',
+      'footer.nl.success':'Send the draft in your email app to request a subscription from contact@wallnkap.com.',
       'cookie.text':"With your permission, we use cookies to measure site traffic. <a href=\"#legal\" data-legal-tab=\"mentions\">Learn more</a>",
       'cookie.accept':'Accept','cookie.refuse':'Decline',
       'global.label':'Across the Globe',
@@ -3701,7 +3679,7 @@ document.getElementById('navBurger').addEventListener('click',()=>{
     const en = document.documentElement.lang === 'en';
     const body = en ? 'Please subscribe this address to the newsletter: ' : 'Merci de m’inscrire à la newsletter avec cette adresse : ';
     success.classList.add('show');
-    location.href = 'mailto:wallnkap@gmail.com?subject=Newsletter%20Wallnkap&body='+encodeURIComponent(body+email);
+    location.href = 'mailto:contact@wallnkap.com?subject=Newsletter%20Wallnkap&body='+encodeURIComponent(body+email);
   });
 })();
 
@@ -3782,7 +3760,7 @@ document.getElementById('navBurger').addEventListener('click',()=>{
           "@type": "SiteNavigationElement",
           "@id": "https://wallnkap.com/#nav-concept",
           "name": "Le concept",
-          "description": "Découvrez comment Wallnkap modernise la tontine africaine avec transparence et sécurité bancaire",
+          "description": "Découvrez comment Wallnkap modernise la tontine africaine avec un cahier partagé par tout le groupe",
           "url": "https://wallnkap.com/concept"
         },
         {
@@ -3829,7 +3807,7 @@ document.getElementById('navBurger').addEventListener('click',()=>{
       "name": "Wallnkap — Application Tontine Digitale | Épargne Rotative iOS & Android",
       "isPartOf": { "@id": "https://wallnkap.com/#website" },
       "about": { "@id": "https://wallnkap.com/#app" },
-      "description": "Wallnkap est l'application mobile de tontine digitale. Gérez vos groupes d'épargne rotative, cotisations et tirages en toute sécurité. iOS & Android. Essai gratuit 30 jours.",
+      "description": "Wallnkap tient le cahier de votre tontine : cotisations, dates et ordre de passage. Tout le groupe voit la même chose, même à distance. iPhone et Android, essai gratuit 30 jours.",
       "primaryImageOfPage": {
         "@type": "ImageObject",
         "url": "https://wallnkap.com/images/banniere.png",
@@ -3850,7 +3828,7 @@ document.getElementById('navBurger').addEventListener('click',()=>{
       "name": "Wallnkap",
       "operatingSystem": ["iOS", "Android"],
       "applicationCategory": "FinanceApplication",
-      "description": "Gérez vos tontines et groupes d'épargne rotative avec Wallnkap. Application mobile sécurisée, conforme RGPD. Cotisations, tirages en direct, cagnotte collective.",
+      "description": "Wallnkap tient le cahier de votre tontine : cotisations, dates et ordre de passage. Tout le groupe voit la même chose, même à distance. iPhone et Android, essai gratuit 30 jours.",
       "screenshot": "https://wallnkap.com/images/banniere.png",
       "offers": [
         {
@@ -3899,7 +3877,7 @@ document.getElementById('navBurger').addEventListener('click',()=>{
           "name": "Que se passe-t-il à la fin de l'essai gratuit de 30 jours ?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "À l'expiration de votre essai gratuit, certaines fonctionnalités seront limitées : vous ne pourrez plus créer de nouveaux groupes, tontines ou cagnottes, ni inviter de nouveaux membres. Vous pourrez toujours consulter vos données existantes. Pour continuer à utiliser toutes les fonctionnalités, souscrivez à l'abonnement Premium à 9,99 €/mois."
+            "text": "À l'expiration de votre essai gratuit, certaines fonctionnalités seront limitées : vous ne pourrez plus créer de nouveaux groupes ou tontines, ni inviter de nouveaux membres. Vous pourrez toujours consulter vos données existantes. Pour continuer à utiliser toutes les fonctionnalités, souscrivez à l'abonnement Premium à 9,99 €/mois."
           }
         },
         {
@@ -3907,7 +3885,7 @@ document.getElementById('navBurger').addEventListener('click',()=>{
           "name": "Comment supprimer mon compte et mes données ?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Vous pouvez supprimer votre compte à tout moment dans l'application : Profil → À propos → Supprimer mon compte. Vos données d'identification sont effacées immédiatement. Votre historique de tontine reste visible par vos anciens groupes sous un pseudonyme anonyme, car il appartient aussi aux autres membres. Les messages des discussions de tirage sont supprimés automatiquement après 12 mois. Vous pouvez également contacter contact@wallnkap.com."
+            "text": "Vous pouvez supprimer votre compte à tout moment dans l'application : Profil → À propos → Supprimer mon compte. Vos données d'identification sont effacées immédiatement. Votre historique de tontine reste visible par vos anciens groupes sous un pseudonyme anonyme, car il appartient aussi aux autres membres. Les messages des discussions de tirage sont supprimés automatiquement après 12 mois. Dans la messagerie, vos textes restent sous ce pseudonyme et vos photos sont supprimées 12 mois après leur envoi. Vous pouvez également contacter contact@wallnkap.com."
           }
         },
         {
@@ -3923,7 +3901,7 @@ document.getElementById('navBurger').addEventListener('click',()=>{
           "name": "Puis-je me rétracter après avoir souscrit un abonnement Premium ?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Oui. Conformément à la législation européenne, vous disposez d'un droit de rétractation de 14 jours à compter de la souscription. Sur iOS : Réglages → Apple ID → Subscriptions. Sur Android : Play Store → Abonnements. Par email : contact@wallnkap.com. Le remboursement sera effectué dans un délai de 14 jours."
+            "text": "Oui. Conformément à la législation européenne, vous disposez d'un droit de rétractation de 14 jours à compter de la souscription. Sur iOS : Réglages → Apple ID → Abonnements. Sur Android : Play Store → Abonnements. Par email : contact@wallnkap.com. Le remboursement sera effectué dans un délai de 14 jours."
           }
         }
       ]
