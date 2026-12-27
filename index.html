@@ -2458,8 +2458,10 @@
             <li><strong>Identification :</strong> Nom, prénom, adresse email, photo de profil (facultative)</li>
             <li><strong>Tontine :</strong> Historique des tours, contributions, groupes créés</li>
             <li><strong>Discussions de tirage :</strong> Vos messages et réactions dans la discussion en direct pendant un tirage au sort</li>
-            <li><strong>Messagerie :</strong> Vos messages, photos et réactions dans les conversations privées et de groupe. La position GPS est retirée des photos avant l'envoi</li>
-            <li><strong>Techniques :</strong> Adresse IP, type de navigateur, système d'exploitation (pour la sécurité)</li>
+            <li><strong>Messagerie :</strong> Vos messages, photos, vidéos, messages vocaux et réactions dans les conversations privées et de groupe. La position GPS est retirée des photos et des vidéos avant l'envoi</li>
+            <li><strong>Appels et réunions en direct :</strong> Qui participe, quand et combien de temps. Ni le son, ni l'image ne sont enregistrés. <a href="#appels-reunions">Voir le détail</a></li>
+            <li><strong>Lectures et écoutes :</strong> Ce que vous avez reçu et lu dans vos conversations, les messages vocaux que vous avez écoutés avec la date et l'heure de la première écoute, et votre présence en ligne quand l'application est ouverte. <a href="#visibilite-lectures">Voir qui y a accès</a></li>
+            <li><strong>Techniques :</strong> Adresse IP, type de navigateur, système d'exploitation (pour la sécurité) ; version de l'application et dates de vos visites (pour les mises à jour et la mesure de la fréquentation)</li>
           </ul>
           <div class="legal-warn">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
@@ -2601,17 +2603,47 @@
             <span class="lc-icon lci-blue">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--blue2)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
             </span>
-            Messagerie : durées de conservation
+            Messagerie : conservation et visibilité
           </h3>
           <p>Ces durées s'appliquent aux conversations privées et de groupe, et se comptent à partir de l'envoi :</p>
           <ul>
             <li><strong>Textes</strong> : conservés <strong>sans limite de durée</strong>, sauf si vous les effacez</li>
             <li><strong>Photos</strong> : supprimées automatiquement après <strong>12 mois</strong>. Le texte qui les accompagne est conservé</li>
-            <li><strong>Messages vocaux et vidéos</strong>, lorsqu'ils seront disponibles : supprimés automatiquement après <strong>90 jours</strong></li>
-            <li><strong>Messages signalés</strong> : une copie du texte signalé et des quelques messages qui le précèdent est jointe au signalement. Elle est effacée automatiquement <strong>12 mois</strong> après celui-ci, ou une fois la décision prise si elle intervient plus tard. Le signalement lui-même (personnes concernées, date, motif et décision) reste enregistré. Les photos signalées sont gardées au moins jusqu'à son traitement, même au-delà de 12 mois ou si leur auteur supprime son compte</li>
-            <li><strong>Si vous supprimez votre compte</strong> : vos messages restent visibles dans leurs conversations, sous votre pseudonyme. Les photos que vous y avez envoyées ne s'ouvrent plus et leurs fichiers sont supprimés de nos serveurs, en général dans l'heure. Une copie déjà téléchargée peut rester jusqu'à 30 jours, ou plus si l'application n'est pas rouverte, sur le téléphone d'un autre membre</li>
+            <li><strong>Messages vocaux et vidéos</strong> : supprimés automatiquement après <strong>90 jours</strong></li>
+            <li><strong>Écoutes des messages vocaux</strong> (qui a écouté, et quand) : effacées en même temps que le message vocal, au plus tard le lendemain</li>
+            <li><strong>Présence en ligne</strong> : seul votre dernier état est enregistré, sans historique</li>
+            <li><strong>Messages signalés</strong> : une copie du texte signalé et des quelques messages qui le précèdent est jointe au signalement. Elle est effacée automatiquement <strong>12 mois</strong> après celui-ci, ou une fois la décision prise si elle intervient plus tard. Le signalement lui-même (personnes concernées, date, motif et décision) reste enregistré. Les photos, vidéos et messages vocaux signalés sont gardés au moins jusqu'à son traitement, même au-delà de 12 mois ou si leur auteur supprime son compte</li>
+            <li><strong>Si vous supprimez votre compte</strong> : vos messages restent visibles dans leurs conversations, sous votre pseudonyme. Vos lectures et vos écoutes peuvent aussi y figurer, sous ce même pseudonyme. Les photos, les vidéos et les messages vocaux que vous y avez envoyés ne s'ouvrent plus et leurs fichiers sont supprimés de nos serveurs, en général dans l'heure. Une copie déjà téléchargée peut rester jusqu'à 30 jours, ou plus si l'application n'est pas rouverte, sur le téléphone d'un autre membre</li>
           </ul>
+          <p id="visibilite-lectures"><strong>Ce que les autres voient de vos lectures et de vos écoutes</strong></p>
+          <ul>
+            <li><strong>Messages vocaux dans un groupe</strong> : tous les membres du groupe peuvent voir que vous avez écouté un message vocal, avec votre nom, votre photo, et la date et l'heure de votre première écoute</li>
+            <li><strong>Messages vocaux en privé</strong> : la personne qui vous l'a envoyé voit que vous l'avez écouté</li>
+            <li><strong>Messages lus</strong> : en privé, l'autre personne voit que vous avez lu ses messages. Dans un groupe, l'auteur d'un message peut voir le nom des membres qui l'ont lu, sans l'heure</li>
+            <li><strong>Présence en ligne</strong> : les membres de vos groupes voient quand vous êtes en ligne, jamais l'heure de votre dernière visite. Vous pouvez la masquer dans les réglages de la messagerie ; vous ne voyez alors plus celle des autres</li>
+          </ul>
+          <p>Vous pouvez aussi <strong>désactiver les confirmations de lecture</strong> dans les réglages de la messagerie : les autres ne voient plus ce que vous avez lu ou écouté, et vous ne voyez plus leurs lectures ni leurs écoutes. Ce choix s'applique aussi à vos lectures et écoutes passées.</p>
           <p>Vos messages sont visibles par les participants à la conversation. Un message signalé peut aussi être examiné par les gestionnaires du groupe ou, pour une conversation privée, par l'équipe Wallnkap. La connexion entre l'application et nos serveurs est chiffrée, mais Wallnkap <strong>a techniquement accès</strong> aux messages enregistrés.</p>
+        </div>
+
+        <!-- Appels et réunions -->
+        <div class="legal-card legal-card-full" id="appels-reunions">
+          <h3>
+            <span class="lc-icon lci-blue">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--blue2)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+            </span>
+            Appels, réunions et tirages en direct
+          </h3>
+          <p><strong>Wallnkap n'enregistre ni vos conversations, ni votre image.</strong> Votre micro et votre caméra restent éteints dans un salon tant que vous ne les allumez pas, et vous vous voyez avant d'être vu.</p>
+          <ul>
+            <li><strong>Transport</strong> : le son et l'image passent par les serveurs de notre prestataire <strong>LiveKit</strong>, qui les relaie aux participants. La connexion est chiffrée, mais pas de bout en bout. LiveKit reçoit aussi votre nom et votre adresse IP, le temps de l'appel</li>
+            <li><strong>Appels privés</strong> : nous conservons qui a appelé qui, la date, la durée et l'issue (répondu, manqué, refusé). Ces lignes s'affichent dans votre conversation et sont effacées automatiquement après <strong>12 mois</strong></li>
+            <li><strong>Réunions de groupe</strong> : nous conservons la date et la durée de la voix et de la vidéo, et qui les a ouvertes, sans limite de durée</li>
+            <li><strong>Présences en réunion</strong> : la liste des participants est relevée pendant la réunion, sans leur temps de présence. Elle est proposée aux gestionnaires du groupe pour préparer le compte rendu, puis effacée au plus tard après <strong>3 jours</strong> s'ils ne s'en servent pas. Les absents ne sont pas signalés. Les personnes retenues dans un compte rendu y restent mentionnées</li>
+            <li><strong>Sonnerie</strong> : pour faire sonner votre téléphone, nous conservons son identifiant de notification (5 téléphones au plus). Le nom de la personne qui appelle est transmis par Apple ou Google. L'identifiant est effacé quand vous vous déconnectez ou supprimez votre compte</li>
+            <li><strong>Si vous supprimez votre compte</strong> : vos appels passés restent dans la conversation de l'autre personne, sous votre pseudonyme, jusqu'à leur effacement</li>
+          </ul>
+          <p>Vous choisissez qui peut vous appeler dans les réglages de la messagerie, et vous pouvez bloquer une personne à tout moment.</p>
         </div>
 
       </div>
@@ -2854,7 +2886,7 @@
               <li>Faites défiler jusqu'en bas, puis cliquez sur <strong>"Supprimer mon compte"</strong></li>
               <li>Confirmez votre choix</li>
             </ol>
-            Vos données d'identification (nom, prénom, email, photo) sont effacées <strong>immédiatement</strong>. Votre historique de tontine reste visible par vos anciens groupes, mais sous un pseudonyme anonyme — l'effacer fausserait les comptes des autres membres. Les messages des discussions de tirage sont supprimés automatiquement après <strong>12 mois</strong>. Dans la messagerie, vos textes restent sous ce pseudonyme et les photos que vous avez envoyées sont supprimées, sauf celles qui font l'objet d'un signalement en cours. Vous pouvez également contacter <a href="mailto:contact@wallnkap.com">contact@wallnkap.com</a>.
+            Vos données d'identification (nom, prénom, email, photo) sont effacées <strong>immédiatement</strong>. Votre historique de tontine reste visible par vos anciens groupes, mais sous un pseudonyme anonyme — l'effacer fausserait les comptes des autres membres. Les messages des discussions de tirage sont supprimés automatiquement après <strong>12 mois</strong>. Dans la messagerie, vos textes restent sous ce pseudonyme et les photos, vidéos et messages vocaux que vous avez envoyés sont supprimés, sauf ceux qui font l'objet d'un signalement en cours. Vous pouvez également contacter <a href="mailto:contact@wallnkap.com">contact@wallnkap.com</a>.
           </div></div>
         </div>
 
@@ -3885,7 +3917,7 @@ document.getElementById('navBurger').addEventListener('click',()=>{
           "name": "Comment supprimer mon compte et mes données ?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Vous pouvez supprimer votre compte à tout moment dans l'application : Profil → À propos → Supprimer mon compte. Vos données d'identification sont effacées immédiatement. Votre historique de tontine reste visible par vos anciens groupes sous un pseudonyme anonyme, car il appartient aussi aux autres membres. Les messages des discussions de tirage sont supprimés automatiquement après 12 mois. Dans la messagerie, vos textes restent sous ce pseudonyme et les photos que vous avez envoyées sont supprimées, sauf celles qui font l'objet d'un signalement en cours. Vous pouvez également contacter contact@wallnkap.com."
+            "text": "Vous pouvez supprimer votre compte à tout moment dans l'application : Profil → À propos → Supprimer mon compte. Vos données d'identification sont effacées immédiatement. Votre historique de tontine reste visible par vos anciens groupes sous un pseudonyme anonyme, car il appartient aussi aux autres membres. Les messages des discussions de tirage sont supprimés automatiquement après 12 mois. Dans la messagerie, vos textes restent sous ce pseudonyme et les photos, vidéos et messages vocaux que vous avez envoyés sont supprimés, sauf ceux qui font l'objet d'un signalement en cours. Vous pouvez également contacter contact@wallnkap.com."
           }
         },
         {
