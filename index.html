@@ -1108,7 +1108,6 @@
     }
     .legal-card-full{grid-column:1/-1}
     .legal-card-full > p,.legal-card-full > ul{max-width:82ch}
-    .legal-card-split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
     .legal-card h3{
       font-family:'Space Grotesk',sans-serif;
       font-size:16px;font-weight:700;
@@ -1133,6 +1132,7 @@
     .legal-card li{margin-bottom:5px}
     .legal-card a{color:var(--blue2);text-decoration:none;transition:color .2s}
     .legal-card a:hover{color:var(--text)}
+    .legal-card a.btn-primary{display:inline-flex;width:auto;color:#fff;margin-top:8px;text-decoration:none}
     .legal-card strong{color:var(--text)}
 
     /* Warning box inside cards */
@@ -1144,73 +1144,6 @@
     }
     .legal-warn svg{flex-shrink:0;margin-top:1px}
     .legal-warn span{line-height:1.6}
-
-    /* Rights grid inside cards */
-    .rights-grid{
-      display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px;
-    }
-    .right-item{
-      background:rgba(60,90,224,.07);border:1px solid rgba(60,90,224,.15);
-      border-radius:12px;padding:12px 14px;
-    }
-    .right-name{font-family:'Space Grotesk',sans-serif;font-size:13px;font-weight:700;color:var(--text);margin-bottom:4px}
-    .right-desc{font-size:12px;color:var(--muted);line-height:1.55}
-
-    /* Steps inside cards */
-    .legal-steps{
-      display:flex;flex-direction:column;gap:0;margin-top:8px;
-      counter-reset:lstep;
-    }
-    .legal-step{
-      display:flex;gap:14px;align-items:flex-start;
-      padding:10px 0;position:relative;
-    }
-    .legal-step:not(:last-child)::after{
-      content:'';position:absolute;
-      left:16px;top:42px;bottom:0;width:1px;
-      background:linear-gradient(to bottom,rgba(60,90,224,.4),transparent);
-    }
-    .ls-num{
-      width:32px;height:32px;border-radius:50%;flex-shrink:0;
-      border:1.5px solid rgba(60,90,224,.45);
-      display:flex;align-items:center;justify-content:center;
-      font-family:'Space Grotesk',sans-serif;font-size:13px;font-weight:800;
-      color:var(--blue2);background:var(--bg2);position:relative;z-index:1;
-    }
-    .ls-txt{font-size:14px;color:var(--muted);padding-top:5px;line-height:1.55}
-    .ls-txt strong{color:var(--text)}
-
-    /* Plan tiles in CGU */
-    .cgu-plans{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:12px}
-    .plan-tile{border-radius:16px;padding:22px;border:1px solid rgba(255,255,255,.08)}
-    .plan-tile-trial{background:rgba(60,90,224,.05)}
-    .plan-tile-premium{
-      background:linear-gradient(135deg,rgba(60,90,224,.1),rgba(107,138,255,.05));
-      border-color:rgba(60,90,224,.25);
-    }
-    .plan-tile-name{
-      font-family:'Space Grotesk',sans-serif;font-size:15px;font-weight:700;
-      color:var(--text);margin-bottom:4px;
-    }
-    .plan-tile-price{
-      font-family:'Space Grotesk',sans-serif;font-size:24px;font-weight:800;
-      background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;
-      margin-bottom:12px;
-    }
-    .plan-tile ul{list-style:none;padding:0;margin:0}
-    .plan-tile li{
-      font-size:13px;color:var(--muted);padding:4px 0;
-      display:flex;align-items:flex-start;gap:7px;line-height:1.5;
-    }
-    .plan-tile li svg{flex-shrink:0;margin-top:2px}
-
-    /* Restriction chips */
-    .restriction-list{display:flex;flex-direction:column;gap:8px;margin-top:8px}
-    .restr-item{
-      display:flex;align-items:flex-start;gap:10px;
-      font-size:13px;color:var(--muted);line-height:1.55;
-    }
-    .restr-item svg{flex-shrink:0;margin-top:1px}
 
     /* FAQ Accordion */
     .faq-list-l{display:flex;flex-direction:column;gap:10px;max-width:900px;margin:0 auto}
@@ -1253,38 +1186,10 @@
     .faq-a-body strong{color:var(--text)}
     .faq-a-body a{color:var(--blue2);text-decoration:none}
 
-    /* Mentions grid */
-    .mentions-g{
-      display:grid;grid-template-columns:repeat(3,1fr);
-      gap:14px;max-width:1160px;margin:0 auto;
-    }
-    .ment-card{
-      background:rgba(255,255,255,.04);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
-      border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:22px;
-      transition:transform .3s,border-color .3s,box-shadow .3s;
-    }
-    .ment-card:hover{
-      transform:translateY(-4px);
-      border-color:rgba(60,90,224,.3);
-      box-shadow:0 14px 32px rgba(0,0,0,.2);
-    }
-    .ment-label{
-      font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
-      color:var(--blue2);margin-bottom:10px;display:flex;align-items:center;gap:6px;
-    }
-    .ment-card p{color:var(--muted);font-size:13px;line-height:1.72}
-    .ment-card a{color:var(--blue2);text-decoration:none;transition:color .2s}
-    .ment-card a:hover{color:var(--text)}
-    .ment-card strong{color:var(--text)}
-
     /* Legal section responsive */
-    @media(max-width:1024px){
-      .mentions-g{grid-template-columns:repeat(2,minmax(0,1fr))}
-      .ment-card:last-child{grid-column:1/-1}
-    }
     @media(max-width:640px){
       .legal-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
-      .legal-grid,.legal-card-split,.cgu-plans,.rights-grid,.mentions-g{grid-template-columns:minmax(0,1fr)}
+      .legal-grid{grid-template-columns:minmax(0,1fr)}
       .faq-q-txt{font-size:14px}
     }
 
@@ -1669,7 +1574,7 @@
     <span class="ticker-item"><span class="dot"></span><strong data-i18n="ticker.5">Rapports PDF automatiques</strong></span>
     <span class="ticker-item"><span class="dot"></span><span data-i18n="ticker.6">Données hébergées en Europe</span></span>
     <span class="ticker-item"><span class="dot"></span><strong data-i18n="ticker.7">Multi-devises · Multi-pays</strong></span>
-    <span class="ticker-item"><span class="dot"></span><span data-i18n="ticker.8">Historique immuable</span></span>
+    <span class="ticker-item"><span class="dot"></span><span data-i18n="ticker.8">Historique partagé et traçable</span></span>
   </div>
 </div>
 
@@ -1962,7 +1867,7 @@
             <div class="step-num">03</div>
             <div class="step-body">
               <div class="step-title" data-i18n="how.step3.title">Suivez en temps réel</div>
-              <div class="step-desc" data-i18n="how.step3.desc">Notifications automatiques, rappels de cotisation, rapports financiers complets et historique immuable. Chaque membre sait où en est la tontine, à tout instant.</div>
+              <div class="step-desc" data-i18n="how.step3.desc">Notifications automatiques, rappels de cotisation, rapports financiers complets et historique partagé et traçable. Chaque membre sait où en est la tontine, à tout instant.</div>
               <div class="step-micro" data-i18n="how.step3.micro">Rapports PDF · Historique · Alertes push</div>
             </div>
           </div>
@@ -2074,7 +1979,7 @@
             </div>
             <div>
               <div class="gf-title" data-i18n="global.feat3.title">Confiance & sécurité</div>
-              <div class="gf-desc" data-i18n="global.feat3.desc">Historique immuable partagé — transparence totale à distance.</div>
+              <div class="gf-desc" data-i18n="global.feat3.desc">Historique partagé et traçable — transparence totale à distance.</div>
             </div>
           </div>
         </div>
@@ -2416,7 +2321,7 @@
     <div class="chapter-intro">
       <span class="s-label reveal" data-i18n="legal.label">Légal &amp; RGPD</span>
       <h2 class="s-title reveal d1" data-i18n-html="legal.h2">Transparence &amp; <span class="grad">protection de vos données.</span></h2>
-      <p class="s-desc reveal d2" data-i18n="legal.desc">Vos droits, nos engagements — tout est ici, en toute clarté.</p>
+      <p class="s-desc reveal d2" data-i18n="legal.desc">Vos droits, nos engagements : l'essentiel ici, le détail sur chaque page.</p>
     </div>
 
     <!-- ── Tab navigation (RGAA 7.1 — pattern ARIA tabs) ── -->
@@ -2442,380 +2347,35 @@
     <!-- ════════════════════════
          PANEL: CONFIDENTIALITÉ
     ════════════════════════ -->
-    <div lang="fr" class="legal-panel active" id="tab-confidentialite" role="tabpanel" aria-labelledby="tab-btn-confidentialite" tabindex="0">
+    <div class="legal-panel active" id="tab-confidentialite" role="tabpanel" aria-labelledby="tab-btn-confidentialite" tabindex="0">
       <div class="legal-grid">
-
-        <!-- Données collectées -->
-        <div class="legal-card">
-          <h3>
-            <span class="lc-icon lci-blue">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--blue2)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-            </span>
-            Données collectées
-          </h3>
-          <p>Wallnkap collecte uniquement les données nécessaires au fonctionnement de l'application :</p>
-          <ul>
-            <li><strong>Identification :</strong> Nom, prénom, adresse email, photo de profil (facultative)</li>
-            <li><strong>Tontine :</strong> Historique des tours, contributions, groupes créés</li>
-            <li><strong>Discussions de tirage :</strong> Vos messages et réactions dans la discussion en direct pendant un tirage au sort</li>
-            <li><strong>Messagerie :</strong> Vos messages, photos, vidéos, messages vocaux et réactions dans les conversations privées et de groupe. La position GPS est retirée des photos et des vidéos avant l'envoi</li>
-            <li><strong>Appels et réunions en direct :</strong> Qui participe, quand et combien de temps. Ni le son, ni l'image ne sont enregistrés. <a href="#appels-reunions">Voir le détail</a></li>
-            <li><strong>Lectures et écoutes :</strong> Ce que vous avez reçu et lu dans vos conversations, les messages vocaux que vous avez écoutés avec la date et l'heure de la première écoute, et votre présence en ligne quand l'application est ouverte. <a href="#visibilite-lectures">Voir qui y a accès</a></li>
-            <li><strong>Techniques :</strong> Adresse IP, type de navigateur, système d'exploitation (pour la sécurité) ; version de l'application et dates de vos visites (pour les mises à jour et la mesure de la fréquentation)</li>
-          </ul>
-          <div class="legal-warn">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-            <span><strong>Aucune donnée bancaire collectée</strong> — ni RIB, ni numéro de carte, ni informations de compte. Les paiements d'abonnement sont gérés exclusivement par l'App Store (Apple) et le Play Store (Google).</span>
-          </div>
-        </div>
-
-        <!-- Visibilité -->
-        <div class="legal-card">
-          <h3>
-            <span class="lc-icon lci-silver">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--silver)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
-            </span>
-            Visibilité des données
-          </h3>
-          <p>Vos données de tontine (contributions, historique) sont visibles uniquement par :</p>
-          <ul>
-            <li>Les membres de votre cercle de tontine</li>
-            <li>Vous-même (propriétaire des données)</li>
-          </ul>
-          <p>Wallnkap <strong>ne partage jamais</strong> vos données avec des tiers à des fins commerciales. Nous respectons strictement le RGPD (UE 2016/679).</p>
-          <div class="legal-warn">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-            <span>Conservation : à la clôture de votre compte, vos données d'identification sont effacées <strong>immédiatement</strong> et votre historique de tontine est <strong>anonymisé</strong>. Détail des durées ci-dessous.</span>
-          </div>
-        </div>
-
-        <!-- Sécurité -->
         <div class="legal-card legal-card-full">
-          <h3>
-            <span class="lc-icon lci-green">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22C55E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-            </span>
-            Sécurité des données
-          </h3>
-          <p>Nous mettons en œuvre toutes les mesures techniques et organisationnelles nécessaires pour protéger vos données :</p>
+          <h3 data-i18n="legal.priv.h">Votre vie privée en bref</h3>
           <ul>
-            <li>Connexion chiffrée entre l'application et nos serveurs</li>
-            <li>Données de l'application hébergées chez <strong>Supabase</strong>, en Europe (Irlande)</li>
-            <li>Accès restreint aux données par le personnel autorisé</li>
-            <li>Sur ce site, les cookies de mesure d'audience (Google Tag Manager) sont déposés uniquement avec votre accord</li>
-            <li>Vous pouvez changer d'avis à tout moment via le lien « Gérer les cookies » en bas de page</li>
+            <li data-i18n-html="legal.priv.1">Aucune donnée bancaire collectée. Vos données ne sont jamais partagées à des fins commerciales.</li>
+            <li data-i18n-html="legal.priv.2">Vos messages sont protégés par une connexion chiffrée, mais pas de bout en bout : Wallnkap y a techniquement accès.</li>
+            <li data-i18n-html="legal.priv.3">Appels et réunions ne sont pas enregistrés. Photos de la messagerie : 12 mois. Messages vocaux et vidéos : 90 jours.</li>
+            <li data-i18n-html="legal.priv.4">Supprimez votre compte depuis l'application : votre identité est effacée immédiatement, l'historique partagé reste sous pseudonyme.</li>
           </ul>
-          <p>En cas de violation de données, vous serez notifié dans les délais imposés par le RGPD (72h auprès de la CNIL).</p>
+          <p data-i18n-html="legal.priv.cta"><a class="btn-primary" href="/confidentialite">Lire la politique de confidentialité</a></p>
         </div>
-
-        <!-- Droits RGPD (full width) -->
-        <div class="legal-card legal-card-full">
-          <h3>
-            <span class="lc-icon lci-gold">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-            </span>
-            Vos droits RGPD
-          </h3>
-          <p>Conformément au RGPD, vous disposez des droits suivants — exerçables à tout moment à <a href="mailto:contact@wallnkap.com">contact@wallnkap.com</a> :</p>
-          <div class="rights-grid">
-            <div class="right-item">
-              <div class="right-name">Droit d'accès</div>
-              <div class="right-desc">Obtenez une copie de toutes vos données personnelles conservées par Wallnkap.</div>
-            </div>
-            <div class="right-item">
-              <div class="right-name">Droit de rectification</div>
-              <div class="right-desc">Corrigez ou mettez à jour toute information personnelle inexacte.</div>
-            </div>
-            <div class="right-item">
-              <div class="right-name">Droit à l'effacement</div>
-              <div class="right-desc">Supprimez votre compte à tout moment. Vos données d'identification sont effacées immédiatement ; votre historique de tontine est anonymisé plutôt que détruit, car il appartient aussi aux autres membres de vos groupes.</div>
-            </div>
-            <div class="right-item">
-              <div class="right-name">Droit à la portabilité</div>
-              <div class="right-desc">Récupérez vos données dans un format structuré et lisible par machine.</div>
-            </div>
-            <div class="right-item">
-              <div class="right-name">Droit d'opposition</div>
-              <div class="right-desc">Opposez-vous au traitement de vos données personnelles à tout moment.</div>
-            </div>
-            <div class="right-item">
-              <div class="right-name">Droit à la limitation</div>
-              <div class="right-desc">Demandez la suspension temporaire du traitement de vos données.</div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Suppression du compte -->
-        <div class="legal-card">
-          <h3>
-            <span class="lc-icon lci-red">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#EF4444" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
-            </span>
-            Supprimer votre compte
-          </h3>
-          <p>Vous pouvez supprimer votre compte à tout moment depuis l'application, sans avoir à nous écrire :</p>
-          <div class="legal-steps">
-            <div class="legal-step">
-              <div class="ls-num">1</div>
-              <div class="ls-txt">Ouvrez l'application <strong>Wallnkap</strong> sur votre appareil</div>
-            </div>
-            <div class="legal-step">
-              <div class="ls-num">2</div>
-              <div class="ls-txt">Accédez à votre <strong>Profil</strong> (icône de profil en bas de l'écran)</div>
-            </div>
-            <div class="legal-step">
-              <div class="ls-num">3</div>
-              <div class="ls-txt">Allez dans la section <strong>"À propos"</strong></div>
-            </div>
-            <div class="legal-step">
-              <div class="ls-num">4</div>
-              <div class="ls-txt">Faites défiler jusqu'en bas, puis cliquez sur <strong>"Supprimer mon compte"</strong></div>
-            </div>
-            <div class="legal-step">
-              <div class="ls-num">5</div>
-              <div class="ls-txt">Confirmez votre choix — cette action est <strong>irréversible</strong></div>
-            </div>
-          </div>
-          <p style="margin-top:14px;font-size:13px">La suppression est <strong>immédiate</strong> et irréversible. Vous pouvez aussi envoyer une demande directe à <a href="mailto:contact@wallnkap.com">contact@wallnkap.com</a>.</p>
-        </div>
-
-        <!-- Conservation & anonymisation -->
-        <div class="legal-card">
-          <h3>
-            <span class="lc-icon lci-silver">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--silver)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-            </span>
-            Conservation des données après suppression
-          </h3>
-          <p>Votre compte n'est pas retiré des tontines auxquelles vous avez participé : il y devient <strong>anonyme</strong>, sous un pseudonyme du type « Membre&nbsp;#A1B2C3D4 ». Ce choix protège les <em>autres</em> membres — une tontine est un historique partagé, et effacer les tours auxquels vous avez pris part fausserait les comptes de tout le groupe. Le pseudonyme est calculé de façon irréversible et ne permet pas de retrouver votre identité.</p>
-          <ul>
-            <li><strong>Données d'identification</strong> (nom, prénom, email, photo, identifiants de connexion) : <strong>effacées immédiatement</strong></li>
-            <li><strong>Historique de tontine</strong> (tours, contributions, appartenance aux groupes) : <strong>conservé et anonymisé</strong></li>
-            <li><strong>Messages des discussions de tirage</strong> : conservés sous votre pseudonyme, puis effacés automatiquement <strong>12 mois</strong> après la clôture du tirage</li>
-            <li><strong>Empreinte de votre adresse email</strong> : conservée sous forme chiffrée et irréversible, uniquement pour empêcher le renouvellement illimité de la période d'essai en recréant un compte. Elle ne permet pas de retrouver votre adresse email.</li>
-          </ul>
-          <p>Certaines données peuvent être conservées plus longtemps en cas d'obligation légale de conservation.</p>
-        </div>
-
-        <!-- Messagerie -->
-        <div class="legal-card legal-card-full" id="conservation-messagerie">
-          <h3>
-            <span class="lc-icon lci-blue">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--blue2)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-            </span>
-            Messagerie : conservation et visibilité
-          </h3>
-          <p>Ces durées s'appliquent aux conversations privées et de groupe, et se comptent à partir de l'envoi :</p>
-          <ul>
-            <li><strong>Textes</strong> : conservés <strong>sans limite de durée</strong>, sauf si vous les effacez</li>
-            <li><strong>Photos</strong> : supprimées automatiquement après <strong>12 mois</strong>. Le texte qui les accompagne est conservé</li>
-            <li><strong>Messages vocaux et vidéos</strong> : supprimés automatiquement après <strong>90 jours</strong></li>
-            <li><strong>Écoutes des messages vocaux</strong> (qui a écouté, et quand) : effacées en même temps que le message vocal, au plus tard le lendemain</li>
-            <li><strong>Présence en ligne</strong> : seul votre dernier état est enregistré, sans historique</li>
-            <li><strong>Messages signalés</strong> : une copie du texte signalé et des quelques messages qui le précèdent est jointe au signalement. Elle est effacée automatiquement <strong>12 mois</strong> après celui-ci, ou une fois la décision prise si elle intervient plus tard. Le signalement lui-même (personnes concernées, date, motif et décision) reste enregistré. Les photos, vidéos et messages vocaux signalés sont gardés au moins jusqu'à son traitement, même au-delà de 12 mois ou si leur auteur supprime son compte</li>
-            <li><strong>Si vous supprimez votre compte</strong> : vos messages restent visibles dans leurs conversations, sous votre pseudonyme. Vos lectures et vos écoutes peuvent aussi y figurer, sous ce même pseudonyme. Les photos, les vidéos et les messages vocaux que vous y avez envoyés ne s'ouvrent plus et leurs fichiers sont supprimés de nos serveurs, en général dans l'heure. Une copie déjà téléchargée peut rester jusqu'à 30 jours, ou plus si l'application n'est pas rouverte, sur le téléphone d'un autre membre</li>
-          </ul>
-          <p id="visibilite-lectures"><strong>Ce que les autres voient de vos lectures et de vos écoutes</strong></p>
-          <ul>
-            <li><strong>Messages vocaux dans un groupe</strong> : tous les membres du groupe peuvent voir que vous avez écouté un message vocal, avec votre nom, votre photo, et la date et l'heure de votre première écoute</li>
-            <li><strong>Messages vocaux en privé</strong> : la personne qui vous l'a envoyé voit que vous l'avez écouté</li>
-            <li><strong>Messages lus</strong> : en privé, l'autre personne voit que vous avez lu ses messages. Dans un groupe, l'auteur d'un message peut voir le nom des membres qui l'ont lu, sans l'heure</li>
-            <li><strong>Présence en ligne</strong> : les membres de vos groupes voient quand vous êtes en ligne, jamais l'heure de votre dernière visite. Vous pouvez la masquer dans les réglages de la messagerie ; vous ne voyez alors plus celle des autres</li>
-          </ul>
-          <p>Vous pouvez aussi <strong>désactiver les confirmations de lecture</strong> dans les réglages de la messagerie : les autres ne voient plus ce que vous avez lu ou écouté, et vous ne voyez plus leurs lectures ni leurs écoutes. Ce choix s'applique aussi à vos lectures et écoutes passées.</p>
-          <p>Vos messages sont visibles par les participants à la conversation. Un message signalé peut aussi être examiné par les gestionnaires du groupe ou, pour une conversation privée, par l'équipe Wallnkap. La connexion entre l'application et nos serveurs est chiffrée, mais Wallnkap <strong>a techniquement accès</strong> aux messages enregistrés.</p>
-        </div>
-
-        <!-- Appels et réunions -->
-        <div class="legal-card legal-card-full" id="appels-reunions">
-          <h3>
-            <span class="lc-icon lci-blue">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--blue2)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
-            </span>
-            Appels, réunions et tirages en direct
-          </h3>
-          <p><strong>Wallnkap n'enregistre ni vos conversations, ni votre image.</strong> Votre micro et votre caméra restent éteints dans un salon tant que vous ne les allumez pas, et vous vous voyez avant d'être vu.</p>
-          <ul>
-            <li><strong>Transport</strong> : le son et l'image passent par les serveurs de notre prestataire <strong>LiveKit</strong>, qui les relaie aux participants. La connexion est chiffrée, mais pas de bout en bout. LiveKit ne conserve ni le son ni l'image, qui peuvent toutefois passer par des serveurs situés hors d'Europe</li>
-            <li><strong>Données reçues par LiveKit</strong> : votre nom et votre adresse IP, nécessaires à la connexion. Les données de session sont stockées en Europe (Francfort). Des données techniques, dont des adresses IP tronquées, sont traitées aux <strong>États-Unis</strong> et conservées en principe jusqu'à <strong>60 jours</strong></li>
-            <li><strong>Appels privés</strong> : nous conservons qui a appelé qui, la date, la durée et l'issue (répondu, manqué, refusé). Ces lignes s'affichent dans votre conversation et dans votre historique d'appels, et sont effacées automatiquement après <strong>12 mois</strong></li>
-            <li><strong>Votre historique de réunions et de salons de tirage</strong> : quand vous entrez dans la salle en direct d'un groupe, nous conservons l'heure de votre entrée et celle de votre sortie, pour vous montrer le temps que vous y avez passé. Dans l'application, <strong>vous seul</strong> voyez cet historique : ni les autres membres, ni les gestionnaires n'y ont accès. Il est effacé automatiquement après <strong>12 mois</strong></li>
-            <li><strong>Réunions de groupe</strong> : nous conservons la date et la durée de la voix et de la vidéo, et qui les a ouvertes, sans limite de durée</li>
-            <li><strong>Présences en réunion</strong> : la liste des participants est relevée pendant la réunion, sans leur temps de présence. Elle est proposée aux gestionnaires du groupe pour préparer le compte rendu, puis effacée au plus tard après <strong>3 jours</strong> s'ils ne s'en servent pas. Les absents ne sont pas signalés. Les personnes retenues dans un compte rendu y restent mentionnées</li>
-            <li><strong>Sonnerie</strong> : pour faire sonner votre téléphone, nous conservons son identifiant de notification (5 téléphones au plus). Le nom de la personne qui appelle est transmis par Apple ou Google. L'identifiant est effacé quand vous vous déconnectez ou supprimez votre compte</li>
-            <li><strong>Si vous supprimez votre compte</strong> : vos appels passés restent dans la conversation de l'autre personne, sous votre pseudonyme, jusqu'à leur effacement. Votre historique de réunions et de salons de tirage est effacé <strong>immédiatement</strong></li>
-          </ul>
-          <p>Vous choisissez qui peut vous appeler dans les réglages de la messagerie, et vous pouvez bloquer une personne à tout moment.</p>
-        </div>
-
       </div>
     </div><!-- /tab-confidentialite -->
 
     <!-- ════════════════════════
          PANEL: CGU / CGV
     ════════════════════════ -->
-    <div lang="fr" class="legal-panel" id="tab-cgu" role="tabpanel" aria-labelledby="tab-btn-cgu" tabindex="0">
+    <div class="legal-panel" id="tab-cgu" role="tabpanel" aria-labelledby="tab-btn-cgu" tabindex="0">
       <div class="legal-grid">
-
-        <!-- Plans (full width) -->
         <div class="legal-card legal-card-full">
-          <h3>
-            <span class="lc-icon lci-gold">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-            </span>
-            Abonnements &amp; Tarifs
-          </h3>
-          <p>Wallnkap propose deux formules. Les paiements sont gérés exclusivement via l'App Store (iOS) et le Play Store (Android). Renouvellement automatique mensuel ou annuel, annulable à tout moment.</p>
-          <div class="cgu-plans">
-            <div class="plan-tile plan-tile-trial">
-              <div class="plan-tile-name">Essai gratuit — 30 jours</div>
-              <div class="plan-tile-price">0 €</div>
-              <ul>
-                <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#22C55E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Création de groupes &amp; tontines</li>
-                <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#22C55E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Invitation de membres</li>
-                <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#22C55E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Tirage en direct</li>
-              </ul>
-            </div>
-            <div class="plan-tile plan-tile-premium">
-              <div class="plan-tile-name">Premium — Tout inclus</div>
-              <div class="plan-tile-price">9,99 €<span style="font-size:14px;font-weight:400;-webkit-text-fill-color:var(--muted)">/mois</span></div>
-              <ul>
-                <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#22C55E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Toutes les fonctionnalités de l'essai</li>
-                <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#22C55E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Cagnotte complète (dépôts, retraits)</li>
-                <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#22C55E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Publications texte, photo &amp; vidéo</li>
-                <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#22C55E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Groupes, tontines &amp; membres illimités</li>
-                <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#22C55E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Rôle Gestionnaire &amp; filtrage</li>
-                <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#22C55E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Support prioritaire</li>
-              </ul>
-              <p style="font-size:12px;color:var(--muted);margin-top:12px">Annuel disponible à 95,90 €/an (soit 7,99 €/mois — économie de 20%)</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Droit de rétractation -->
-        <div class="legal-card">
-          <h3>
-            <span class="lc-icon lci-green">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22C55E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 14 4 9 9 4"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/></svg>
-            </span>
-            Droit de rétractation
-          </h3>
-          <p>Conformément à la législation européenne, vous disposez d'un <strong>droit de rétractation de 14 jours</strong> à compter de la souscription d'un abonnement.</p>
-          <p>Pour exercer votre droit :</p>
+          <h3 data-i18n="legal.cgu.h">Les conditions en bref</h3>
           <ul>
-            <li>Sur iOS : Réglages de votre iPhone → Abonnements</li>
-            <li>Sur Android : Play Store → Abonnements</li>
-            <li>Par email : <a href="mailto:contact@wallnkap.com">contact@wallnkap.com</a></li>
+            <li data-i18n-html="legal.cgu.1">Wallnkap est un cahier de comptes numérique : l'application ne gère, ne transfère et ne garantit aucun argent.</li>
+            <li data-i18n-html="legal.cgu.2">Essai gratuit de 30 jours, puis Premium à 9,99 € par mois ou 95,90 € par an, payé via l'App Store ou le Play Store.</li>
+            <li data-i18n-html="legal.cgu.3">Droit de rétractation de 14 jours, résiliation à tout moment.</li>
           </ul>
-          <p>Le remboursement sera effectué dans un délai de <strong>14 jours</strong>.</p>
+          <p data-i18n-html="legal.cgu.cta"><a class="btn-primary" href="/conditions">Lire les conditions</a></p>
         </div>
-
-        <!-- Résiliation -->
-        <div class="legal-card">
-          <h3>
-            <span class="lc-icon lci-silver">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--silver)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-            </span>
-            Résiliation
-          </h3>
-          <p>Vous pouvez résilier votre abonnement Premium à tout moment via l'App Store ou le Play Store :</p>
-          <ul>
-            <li>L'abonnement reste actif jusqu'à la fin de la période payée</li>
-            <li>Aucun remboursement pour la période en cours</li>
-            <li>Vos données restent accessibles jusqu'à la fin de l'abonnement</li>
-            <li>Après résiliation, vous repassez aux limites de l'essai expiré</li>
-          </ul>
-        </div>
-
-        <!-- Nature de l'application -->
-        <div class="legal-card">
-          <h3>
-            <span class="lc-icon lci-blue">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--blue2)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
-            </span>
-            Nature de l'application
-          </h3>
-          <p>Wallnkap est exclusivement un <strong>cahier de comptes numérique</strong>. L'application permet aux membres d'un groupe de :</p>
-          <ul>
-            <li>Suivre et historiser les contributions de chaque membre</li>
-            <li>Visualiser l'ordre de passage et le calendrier de la tontine</li>
-            <li>Enregistrer et consulter les montants déclarés</li>
-          </ul>
-          <div class="legal-warn">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-            <span>Wallnkap <strong>ne gère, ne transfère ni ne garantit aucun flux financier</strong>. Ce n'est pas un établissement de paiement ni un intermédiaire financier.</span>
-          </div>
-        </div>
-
-        <!-- Responsabilité limitée -->
-        <div class="legal-card">
-          <h3>
-            <span class="lc-icon lci-red">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#EF4444" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-            </span>
-            Responsabilité limitée
-          </h3>
-          <p>Wallnkap ne peut être tenu responsable :</p>
-          <div class="restriction-list">
-            <div class="restr-item">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#EF4444" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-              Des pertes financières liées à une tontine
-            </div>
-            <div class="restr-item">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#EF4444" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-              Des litiges financiers entre membres d'un groupe
-            </div>
-            <div class="restr-item">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#EF4444" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-              Des erreurs de saisie ou d'omissions des utilisateurs
-            </div>
-            <div class="restr-item">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#EF4444" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-              Des interruptions de service dues à des cas de force majeure
-            </div>
-          </div>
-          <p style="margin-top:12px;font-size:13px">Les données saisies ont une <strong>valeur indicative</strong> uniquement. Elles ne constituent pas un document comptable officiel ni une preuve juridiquement opposable.</p>
-        </div>
-
-        <!-- Avertissement fiscal -->
-        <div class="legal-card legal-card-full">
-          <h3>
-            <span class="lc-icon lci-gold">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
-            </span>
-            Avertissement fiscal &amp; juridique
-          </h3>
-          <p>Wallnkap ne fournit <strong>aucun conseil fiscal, juridique ou financier</strong>. Il appartient à chaque utilisateur de :</p>
-          <ul>
-            <li>Se renseigner sur les obligations fiscales applicables aux tontines dans leur pays de résidence</li>
-            <li>Vérifier la conformité de leurs pratiques avec la réglementation locale</li>
-            <li>Consulter un conseiller juridique ou fiscal compétent si nécessaire</li>
-          </ul>
-          <p style="font-size:13px">Wallnkap recommande aux groupes de conserver leurs propres preuves de paiement (virements, reçus) en dehors de l'application.</p>
-        </div>
-
-        <!-- Propriété intellectuelle + Modification CGU -->
-        <div class="legal-card legal-card-full legal-card-split">
-          <div>
-            <h3>
-              <span class="lc-icon lci-purple">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8B5CF6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
-              </span>
-              Propriété intellectuelle
-            </h3>
-            <p>Tous les éléments de l'application Wallnkap — code, design, logo, contenu — sont la propriété exclusive de Wallnkap et sont protégés par les lois sur la propriété intellectuelle. Toute reproduction non autorisée est interdite.</p>
-          </div>
-          <div>
-            <h3>
-              <span class="lc-icon lci-silver">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--silver)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
-              </span>
-              Modification des CGU/CGV
-            </h3>
-            <p>Wallnkap se réserve le droit de modifier les présentes CGU/CGV à tout moment. Les utilisateurs seront informés des modifications par email ou via une notification dans l'application.</p>
-          </div>
-        </div>
-
       </div>
     </div><!-- /tab-cgu -->
 
@@ -2936,83 +2496,16 @@
     <!-- ════════════════════════
          PANEL: MENTIONS LÉGALES
     ════════════════════════ -->
-    <div lang="fr" class="legal-panel" id="tab-mentions" role="tabpanel" aria-labelledby="tab-btn-mentions" tabindex="0">
-      <div class="mentions-g">
-
-        <div class="ment-card">
-          <div class="ment-label">
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="var(--blue2)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-            Éditeur
-          </div>
-          <p><strong>Wallnkap</strong><br>Contact : contact@wallnkap.com<br>Développeur indépendant<br>Montpellier, France</p>
+    <div class="legal-panel" id="tab-mentions" role="tabpanel" aria-labelledby="tab-btn-mentions" tabindex="0">
+      <div class="legal-grid">
+        <div class="legal-card legal-card-full">
+          <h3 data-i18n="legal.ment.h">L'éditeur en bref</h3>
+          <ul>
+            <li data-i18n-html="legal.ment.1">Andrew HUMTO KAMGA, développeur indépendant, Montpellier, France. Contact : <a href="mailto:contact@wallnkap.com">contact@wallnkap.com</a></li>
+            <li data-i18n-html="legal.ment.2">Site hébergé par GitHub Pages, données de l'application hébergées par Supabase, en Irlande.</li>
+          </ul>
+          <p data-i18n-html="legal.ment.cta"><a class="btn-primary" href="/conditions#mentions-legales">Lire les mentions légales</a></p>
         </div>
-
-        <div class="ment-card">
-          <div class="ment-label">
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="var(--blue2)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 9.81a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.6a16 16 0 0 0 6 6l.96-.96a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21.73 16z"/></svg>
-            Contact
-          </div>
-          <p>Email principal : <a href="mailto:contact@wallnkap.com">contact@wallnkap.com</a></p>
-        </div>
-
-        <div class="ment-card">
-          <div class="ment-label">
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="var(--blue2)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8m-4-4v4"/></svg>
-            Hébergeur
-          </div>
-          <p><strong>Site :</strong> GitHub Pages — GitHub, Inc.<br>88 Colin P. Kelly Jr. St., San Francisco, CA 94107, États-Unis</p>
-          <p><strong>Données de l'application :</strong> Supabase, région Europe de l'Ouest (Irlande)</p>
-          <p><strong>Nom de domaine :</strong> OVH SAS<br>2, rue Kellermann, 59100 Roubaix, France</p>
-        </div>
-
-        <div class="ment-card">
-          <div class="ment-label">
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="var(--blue2)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-            Protection des données (DPO)
-          </div>
-          <p>Délégué à la Protection des Données :<br>Email : <a href="mailto:dpo@wallnkap.com">dpo@wallnkap.com</a></p>
-        </div>
-
-        <div class="ment-card">
-          <div class="ment-label">
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="var(--blue2)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-            CNIL
-          </div>
-          <p>Conformément à la loi "Informatique et Libertés", vous disposez d'un droit d'accès, de rectification et de suppression. Pour l'exercer : <a href="mailto:contact@wallnkap.com">contact@wallnkap.com</a></p>
-        </div>
-
-        <div class="ment-card">
-          <div class="ment-label">
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="var(--blue2)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-            Cookies
-          </div>
-          <p>Ce site utilise <strong>Google Tag Manager</strong> pour mesurer l'audience (analytics). Ces cookies sont déposés uniquement après votre consentement explicite. Vous pouvez accepter, refuser ou modifier votre choix à tout moment via le lien <strong>Gérer les cookies</strong> en bas de page.</p>
-        </div>
-
-        <div class="ment-card">
-          <div class="ment-label">
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="var(--blue2)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-            Droit applicable
-          </div>
-          <p>Les présentes mentions légales sont régies par le droit français. En cas de litige, les tribunaux français seront seuls compétents.</p>
-        </div>
-
-        <div class="ment-card">
-          <div class="ment-label">
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="var(--blue2)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
-            Propriété intellectuelle
-          </div>
-          <p>Tous les contenus (textes, images, logos) sont la propriété exclusive de Wallnkap et protégés par les lois sur la propriété intellectuelle.</p>
-        </div>
-
-        <div class="ment-card">
-          <div class="ment-label">
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="var(--blue2)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
-            Modifications
-          </div>
-          <p>Wallnkap se réserve le droit de modifier ces mentions légales à tout moment. Les utilisateurs sont invités à les consulter régulièrement.</p>
-        </div>
-
       </div>
     </div><!-- /tab-mentions -->
 
@@ -3123,11 +2616,11 @@
       <div class="f-col">
         <h4 class="f-col-title" data-i18n="footer.col.legal">Légal</h4>
         <ul class="f-col-links">
-          <li><a href="#legal" data-legal-tab="confidentialite" data-i18n="footer.link.privacy">Confidentialité</a></li>
-          <li><a href="#legal" data-legal-tab="cgu" data-i18n="footer.link.cgu">CGU / CGV</a></li>
+          <li><a href="/confidentialite" data-href-fr="/confidentialite" data-href-en="/privacy" data-i18n="footer.link.privacy">Confidentialité</a></li>
+          <li><a href="/conditions" data-href-fr="/conditions" data-href-en="/terms" data-i18n="footer.link.cgu">CGU / CGV</a></li>
           <li><a href="#legal" data-legal-tab="faq">FAQ</a></li>
-          <li><a href="#legal" data-legal-tab="mentions" data-i18n="footer.link.cookies">Mentions légales</a></li>
-          <li><a href="#legal" data-legal-tab="confidentialite" data-i18n="footer.link.rgpd">RGPD</a></li>
+          <li><a href="/conditions#mentions-legales" data-href-fr="/conditions#mentions-legales" data-href-en="/terms#mentions-legales" data-i18n="footer.link.cookies">Mentions légales</a></li>
+          <li><a href="/confidentialite#droits" data-href-fr="/confidentialite#droits" data-href-en="/privacy#droits" data-i18n="footer.link.rgpd">RGPD</a></li>
         </ul>
       </div>
 
@@ -3175,9 +2668,9 @@
       <p class="f-copy" data-i18n="footer.copyright">© 2026 Wallnkap — contact@wallnkap.com. Tous droits réservés.</p>
       <p class="f-made" data-i18n="footer.made">Fait avec ♥ pour les tontines</p>
       <div class="f-bottom-links">
-        <a href="#legal" data-legal-tab="confidentialite" data-i18n="footer.link.privacy">Confidentialité</a>
-        <a href="#legal" data-legal-tab="cgu" data-i18n="footer.link.cgu">CGU</a>
-        <a href="#legal" data-legal-tab="mentions" data-i18n="footer.link.cookies">Mentions</a>
+        <a href="/confidentialite" data-href-fr="/confidentialite" data-href-en="/privacy" data-i18n="footer.link.privacy">Confidentialité</a>
+        <a href="/conditions" data-href-fr="/conditions" data-href-en="/terms" data-i18n="footer.link.cgu">CGU</a>
+        <a href="/conditions#mentions-legales" data-href-fr="/conditions#mentions-legales" data-href-en="/terms#mentions-legales" data-i18n="footer.link.cookies">Mentions</a>
         <button class="f-cookie-btn" id="cookieReset" data-i18n="footer.cookie.btn">Gérer les cookies</button>
       </div>
     </div>
@@ -3192,7 +2685,7 @@
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--blue2)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 1 0 10 10 4 4 0 0 1-5-5 4 4 0 0 1-5-5"/><path d="M8.5 8.5v.01"/><path d="M16 15.5v.01"/><path d="M12 12v.01"/></svg>
     </div>
     <div class="cookie-text">
-      <p data-i18n-html="cookie.text">Nous utilisons des cookies pour mesurer l’audience avec votre accord. <a href="#legal" data-legal-tab="mentions">En savoir plus</a></p>
+      <p data-i18n-html="cookie.text">Nous utilisons des cookies pour mesurer l’audience avec votre accord. <a href="/confidentialite#securite">En savoir plus</a></p>
     </div>
     <div class="cookie-actions">
       <button class="cookie-refuse" id="cookieRefuse" type="button" data-i18n="cookie.refuse">Refuser</button>
@@ -3239,7 +2732,7 @@
       'hero.scroll':'Défiler',
       'ticker.1':'Tirage algorithmique vérifiable','ticker.2':'Authentification biométrique','ticker.3':'Connexion chiffrée',
       'ticker.4':'Notifications push temps réel','ticker.5':'Rapports PDF automatiques','ticker.6':"Données hébergées en Europe",
-      'ticker.7':'Multi-devises · Multi-pays','ticker.8':'Historique immuable',
+      'ticker.7':'Multi-devises · Multi-pays','ticker.8':'Historique partagé et traçable',
       'concept.label':'Le concept',
       'concept.h2':"Vous connaissez<br>déjà la tontine.<br><span class=\"grad\">Nous l’avons amplifiée.</span>",
       'concept.desc':"Depuis des générations, la tontine rassemble les familles, les amis et les communautés africaines. Wallnkap garde cet esprit de solidarité. Chacun retrouve les cotisations, les dates et les bénéficiaires, même à distance.",
@@ -3264,7 +2757,7 @@
       'how.label':'Comment ça marche','how.h2':'Lancez votre tontine<br><span class="grad">en 3 étapes.</span>',
       'how.step1.title':'Créez votre groupe','how.step1.desc':'Donnez un nom à votre groupe, personnalisez-le et invitez vos proches via un lien ou un code unique. Votre groupe est prêt à démarrer.','how.step1.micro':'Invitation par lien · QR code · Code personnel',
       'how.step2.title':'Configurez la tontine','how.step2.desc':'Définissez les règles : montant des cotisations, fréquence, ordre des bénéficiaires (manuel ou tirage algorithmique). Le système s\'adapte à vos habitudes.','how.step2.micro':'Tirage automatique · Ordre fixe · Hybride',
-      'how.step3.title':'Suivez en temps réel','how.step3.desc':'Notifications automatiques, rappels de cotisation, rapports financiers complets et historique immuable. Chaque membre sait où en est la tontine, à tout instant.','how.step3.micro':'Rapports PDF · Historique · Alertes push',
+      'how.step3.title':'Suivez en temps réel','how.step3.desc':'Notifications automatiques, rappels de cotisation, rapports financiers complets et historique partagé et traçable. Chaque membre sait où en est la tontine, à tout instant.','how.step3.micro':'Rapports PDF · Historique · Alertes push',
       'showcase.label':'Aperçu','showcase.h2':'L\'app, dans tous<br><span class="grad">ses états.</span>',
       'showcase.home.label':'Accueil','showcase.home.sub':'Toutes vos tontines d\'un coup d\'œil',
       'showcase.draw.label':'Tirage Live','showcase.draw.sub':'Transparent · Vérifiable · Temps réel',
@@ -3295,21 +2788,36 @@
       'dl.desc':"Suivez votre tontine avec tout le groupe, où que vous soyez. Téléchargement gratuit.",
       'dl.ios.sub':'Bientôt sur','dl.play.sub':'Bientôt sur',
       'dl.trust.enc':'Connexion chiffrée','dl.trust.cert':"Données hébergées en Europe",'dl.trust.trial':'30 jours d\'essai gratuit','dl.trust.support':'Support par e-mail',
+      "legal.priv.h":"Votre vie privée en bref",
+      "legal.priv.1":"Aucune donnée bancaire collectée. Vos données ne sont jamais partagées à des fins commerciales.",
+      "legal.priv.2":"Vos messages sont protégés par une connexion chiffrée, mais pas de bout en bout : Wallnkap y a techniquement accès.",
+      "legal.priv.3":"Appels et réunions ne sont pas enregistrés. Photos de la messagerie : 12 mois. Messages vocaux et vidéos : 90 jours.",
+      "legal.priv.4":"Supprimez votre compte depuis l'application : votre identité est effacée immédiatement, l'historique partagé reste sous pseudonyme.",
+      "legal.priv.cta":"<a class=\"btn-primary\" href=\"/confidentialite\">Lire la politique de confidentialité</a>",
+      "legal.cgu.h":"Les conditions en bref",
+      "legal.cgu.1":"Wallnkap est un cahier de comptes numérique : l'application ne gère, ne transfère et ne garantit aucun argent.",
+      "legal.cgu.2":"Essai gratuit de 30 jours, puis Premium à 9,99 € par mois ou 95,90 € par an, payé via l'App Store ou le Play Store.",
+      "legal.cgu.3":"Droit de rétractation de 14 jours, résiliation à tout moment.",
+      "legal.cgu.cta":"<a class=\"btn-primary\" href=\"/conditions\">Lire les conditions</a>",
+      "legal.ment.h":"L'éditeur en bref",
+      "legal.ment.1":"Andrew HUMTO KAMGA, développeur indépendant, Montpellier, France. Contact : <a href=\"mailto:contact@wallnkap.com\">contact@wallnkap.com</a>",
+      "legal.ment.2":"Site hébergé par GitHub Pages, données de l'application hébergées par Supabase, en Irlande.",
+      "legal.ment.cta":"<a class=\"btn-primary\" href=\"/conditions#mentions-legales\">Lire les mentions légales</a>",
       'legal.label':'Légal & RGPD','legal.h2':'Transparence & <span class="grad">protection de vos données.</span>',
-      'legal.desc':'Vos droits, nos engagements — tout est ici, en toute clarté.',
+      'legal.desc':"Vos droits, nos engagements : l'essentiel ici, le détail sur chaque page.",
       'legal.tab.confidentialite':'Confidentialité','legal.tab.cgu':'CGU / CGV','legal.tab.faq':'FAQ','legal.tab.mentions':'Mentions Légales',
       'footer.tagline':'La tontine digitale — épargne collective,<br>transparence et solidarité pour les communautés modernes.',
       'footer.col.product':'Produit','footer.col.resources':'Ressources','footer.col.legal':'Légal',
       'footer.link.features':'Fonctionnalités','footer.link.how':'Comment ça marche','footer.link.pricing':'Tarifs','footer.link.showcase':'Aperçu',
       'footer.link.help':'Centre d\'aide','footer.link.tutorials':'Tutoriels','footer.link.blog':'Blog','footer.link.community':'Communauté',
-      'footer.link.cgu':'Conditions d\'utilisation','footer.link.privacy':'Confidentialité','footer.link.cookies':'Cookies & Mentions','footer.link.rgpd':'RGPD',
+      'footer.link.cgu':'Conditions d\'utilisation','footer.link.privacy':'Confidentialité','footer.link.cookies':'Mentions légales','footer.link.rgpd':'RGPD',
       'footer.copyright':'© 2026 Wallnkap — contact@wallnkap.com. Tous droits réservés.','footer.cookie.btn':'Gérer les cookies','footer.host':"Données de l'app : Supabase, Irlande",'footer.made':'Fait avec ♥ pour les tontines',
       'footer.link.concept':'Le concept','footer.link.faq':'FAQ','footer.link.mentions':'Mentions légales',
       'footer.nl.title':'Rejoignez la communauté<br><span class="grad">Wallnkap</span>',
       'footer.nl.desc':"Recevez nos actualités et conseils tontine.",
       'footer.nl.placeholder':'Votre adresse email','footer.nl.btn':"Préparer l’e-mail",
       'footer.nl.success':'Envoyez le message préparé dans votre messagerie pour demander votre inscription à contact@wallnkap.com.',
-      'cookie.text':"Nous utilisons des cookies pour mesurer l’audience avec votre accord. <a href=\"#legal\" data-legal-tab=\"mentions\">En savoir plus</a>",
+      'cookie.text':"Nous utilisons des cookies pour mesurer l’audience avec votre accord. <a href=\"/confidentialite#securite\">En savoir plus</a>",
       'cookie.accept':'Accepter','cookie.refuse':'Refuser',
       'global.label':'Partout dans le monde',
       'global.h2':'Vos proches,<br><span class="grad">de ville en ville.</span>',
@@ -3319,7 +2827,7 @@
       'global.feat2.title':'Notifications instantanées',
       'global.feat2.desc':'Chaque action est notifiée en temps réel à tous les membres.',
       'global.feat3.title':'Confiance & sécurité',
-      'global.feat3.desc':'Historique immuable partagé — transparence totale à distance.',
+      'global.feat3.desc':'Historique partagé et traçable — transparence totale à distance.',
       'global.cta':'Rejoindre depuis n\'importe où'
     },
     en: {
@@ -3356,7 +2864,7 @@
       'hero.scroll':'Scroll',
       'ticker.1':'Verifiable algorithmic draw','ticker.2':'Biometric authentication','ticker.3':'Encrypted connection',
       'ticker.4':'Real-time push notifications','ticker.5':'Automatic PDF reports','ticker.6':"Data hosted in Europe",
-      'ticker.7':'Multi-currency · Multi-country','ticker.8':'Immutable history',
+      'ticker.7':'Multi-currency · Multi-country','ticker.8':'Shared, traceable history',
       'concept.label':'The concept',
       'concept.h2':"You already know<br>the tontine.<br><span class=\"grad\">We’ve amplified it.</span>",
       'concept.desc':"For generations, African families, friends and communities have saved together through tontines. Wallnkap keeps that spirit of solidarity alive. Everyone can see contributions, dates and recipients, wherever they are.",
@@ -3381,7 +2889,7 @@
       'how.label':'How it works','how.h2':'Launch your tontine<br><span class="grad">in 3 steps.</span>',
       'how.step1.title':'Create your group','how.step1.desc':'Name your group, customize it and invite your loved ones via a unique link or code. Your group is ready to start.','how.step1.micro':'Invite by link · QR code · Personal code',
       'how.step2.title':'Set up the tontine','how.step2.desc':'Define the rules: contribution amount, frequency, beneficiary order (manual or algorithmic draw). The system adapts to your habits.','how.step2.micro':'Automatic draw · Fixed order · Hybrid',
-      'how.step3.title':'Track in real-time','how.step3.desc':'Automatic notifications, payment reminders, complete financial reports and immutable history. Every member knows where the tontine stands, at any time.','how.step3.micro':'PDF Reports · History · Push alerts',
+      'how.step3.title':'Track in real-time','how.step3.desc':'Automatic notifications, payment reminders, complete financial reports and a shared, traceable history. Every member knows where the tontine stands, at any time.','how.step3.micro':'PDF Reports · History · Push alerts',
       'showcase.label':'Preview','showcase.h2':'The app, in all<br><span class="grad">its forms.</span>',
       'showcase.home.label':'Home','showcase.home.sub':'All your tontines at a glance',
       'showcase.draw.label':'Live Draw','showcase.draw.sub':'Transparent · Verifiable · Real-time',
@@ -3412,21 +2920,36 @@
       'dl.desc':"Keep track of your tontine with the whole group, wherever you are. Free to download.",
       'dl.ios.sub':'Coming soon to','dl.play.sub':'Coming soon to',
       'dl.trust.enc':'Encrypted connection','dl.trust.cert':"Data hosted in Europe",'dl.trust.trial':'30-day free trial','dl.trust.support':'Email support',
+      "legal.priv.h":"Your privacy in brief",
+      "legal.priv.1":"No banking data collected. Your data is never shared for commercial purposes.",
+      "legal.priv.2":"Your messages are protected by an encrypted connection, but not end to end: Wallnkap technically has access to them.",
+      "legal.priv.3":"Calls and meetings are not recorded. Messaging photos: 12 months. Voice messages and videos: 90 days.",
+      "legal.priv.4":"Delete your account from the app: your identity is erased immediately, the shared history stays under a pseudonym.",
+      "legal.priv.cta":"<a class=\"btn-primary\" href=\"/privacy\">Read the privacy policy</a>",
+      "legal.cgu.h":"The terms in brief",
+      "legal.cgu.1":"Wallnkap is a digital account book: the app does not manage, transfer or guarantee any money.",
+      "legal.cgu.2":"30-day free trial, then Premium at €9.99 per month or €95.90 per year, paid through the App Store or the Play Store.",
+      "legal.cgu.3":"14-day right of withdrawal, cancel at any time.",
+      "legal.cgu.cta":"<a class=\"btn-primary\" href=\"/terms\">Read the terms</a>",
+      "legal.ment.h":"The publisher in brief",
+      "legal.ment.1":"Andrew HUMTO KAMGA, independent developer, Montpellier, France. Contact: <a href=\"mailto:contact@wallnkap.com\">contact@wallnkap.com</a>",
+      "legal.ment.2":"Website hosted by GitHub Pages, app data hosted by Supabase, in Ireland.",
+      "legal.ment.cta":"<a class=\"btn-primary\" href=\"/terms#mentions-legales\">Read the legal notice</a>",
       'legal.label':'Legal & GDPR','legal.h2':'Transparency & <span class="grad">your data protection.</span>',
-      'legal.desc':'Your rights, our commitments — everything is here, with full clarity.',
+      'legal.desc':'Your rights, our commitments: the essentials here, the details on each page.',
       'legal.tab.confidentialite':'Privacy','legal.tab.cgu':'Terms of Use','legal.tab.faq':'FAQ','legal.tab.mentions':'Legal Notice',
       'footer.tagline':'The digital tontine — collective savings,<br>transparency and solidarity for modern communities.',
       'footer.col.product':'Product','footer.col.resources':'Resources','footer.col.legal':'Legal',
       'footer.link.features':'Features','footer.link.how':'How it works','footer.link.pricing':'Pricing','footer.link.showcase':'Preview',
       'footer.link.help':'Help center','footer.link.tutorials':'Tutorials','footer.link.blog':'Blog','footer.link.community':'Community',
-      'footer.link.cgu':'Terms of use','footer.link.privacy':'Privacy','footer.link.cookies':'Cookies & Legal','footer.link.rgpd':'GDPR',
+      'footer.link.cgu':'Terms of use','footer.link.privacy':'Privacy','footer.link.cookies':'Legal notice','footer.link.rgpd':'GDPR',
       'footer.copyright':'© 2026 Wallnkap — contact@wallnkap.com. All rights reserved.','footer.cookie.btn':'Manage cookies','footer.host':'App data: Supabase, Ireland','footer.made':'Made with ♥ for tontines',
       'footer.link.concept':'The concept','footer.link.faq':'FAQ','footer.link.mentions':'Legal notices',
       'footer.nl.title':'Join the <span class="grad">Wallnkap</span> community',
       'footer.nl.desc':"Get our news and tontine tips.",
       'footer.nl.placeholder':'Your email address','footer.nl.btn':'Prepare email',
       'footer.nl.success':'Send the draft in your email app to request a subscription from contact@wallnkap.com.',
-      'cookie.text':"With your permission, we use cookies to measure site traffic. <a href=\"#legal\" data-legal-tab=\"mentions\">Learn more</a>",
+      'cookie.text':"With your permission, we use cookies to measure site traffic. <a href=\"/privacy#securite\">Learn more</a>",
       'cookie.accept':'Accept','cookie.refuse':'Decline',
       'global.label':'Across the Globe',
       'global.h2':'Your circle,<br><span class="grad">city by city.</span>',
@@ -3436,7 +2959,7 @@
       'global.feat2.title':'Instant notifications',
       'global.feat2.desc':'Every action is notified in real time to all members.',
       'global.feat3.title':'Trust & security',
-      'global.feat3.desc':'Shared immutable history — total transparency at a distance.',
+      'global.feat3.desc':'Shared, traceable history — total transparency at a distance.',
       'global.cta':'Join from anywhere'
     }
   };
@@ -3456,6 +2979,9 @@
     });
     document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
       el.placeholder = t[el.dataset.i18nPlaceholder] || el.placeholder;
+    });
+    document.querySelectorAll('[data-href-en]').forEach(el => {
+      el.setAttribute('href', el.getAttribute('data-href-' + lang));
     });
     document.documentElement.lang = lang;
     const burger = document.getElementById('navBurger');
@@ -3619,6 +3145,24 @@ document.getElementById('navBurger').addEventListener('click',()=>{
     document.body.insertAdjacentElement('afterbegin',ns);
   }
 
+  // Retirer son accord efface aussi les cookies que la mesure a posés.
+  function oublierChoix(){
+    localStorage.removeItem(CONSENT_KEY);
+    localStorage.removeItem(CONSENT_KEY + '_date');
+    effacerMesure();
+    return null;
+  }
+  function effacerMesure(){
+    var h = location.hostname.split('.');
+    document.cookie.split(';').forEach(function(c){
+      var nom = c.split('=')[0].trim();
+      if(!/^_(ga|gid|gat|gcl)/.test(nom)) return;
+      var fin = nom + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/';
+      document.cookie = fin;
+      for(var i = 0; i < h.length - 1; i++) document.cookie = fin + '; domain=.' + h.slice(i).join('.');
+    });
+  }
+
   function hideBanner(){
     if(banner){
       banner.inert = true;
@@ -3637,7 +3181,15 @@ document.getElementById('navBurger').addEventListener('click',()=>{
   }
 
   // On load: check stored consent
+  // Un choix vaut six mois, puis la question est reposée. Un choix antérieur sans
+  // date est daté d'aujourd'hui : il expirera lui aussi.
+  var DATE_KEY = CONSENT_KEY + '_date', SIX_MOIS = 182 * 864e5;
   var stored = localStorage.getItem(CONSENT_KEY);
+  if(stored !== null){
+    var choisiLe = Number(localStorage.getItem(DATE_KEY));
+    if(!choisiLe) localStorage.setItem(DATE_KEY, String(Date.now()));
+    else if(Date.now() - choisiLe > SIX_MOIS) stored = oublierChoix();
+  }
   if(stored === 'accepted'){
     loadGTM();
   } else if(stored === null){
@@ -3648,6 +3200,7 @@ document.getElementById('navBurger').addEventListener('click',()=>{
   document.getElementById('cookieAccept').addEventListener('click', function(){
     hideBanner();
     localStorage.setItem(CONSENT_KEY, 'accepted');
+    localStorage.setItem(DATE_KEY, String(Date.now()));
     loadGTM();
   });
 
@@ -3655,6 +3208,8 @@ document.getElementById('navBurger').addEventListener('click',()=>{
   document.getElementById('cookieRefuse').addEventListener('click', function(){
     hideBanner();
     localStorage.setItem(CONSENT_KEY, 'refused');
+    localStorage.setItem(DATE_KEY, String(Date.now()));
+    effacerMesure();
     if (gtmLoaded) location.reload();
   });
 
@@ -3662,8 +3217,9 @@ document.getElementById('navBurger').addEventListener('click',()=>{
   var resetBtn = document.getElementById('cookieReset');
   if(resetBtn){
     resetBtn.addEventListener('click', function(){
-      localStorage.removeItem(CONSENT_KEY);
-      showBanner();
+      oublierChoix();
+      // La mesure déjà chargée ne s'arrête qu'en rechargeant la page.
+      if(gtmLoaded) location.reload(); else showBanner();
     });
   }
 })();
@@ -3830,7 +3386,7 @@ document.getElementById('navBurger').addEventListener('click',()=>{
           "@id": "https://wallnkap.com/#nav-legal",
           "name": "Légal & RGPD",
           "description": "Mentions légales, conditions d'utilisation, politique de confidentialité et conformité RGPD",
-          "url": "https://wallnkap.com/#legal"
+          "url": "https://wallnkap.com/confidentialite"
         }
       ]
     },

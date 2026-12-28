@@ -4,6 +4,10 @@
   const theme = document.getElementById('themeToggle');
   const burger = document.getElementById('navBurger');
   const menu = document.getElementById('navMenu');
+  const labels =
+    root.lang === 'en'
+      ? { open: 'Open menu', close: 'Close menu' }
+      : { open: 'Ouvrir le menu', close: 'Fermer le menu' };
   const mark = () =>
     theme.setAttribute('aria-pressed', String(root.dataset.theme === 'light'));
   mark();
@@ -19,7 +23,7 @@
   const open = (value) => {
     menu.classList.toggle('open', value);
     burger.setAttribute('aria-expanded', String(value));
-    burger.setAttribute('aria-label', value ? 'Fermer le menu' : 'Ouvrir le menu');
+    burger.setAttribute('aria-label', value ? labels.close : labels.open);
   };
   burger.addEventListener('click', () => open(!menu.classList.contains('open')));
   menu.addEventListener('click', (e) => e.target.closest('a') && open(false));

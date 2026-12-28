@@ -64,3 +64,6 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 [data-theme="light"] .catalog-chapter{background:#fff;border-color:var(--line)}
 [data-theme="light"] .catalog-chapter summary::marker{color:var(--blue2)}
 [data-theme="light"] .catalog-chapter dt{border-color:var(--line)}
+
+/* Pages légales en mode clair : verre blanc translucide */
+[data-theme="light"] :is(.legal-section,.legal-toc){background:linear-gradient(135deg,rgba(255,255,255,.95),rgba(255,255,255,.7));box-shadow:0 6px 22px rgba(16,29,60,.06)}

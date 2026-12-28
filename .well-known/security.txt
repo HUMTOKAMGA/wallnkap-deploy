@@ -1,0 +1,4 @@
+Contact: mailto:contact@wallnkap.com
+Expires: 2027-12-28T00:00:00.000Z
+Preferred-Languages: fr, en
+Canonical: https://wallnkap.com/.well-known/security.txt
