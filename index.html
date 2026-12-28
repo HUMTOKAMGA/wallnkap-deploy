@@ -223,15 +223,7 @@
     /* ── CONCEPT ── */
     #concept{background:transparent}
     .concept-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
-    .concept-img-box{
-      height:480px;border-radius:24px;overflow:hidden;
-      border:1px solid var(--border);position:relative;
-    }
-    .concept-img-box img{width:100%;height:100%;object-fit:cover;object-position:center top}
-    .concept-overlay{
-      position:absolute;inset:0;
-      background:linear-gradient(to top,rgba(6,9,30,.7) 0%,transparent 55%);
-    }
+    .concept-img-box{position:relative}
     .concept-points{display:flex;flex-direction:column;gap:20px}
     .cp{
       display:flex;gap:18px;align-items:flex-start;
@@ -279,9 +271,9 @@
       will-change:transform;
     }
     .concept-badge svg{width:15px;height:15px;flex-shrink:0}
-    .cb-1{top:30px;left:-26px;color:var(--blue2);animation:cbFloat 6s ease-in-out infinite}
-    .cb-2{top:48%;right:-30px;color:var(--gold);animation:cbFloat 7s ease-in-out infinite .8s}
-    .cb-3{bottom:34px;left:-16px;color:var(--blue2);animation:cbFloat 6.5s ease-in-out infinite .4s}
+    .cb-1{top:60px;left:calc(50% - 238px);color:var(--blue2);animation:cbFloat 6s ease-in-out infinite}
+    .cb-2{top:48%;right:calc(50% - 246px);color:var(--gold);animation:cbFloat 7s ease-in-out infinite .8s}
+    .cb-3{bottom:70px;left:calc(50% - 228px);color:var(--blue2);animation:cbFloat 6.5s ease-in-out infinite .4s}
     @keyframes cbFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
     /* rail timeline reliant les 3 piliers (injecté par GSAP) */
     .concept-points{position:relative}
@@ -402,13 +394,11 @@
       border-color:rgba(60,90,224,.4);
       box-shadow:0 32px 64px rgba(0,0,0,.4);
     }
-    .feat-img{
-      width:100%;height:190px;overflow:hidden;position:relative;
-    }
-    .feat-img:has([data-src-en]){background:radial-gradient(ellipse at 50% 20%,#4f6df0,#263c9a 48%,#111b46)}
-    [data-theme="light"] .feat-img:has([data-src-en]){background:radial-gradient(ellipse at 50% 20%,#fff,#d9e3ff 55%,#b9c9f8)}
-    .feat-img img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
-    .feat-card:hover .feat-img img{transform:scale(1.05)}
+    /* Tient même si product-updates.css arrive périmé du cache. */
+    .product-feed-preview img{max-width:100%;height:auto}
+    .feat-img{padding:32px 24px 14px}
+    .feat-img img{display:block;width:min(236px,100%);height:auto;margin:auto;filter:drop-shadow(0 20px 26px rgba(0,0,0,.38))}
+    [data-theme="light"] .feat-img img{filter:drop-shadow(0 16px 22px rgba(19,36,71,.24))}
     .feat-img-placeholder{
       width:100%;height:100%;
       display:flex;align-items:center;justify-content:center;font-size:52px;
@@ -449,11 +439,6 @@
       margin-top:10px;font-size:11px;font-weight:600;
       color:var(--blue2);opacity:.8;
     }
-    .how-visual{
-      height:530px;border-radius:24px;overflow:hidden;
-      border:1px solid var(--border);position:relative;
-    }
-    .how-visual img{width:100%;height:100%;object-fit:cover;opacity:.7}
 
     /* ── SHOWCASE ── */
     #showcase{overflow:hidden}
@@ -664,16 +649,6 @@
     .f-nl-success.show{display:block}
     .f-nl-visual{display:flex;justify-content:flex-end;align-items:center}
     .f-nl-img-wrap{position:relative;width:100%;max-width:360px}
-    .f-nl-img-bg{
-      position:absolute;inset:0;
-      background:rgba(60,90,224,.2);
-      border-radius:20px;transform:rotate(5deg);z-index:0;
-    }
-    .f-nl-img-wrap img{
-      position:relative;z-index:1;width:100%;height:240px;
-      border-radius:16px;object-fit:cover;object-position:top center;
-      box-shadow:0 24px 64px rgba(0,0,0,.4);
-    }
 
     /* Main grid */
     .f-grid{
@@ -801,7 +776,7 @@
       .footer-top{flex-direction:column;gap:36px}
       .concept-grid,.how-grid{grid-template-columns:1fr}
       /* badges ramenés à l'intérieur pour éviter tout débordement en colonne unique */
-      .cb-1{left:14px} .cb-2{right:14px} .cb-3{left:14px}
+      .cb-1{top:-16px;left:14px} .cb-2{right:14px} .cb-3{left:14px}
       .feat-grid{grid-template-columns:repeat(2,1fr)}
       .inno-grid{grid-template-columns:repeat(2,1fr)}
       .stats-inner{grid-template-columns:repeat(2,1fr)}
@@ -891,16 +866,6 @@
     .nav-mobile a{color:var(--muted);text-decoration:none;font-size:16px;font-weight:500;transition:color .2s}
     .nav-mobile a:hover{color:var(--text)}
     @media(max-width:1024px){.nav-burger{display:flex}}
-
-    /* ── CONCEPT GRADIENT BORDER ── */
-    .concept-img-box{position:relative}
-    .concept-img-box::before{
-      content:'';position:absolute;inset:-1.5px;border-radius:25px;
-      background:linear-gradient(135deg,rgba(60,90,224,.5) 0%,transparent 50%,rgba(245,158,11,.3) 100%);
-      -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
-      -webkit-mask-composite:xor;mask-composite:exclude;
-      pointer-events:none;z-index:2;
-    }
 
     /* ── CP-ICON GOLD ── */
     .ci-gold{background:rgba(245,158,11,.14)}
@@ -1362,10 +1327,10 @@
     }
 
   </style>
-  <link rel="stylesheet" href="./product-updates.css">
+  <link rel="stylesheet" href="./product-updates.css?v=df32938f">
   <link rel="preload" as="image" href="./images/app/avatar-awa.webp">
-  <script type="module" crossorigin src="./assets/index-QaanpuLW.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-BhPqZ8Jo.css">
+  <script type="module" crossorigin src="./assets/index-DjkPz02I.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DxqVJZ0L.css">
 </head>
 <body>
 
@@ -1507,8 +1472,7 @@
       <div class="concept-visual reveal">
         <div class="concept-glow" aria-hidden="true"></div>
         <div class="concept-img-box">
-          <img src="./images/app/concept-fr.webp" data-src-fr="/images/app/concept-fr.webp" data-src-en="/images/app/concept-en.webp" alt="Récapitulatif d’une tontine dans Wallnkap : les quatre tours, leurs dates, leurs bénéficiaires et 400 € par tour" data-alt-fr="Récapitulatif d’une tontine dans Wallnkap : les quatre tours, leurs dates, leurs bénéficiaires et 400 € par tour" data-alt-en="Tontine summary in Wallnkap: the four rounds, their dates, their recipients and €400 per round" loading="lazy" decoding="async">
-          <div class="concept-overlay"></div>
+          <img width="672" height="1424" src="./images/app/tel-recap-fr.webp" data-src-fr="/images/app/tel-recap-fr.webp" data-src-en="/images/app/tel-recap-en.webp" alt="Récapitulatif d’une tontine dans Wallnkap : les quatre tours, leurs dates, leurs bénéficiaires et 400 € par tour" data-alt-fr="Récapitulatif d’une tontine dans Wallnkap : les quatre tours, leurs dates, leurs bénéficiaires et 400 € par tour" data-alt-en="Tontine summary in Wallnkap: the four rounds, their dates, their recipients and €400 per round" loading="lazy" decoding="async">
         </div>
         <span class="concept-badge cb-1">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
@@ -1613,7 +1577,7 @@
           <figure class="product-feed-preview">
             <figcaption data-i18n="updates.feed.example">Aperçu du fil Actus</figcaption>
             <div class="product-feed-surface">
-              <img src="./images/app/pastille-fr.webp" data-src-fr="/images/app/pastille-fr.webp" data-src-en="/images/app/pastille-en.webp" alt="Barre de navigation de Wallnkap : une pastille sur Actus signale une publication non lue" data-alt-fr="Barre de navigation de Wallnkap : une pastille sur Actus signale une publication non lue" data-alt-en="Wallnkap navigation bar: a dot on Feed signals an unread post" loading="lazy" decoding="async">
+              <img width="936" height="264" src="./images/app/barre-actus-fr.webp" data-src-fr="/images/app/barre-actus-fr.webp" data-src-en="/images/app/barre-actus-en.webp" alt="Barre de navigation de Wallnkap : une pastille sur Actus signale une publication non lue" data-alt-fr="Barre de navigation de Wallnkap : une pastille sur Actus signale une publication non lue" data-alt-en="Wallnkap navigation bar: a dot on Feed signals an unread post" loading="lazy" decoding="async">
             </div>
           </figure>
         </article>
@@ -1637,7 +1601,7 @@
 
       <div class="feat-card reveal d1">
         <div class="feat-img">
-          <img src="./images/app/tours-fr.webp" data-src-fr="/images/app/tours-fr.webp" data-src-en="/images/app/tours-en.webp" alt="Écran Wallnkap : résultats du tirage de la Tontine des amis, quatre tours de 400 € pour Awa, Joël, Inès et Malik" data-alt-fr="Écran Wallnkap : résultats du tirage de la Tontine des amis, quatre tours de 400 € pour Awa, Joël, Inès et Malik" data-alt-en="Wallnkap screen: draw results for a group of four friends, with €400 rounds for Awa, Joël, Inès and Malik" width="430" height="220" loading="lazy" decoding="async">
+          <img width="512" height="708" src="./images/app/carte-tours-fr.webp" data-src-fr="/images/app/carte-tours-fr.webp" data-src-en="/images/app/carte-tours-en.webp" alt="Écran Wallnkap : résultats du tirage de la Tontine des amis, quatre tours de 400 € pour Awa, Joël, Inès et Malik" data-alt-fr="Écran Wallnkap : résultats du tirage de la Tontine des amis, quatre tours de 400 € pour Awa, Joël, Inès et Malik" data-alt-en="Wallnkap screen: draw results for a group of four friends, with €400 rounds for Awa, Joël, Inès and Malik" loading="lazy" decoding="async">
         </div>
         <div class="feat-body">
           <span class="feat-tag ft-b"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-3.43"/></svg> <span data-i18n="feat.card1.tag">Fonction principale</span></span>
@@ -1648,10 +1612,10 @@
 
       <div class="feat-card reveal d2">
         <div class="feat-img">
-          <img src="./images/app/cagnotte-fr.webp" data-src-fr="/images/app/cagnotte-fr.webp" data-src-en="/images/app/cagnotte-en.webp" alt="Cagnotte « Voyage à Lisbonne » dans Wallnkap : 780 € réunis sur un objectif de 1 200 €, soit 65 %" data-alt-fr="Cagnotte « Voyage à Lisbonne » dans Wallnkap : 780 € réunis sur un objectif de 1 200 €, soit 65 %" data-alt-en="“Trip to Lisbon” pot in Wallnkap: €780 collected towards a €1,200 goal, or 65%" width="430" height="220" loading="lazy" decoding="async">
+          <img width="512" height="708" src="./images/app/carte-cagnotte-fr.webp" data-src-fr="/images/app/carte-cagnotte-fr.webp" data-src-en="/images/app/carte-cagnotte-en.webp" alt="Cagnotte « Voyage à Lisbonne » dans Wallnkap : 780 € réunis sur un objectif de 1 200 €, soit 65 %" data-alt-fr="Cagnotte « Voyage à Lisbonne » dans Wallnkap : 780 € réunis sur un objectif de 1 200 €, soit 65 %" data-alt-en="“Trip to Lisbon” pot in Wallnkap: €780 collected towards a €1,200 goal, or 65%" loading="lazy" decoding="async">
         </div>
         <div class="feat-body">
-          <span class="feat-tag ft-gold"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2"/><path d="M1 10h22"/></svg> Épargne collective</span>
+          <span class="feat-tag ft-gold"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2"/><path d="M1 10h22"/></svg> <span data-i18n="feat.card2.tag">Épargne collective</span></span>
           <div class="feat-name" data-i18n="feat.card2.name">Cagnottes collectives</div>
           <div class="feat-desc" data-i18n="feat.card2.desc">Créez des cagnottes pour un objectif commun — voyage, mariage, investissement. Chaque membre contribue à son rythme, tout est tracé.</div>
         </div>
@@ -1659,10 +1623,10 @@
 
       <div class="feat-card reveal d3">
         <div class="feat-img">
-          <img src="./images/app/tirage-fr.webp" data-src-fr="/images/app/tirage-fr.webp" data-src-en="/images/app/tirage-en.webp" alt="Tirage au sort en direct dans Wallnkap : novembre 2026 pour Awa Diallo, décembre 2026 pour Joël Mbarga" data-alt-fr="Tirage au sort en direct dans Wallnkap : novembre 2026 pour Awa Diallo, décembre 2026 pour Joël Mbarga" data-alt-en="Live draw in Wallnkap: November 2026 goes to Awa Diallo, December 2026 to Joël Mbarga" width="430" height="220" loading="lazy" decoding="async">
+          <img width="512" height="708" src="./images/app/carte-tirage-fr.webp" data-src-fr="/images/app/carte-tirage-fr.webp" data-src-en="/images/app/carte-tirage-en.webp" alt="Tirage au sort en direct dans Wallnkap : novembre 2026 pour Awa Diallo, décembre 2026 pour Joël Mbarga" data-alt-fr="Tirage au sort en direct dans Wallnkap : novembre 2026 pour Awa Diallo, décembre 2026 pour Joël Mbarga" data-alt-en="Live draw in Wallnkap: November 2026 goes to Awa Diallo, December 2026 to Joël Mbarga" loading="lazy" decoding="async">
         </div>
         <div class="feat-body">
-          <span class="feat-tag ft-b"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/></svg> Live &amp; vérifiable</span>
+          <span class="feat-tag ft-b"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/></svg> <span data-i18n="feat.card3.tag">Live &amp; vérifiable</span></span>
           <div class="feat-name" data-i18n="feat.card3.name">Tirage en direct</div>
           <div class="feat-desc" data-i18n="feat.card3.desc">Suivez le tirage avec les membres de votre groupe. Retrouvez ensuite le calendrier des tours et le récapitulatif du tirage en PDF.</div>
         </div>
@@ -1670,7 +1634,7 @@
 
       <div class="feat-card reveal d1">
         <div class="feat-img">
-          <img src="./images/app/suivi-fr.webp" data-src-fr="/images/app/suivi-fr.webp" data-src-en="/images/app/suivi-en.webp" alt="Suivi des cotisations dans Wallnkap : Joël et Inès ont payé, la cotisation de Malik est en attente" data-alt-fr="Suivi des cotisations dans Wallnkap : Joël et Inès ont payé, la cotisation de Malik est en attente" data-alt-en="Contribution tracking in Wallnkap: Joël and Inès have paid, Malik’s contribution is pending" width="430" height="220" loading="lazy" decoding="async">
+          <img width="512" height="708" src="./images/app/carte-suivi-fr.webp" data-src-fr="/images/app/carte-suivi-fr.webp" data-src-en="/images/app/carte-suivi-en.webp" alt="Suivi des cotisations dans Wallnkap : Joël et Inès ont payé, la cotisation de Malik est en attente" data-alt-fr="Suivi des cotisations dans Wallnkap : Joël et Inès ont payé, la cotisation de Malik est en attente" data-alt-en="Contribution tracking in Wallnkap: Joël and Inès have paid, Malik’s contribution is pending" loading="lazy" decoding="async">
         </div>
         <div class="feat-body">
           <span class="feat-tag ft-b"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg> Analytics</span>
@@ -1681,10 +1645,10 @@
 
       <div class="feat-card reveal d2">
         <div class="feat-img">
-          <img src="./images/app/fil-fr.webp" data-src-fr="/images/app/fil-fr.webp" data-src-en="/images/app/fil-en.webp" alt="Actus du groupe dans Wallnkap : deux annonces d’Awa Diallo avec leurs vues, mentions J’aime et commentaires" data-alt-fr="Actus du groupe dans Wallnkap : deux annonces d’Awa Diallo avec leurs vues, mentions J’aime et commentaires" data-alt-en="Group feed in Wallnkap: two announcements by Awa Diallo with views, likes and comments" width="430" height="220" loading="lazy" decoding="async">
+          <img width="512" height="708" src="./images/app/carte-fil-fr.webp" data-src-fr="/images/app/carte-fil-fr.webp" data-src-en="/images/app/carte-fil-en.webp" alt="Actus du groupe dans Wallnkap : deux annonces d’Awa Diallo avec leurs vues, mentions J’aime et commentaires" data-alt-fr="Actus du groupe dans Wallnkap : deux annonces d’Awa Diallo avec leurs vues, mentions J’aime et commentaires" data-alt-en="Group feed in Wallnkap: two announcements by Awa Diallo with views, likes and comments" loading="lazy" decoding="async">
         </div>
         <div class="feat-body">
-          <span class="feat-tag ft-s"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> Communauté</span>
+          <span class="feat-tag ft-s"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> <span data-i18n="feat.card5.tag">Communauté</span></span>
           <div class="feat-name" data-i18n="feat.card5.name">Actus du groupe</div>
           <div class="feat-desc" data-i18n="feat.card5.desc">Partagez annonces, photos et vidéos entre membres. La pastille Actus garde le signal des publications que vous n’avez pas encore vues.</div>
         </div>
@@ -1692,7 +1656,7 @@
 
       <div class="feat-card reveal d3">
         <div class="feat-img">
-          <img src="./images/app/trophees-fr.webp" data-src-fr="/images/app/trophees-fr.webp" data-src-en="/images/app/trophees-en.webp" alt="Salle des Trophées de Wallnkap : progression vers le niveau Or et trois récompenses déjà obtenues" data-alt-fr="Salle des Trophées de Wallnkap : progression vers le niveau Or et trois récompenses déjà obtenues" data-alt-en="Wallnkap Trophy Hall: progress towards the Gold level and three rewards already earned" width="430" height="220" loading="lazy" decoding="async">
+          <img width="512" height="708" src="./images/app/carte-trophees-fr.webp" data-src-fr="/images/app/carte-trophees-fr.webp" data-src-en="/images/app/carte-trophees-en.webp" alt="Salle des Trophées de Wallnkap : progression vers le niveau Or et trois récompenses déjà obtenues" data-alt-fr="Salle des Trophées de Wallnkap : progression vers le niveau Or et trois récompenses déjà obtenues" data-alt-en="Wallnkap Trophy Hall: progress towards the Gold level and three rewards already earned" loading="lazy" decoding="async">
         </div>
         <div class="feat-body">
           <span class="feat-tag ft-gold"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg> Gamification</span>
@@ -1785,7 +1749,7 @@
       </div>
 
       <div class="how-visual reveal d2">
-        <img src="./images/app/etapes-fr.webp" data-src-fr="/images/app/etapes-fr.webp" data-src-en="/images/app/etapes-en.webp" alt="Suivi d’une tontine dans Wallnkap : décembre 2026 en cours, deux cotisations payées et celle de Malik en attente" data-alt-fr="Suivi d’une tontine dans Wallnkap : décembre 2026 en cours, deux cotisations payées et celle de Malik en attente" data-alt-en="Tracking a tontine in Wallnkap: December 2026 in progress, two contributions paid and Malik’s pending" loading="lazy" decoding="async">
+        <img width="672" height="1424" src="./images/app/tel-suivi-fr.webp" data-src-fr="/images/app/tel-suivi-fr.webp" data-src-en="/images/app/tel-suivi-en.webp" alt="Suivi d’une tontine dans Wallnkap : décembre 2026 en cours, deux cotisations payées et celle de Malik en attente" data-alt-fr="Suivi d’une tontine dans Wallnkap : décembre 2026 en cours, deux cotisations payées et celle de Malik en attente" data-alt-en="Tracking a tontine in Wallnkap: December 2026 in progress, two contributions paid and Malik’s pending" loading="lazy" decoding="async">
       </div>
     </div>
   </div>
@@ -2087,7 +2051,7 @@
     </div>
   </div>
     <div class="orbit reunion-orbit" aria-hidden="true">
-      <canvas></canvas><img src="./images/app/telechargement-fr.webp" data-src-fr="/images/app/telechargement-fr.webp" data-src-en="/images/app/telechargement-en.webp" alt="" data-alt-fr="" data-alt-en="" loading="lazy" decoding="async">
+      <canvas></canvas><img width="512" height="1076" src="./images/app/tel-accueil-fr.webp" data-src-fr="/images/app/tel-accueil-fr.webp" data-src-en="/images/app/tel-accueil-en.webp" alt="" data-alt-fr="" data-alt-en="" loading="lazy" decoding="async">
     </div>
   </div>
 </section>
@@ -2321,8 +2285,7 @@
 
         <div class="f-nl-visual" aria-hidden="true">
           <div class="f-nl-img-wrap">
-            <div class="f-nl-img-bg"></div>
-            <img src="./images/app/lettre-fr.webp" data-src-fr="/images/app/lettre-fr.webp" data-src-en="/images/app/lettre-en.webp" alt="" data-alt-fr="" data-alt-en="" loading="lazy" decoding="async">
+            <img width="432" height="902" src="./images/app/tel-actus-fr.webp" data-src-fr="/images/app/tel-actus-fr.webp" data-src-en="/images/app/tel-actus-en.webp" alt="" data-alt-fr="" data-alt-en="" loading="lazy" decoding="async">
           </div>
         </div>
 
@@ -2522,10 +2485,10 @@
       'feat.label':'Fonctionnalités','feat.h2':'Tout pour faire vivre<br><span class="grad">votre tontine.</span>',
       'feat.desc':'Retrouvez les dernières nouveautés de Wallnkap et les outils qui vous accompagnent à chaque tour.',
       'feat.card1.tag':'Fonction principale','feat.card1.name':'Tontines rotatives','feat.card1.desc':'Fixez les montants, la fréquence et l’ordre des bénéficiaires. Le groupe retrouve ses tours, ses rappels et ses confirmations au même endroit.',
-      'feat.card2.name':'Cagnottes collectives','feat.card2.desc':'Créez des cagnottes pour un objectif commun — voyage, mariage, investissement. Chaque membre contribue à son rythme, tout est tracé.',
-      'feat.card3.name':'Tirage en direct','feat.card3.desc':'Suivez le tirage avec les membres de votre groupe. Retrouvez ensuite le calendrier des tours et le récapitulatif du tirage en PDF.',
+      'feat.card2.tag':'Épargne collective','feat.card2.name':'Cagnottes collectives','feat.card2.desc':'Créez des cagnottes pour un objectif commun — voyage, mariage, investissement. Chaque membre contribue à son rythme, tout est tracé.',
+      'feat.card3.tag':'Live & vérifiable','feat.card3.name':'Tirage en direct','feat.card3.desc':'Suivez le tirage avec les membres de votre groupe. Retrouvez ensuite le calendrier des tours et le récapitulatif du tirage en PDF.',
       'feat.card4.name':'Suivi des cotisations','feat.card4.desc':'Tableau de bord temps réel, historique complet, export PDF. Sachez exactement qui a payé, combien et quand. Zéro ambiguïté.',
-      'feat.card5.name':'Actus du groupe','feat.card5.desc':'Partagez annonces, photos et vidéos entre membres. La pastille Actus garde le signal des publications que vous n’avez pas encore vues.',
+      'feat.card5.tag':'Communauté','feat.card5.name':'Actus du groupe','feat.card5.desc':'Partagez annonces, photos et vidéos entre membres. La pastille Actus garde le signal des publications que vous n’avez pas encore vues.',
       'feat.card6.name':'Badges & Récompenses','feat.card6.desc':'Des badges valorisent la ponctualité, la fidélité et l\'engagement. Collectionnez, comparez et défiez vos proches à travers vos groupes.',
       'how.label':'Comment ça marche','how.h2':'Lancez votre tontine<br><span class="grad">en 3 étapes.</span>',
       'how.step1.title':'Créez votre groupe','how.step1.desc':'Donnez un nom à votre groupe, personnalisez-le et invitez vos proches via un lien ou un code unique. Votre groupe est prêt à démarrer.','how.step1.micro':'Invitation par lien · QR code · Code personnel',
@@ -2656,10 +2619,10 @@
       'feat.label':'Features','feat.h2':'Everything you need<br><span class="grad">to run your tontine.</span>',
       'feat.desc':'Explore what’s new in Wallnkap and the tools that help you through each round.',
       'feat.card1.tag':'Main feature','feat.card1.name':'Rotating tontines','feat.card1.desc':'Set contribution amounts, frequency and beneficiary order. Find rounds, reminders and confirmations in one place.',
-      'feat.card2.name':'Group savings pools','feat.card2.desc':'Create savings pools for a common goal — travel, wedding, investment. Each member contributes at their own pace, everything is tracked.',
-      'feat.card3.name':'Live draw','feat.card3.desc':'Follow the draw with your group. Then find your round schedule and the draw recap in PDF format.',
+      'feat.card2.tag':'Group savings','feat.card2.name':'Group savings pools','feat.card2.desc':'Create savings pools for a common goal — travel, wedding, investment. Each member contributes at their own pace, everything is tracked.',
+      'feat.card3.tag':'Live & verifiable','feat.card3.name':'Live draw','feat.card3.desc':'Follow the draw with your group. Then find your round schedule and the draw recap in PDF format.',
       'feat.card4.name':'Payment tracking','feat.card4.desc':'Real-time dashboard, full history, PDF export. Know exactly who paid, how much and when. Zero ambiguity.',
-      'feat.card5.name':'Group updates','feat.card5.desc':'Share announcements, photos and videos with members. The Updates badge keeps track of posts you haven’t seen yet.',
+      'feat.card5.tag':'Community','feat.card5.name':'Group updates','feat.card5.desc':'Share announcements, photos and videos with members. The Updates badge keeps track of posts you haven’t seen yet.',
       'feat.card6.name':'Badges & Rewards','feat.card6.desc':'Badges reward punctuality, loyalty and engagement. Collect, compare and challenge your friends across groups.',
       'how.label':'How it works','how.h2':'Launch your tontine<br><span class="grad">in 3 steps.</span>',
       'how.step1.title':'Create your group','how.step1.desc':'Name your group, customize it and invite your loved ones via a unique link or code. Your group is ready to start.','how.step1.micro':'Invite by link · QR code · Personal code',
